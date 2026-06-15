@@ -250,4 +250,4 @@ Protecting sources and data:
 
 - [Newsroom Structure](tech-team.md)
 - [AI Architecture](../../architecture/decisions/)
-- [ADR-003: AI-Native Architecture](../../architecture/decisions/ADR-003-ai-native-architecture.md)
+- [ADR-003: AI-Native Architecture](../../../architecture/decisions/batch-a/ADR-003-ai-native-architecture.md)

@@ -22,16 +22,16 @@ witness: pm/ci/session-open-items-latest.json
 
 ## Coordination handoff
 
-| Field             | Value                                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| **From repo**     | fabric-os                                                                               |
-| **To repo**       | bridge-os (program office)                                                              |
-| **Ticket**        | `XR-FABRIC-SESSION-OPEN-005`                                                            |
-| **Prior ticket**  | `XR-FABRIC-SESSION-OPEN-004` (2026-06-14)                                               |
-| **Witness**       | [`pm/ci/session-open-items-latest.json`](../../../pm/ci/session-open-items-latest.json) |
-| **Forensic pack** | [`pm/ci/session-forensic-2026-06-15.md`](../../../pm/ci/session-forensic-2026-06-15.md) |
-| **Transcript**    | `ccb1a1fa-bcc5-4e96-99ab-fda1f7cf5fbc` · 113 lines · 11 user turns · **rev2**           |
-| **Resume when**   | fabric closure bar 5/5 · composite ≥100 · `pnpm ops:check` PASS                         |
+| Field             | Value                                                                                         |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| **From repo**     | fabric-os                                                                                     |
+| **To repo**       | bridge-os (program office)                                                                    |
+| **Ticket**        | `XR-FABRIC-SESSION-OPEN-005`                                                                  |
+| **Prior ticket**  | `XR-FABRIC-SESSION-OPEN-004` (2026-06-14)                                                     |
+| **Witness**       | [`pm/ci/session-open-items-latest.json`](../../../../../pm/ci/session-open-items-latest.json) |
+| **Forensic pack** | [`pm/ci/session-forensic-2026-06-15.md`](../../../../../pm/ci/session-forensic-2026-06-15.md) |
+| **Transcript**    | `ccb1a1fa-bcc5-4e96-99ab-fda1f7cf5fbc` · 113 lines · 11 user turns · **rev2**                 |
+| **Resume when**   | fabric closure bar 5/5 · composite ≥100 · `pnpm ops:check` PASS                               |
 
 ---
 

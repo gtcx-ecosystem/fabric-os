@@ -15,7 +15,7 @@ authorityClass: S
 
 **Work ID:** BL-SOC2-01-MSA  
 **Parent:** BL-SOC2-01 (auditor engagement approved 2026-06-10)  
-**Evidence:** [`audit/evidence/bl-soc2-01-msa-execution-approval-2026-06-10.json`](../../../audit/evidence/bl-soc2-01-msa-execution-approval-2026-06-10.json)
+**Evidence:** [`audit/evidence/bl-soc2-01-msa-execution-approval-2026-06-10.json`](../../../../../audit/archive/2026-06-15/audit/evidence/bl-soc2-01-msa-execution-approval-2026-06-10.json)
 
 ## Summary
 

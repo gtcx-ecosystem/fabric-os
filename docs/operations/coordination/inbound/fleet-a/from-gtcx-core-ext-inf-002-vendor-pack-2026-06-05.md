@@ -23,7 +23,7 @@ Acknowledged outbound from gtcx-core: [`to-fabric-os-ext-inf-002-vendor-pack-202
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Artifacts | 22 (library-scope KAT, fuzz, threat matrix, CI refs)                                                                                                                     |
 | Manifest  | [`vendor-pen-test-pack-manifest-latest.json`](https://github.com/gtcx-ecosystem/gtcx-core/blob/main/01-docs/05-audit/evidence/vendor-pen-test-pack-manifest-latest.json) |
-| Scope     | Complements infra [`pen-test-intake-evidence-2026-05-31.md`](../../../audit/pen-test-intake-evidence-2026-05-31.md) — not substitute for live-stack test                 |
+| Scope     | Complements infra [`pen-test-intake-evidence-2026-05-31.md`](../../../../../audit/pen-test-intake-evidence-2026-05-31.md) — not substitute for live-stack test           |
 
 ## Infra posture
 
@@ -33,4 +33,4 @@ Acknowledged outbound from gtcx-core: [`to-fabric-os-ext-inf-002-vendor-pack-202
 
 ## Outbound reply
 
-[`outbound/from-fabric-os-ext-inf-002-pack-ack-2026-06-07.md`](./outbound/from-fabric-os-ext-inf-002-pack-ack-2026-06-07.md)
+[`outbound/from-fabric-os-ext-inf-002-pack-ack-2026-06-07.md`](../../outbound/from-gtcx-infrastructure-ext-inf-002-pack-ack-2026-06-07.md)

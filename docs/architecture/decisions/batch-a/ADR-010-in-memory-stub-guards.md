@@ -95,7 +95,7 @@ For each in-memory store, the JSDoc documents the production replacement:
 | `MemoryReplayCache`   | `createRedisReplayCache()`                  |
 | `MemoryRateLimiter`   | Redis INCR + PEXPIRE                        |
 
-See `../../4-operations/runbooks/production-store-integration.md` for wiring instructions.
+See `../../4-operations/runbooks/sre/production-store-integration.md` for wiring instructions.
 
 ---
 

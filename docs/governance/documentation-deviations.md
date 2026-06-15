@@ -22,7 +22,7 @@ How `gtcx-infrastructure` documentation governs itself and where it deliberately
 - [`../README.md`](../README.md) is the master index and single source of navigation truth.
 - Repo-local docs may deviate from Protocol 1 v2.0 canonical taxonomy only when the repo has a stable audience-specific collection that would become less legible if forcibly flattened.
 - Cross-repo references use absolute GitHub URLs (Protocol 1 §Cross-Repo Reference Rules).
-- Historical evidence remains in place under [`../audit/historical-cycles/`](../../audit/archive/legacy-docs-audit/historical-cycles/auto-dev-state.md); it is not deleted during standards work.
+- Historical evidence remains in place under [`../audit/historical-cycles/`](../../audit/archive/legacy-docs-audit/archive/legacy-docs-audit/historical-cycles/auto-dev-state.md); it is not deleted during standards work.
 
 ## Current state (2026-05-24, post-hygiene-cleanup)
 
@@ -30,28 +30,28 @@ The repo has **12 of 12 Protocol 1 v2.0 canonical folders** plus **3 documented 
 
 ### Canonical folders (all present)
 
-| Folder                                                                                      | Purpose                                               |
-| ------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| [`../overview/`](../overview/)                                                              | Strategic overview, current metrics, honest gaps      |
-| [`../gitbook/`](../gitbook/)                                                                | External-facing product docs (Astro Starlight source) |
-| [`../gtm/`](../../ops/gtm/README.md)                                                        | Go-to-market evidence pack (numbered 00–13)           |
-| [`../governance/`](./)                                                                      | This folder — trust portal, model cards, governance   |
-| [`../ops/security/narrative/`](../../ops/security/narrative/security-policy.md)             | Threat models, key ceremonies, VDP                    |
-| [`../ops/compliance/narrative/`](../../ops/compliance/narrative/compliance-requirements.md) | DPIA, SOC 2 evidence, framework assessments           |
-| [`../audit/`](../../audit/)                                                                 | Master audits, scoring, evidence ledger               |
-| [`../architecture/`](../architecture/)                                                      | System design, ADRs (under `decisions/`), principles  |
-| [`../engineering/`](../engineering/)                                                        | Build, integration, cross-repo coordination           |
-| [`../operations/`](../operations/)                                                          | Runbooks, release governance, CI-CD, drills           |
-| [`../api/`](../api/)                                                                        | OpenAPI spec for compliance-gateway                   |
-| [`../reference/`](../reference/)                                                            | Glossary, changelog, reference content                |
+| Folder                                                                                            | Purpose                                               |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [`../overview/`](../overview/)                                                                    | Strategic overview, current metrics, honest gaps      |
+| [`../gitbook/`](../gitbook/)                                                                      | External-facing product docs (Astro Starlight source) |
+| [`../gtm/`](../../../ops/gtm/README.md)                                                           | Go-to-market evidence pack (numbered 00–13)           |
+| [`../governance/`](./)                                                                            | This folder — trust portal, model cards, governance   |
+| [`../ops/security/narrative/`](../../../../ops/security/narrative/security-policy.md)             | Threat models, key ceremonies, VDP                    |
+| [`../ops/compliance/narrative/`](../../../../ops/compliance/narrative/compliance-requirements.md) | DPIA, SOC 2 evidence, framework assessments           |
+| [`../audit/`](../../audit/archive/legacy-docs-audit/)                                             | Master audits, scoring, evidence ledger               |
+| [`../architecture/`](../architecture/)                                                            | System design, ADRs (under `decisions/`), principles  |
+| [`../engineering/`](../engineering/)                                                              | Build, integration, cross-repo coordination           |
+| [`../operations/`](../operations/)                                                                | Runbooks, release governance, CI-CD, drills           |
+| [`../api/`](../api/)                                                                              | OpenAPI spec for compliance-gateway                   |
+| [`../reference/`](../reference/)                                                                  | Glossary, changelog, reference content                |
 
 ### Documented exceptions (3 folders Protocol 1 v2.0 doesn't name)
 
-| Folder                     | Why it's here                                                                                                                                                                                                                                       | Why it's not folded in                                                                                                                                                       |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`../agents/`](../agents/) | AI-agent orchestration (37 files) — orientation, roles, workflows, governance. Substrate is AI-native; agent workflows are first-class.                                                                                                             | No canonical home in v2.0. Folding into `governance/agents/` would split the agent corpus; folding into `engineering/agents/` would dilute it.                               |
-| [`../agile/`](../agile/)   | Sprint planning artifacts (20 files). **Canonical execution plan lives at `01-docs/05-audit/product-management/execution-roadmap.md`** — the files under `01-docs/05-audit/agile/` are historical sprint snapshots, templates, or backlog metadata. | Could fold into `operations/sprint-plans/`. Kept top-level for now because operators routinely navigate to `01-docs/05-audit/agile/` directly. May fold in a future cleanup. |
-| [`../specs/`](../specs/)   | Substrate specifications (9 files) — CI/CD pipeline, data governance, observability/resilience/scalability frameworks, USSD protocol, Vault credentials.                                                                                            | Protocol 1 v2.0 §Per-Service Documentation Convention explicitly allows `specs/` for sub-service technical specifications.                                                   |
+| Folder                                           | Why it's here                                                                                                                                                                                                                        | Why it's not folded in                                                                                                                         |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`../operations/agents/`](../operations/agents/) | AI-agent orchestration (37 files) — orientation, roles, workflows, governance. Substrate is AI-native; agent workflows are first-class.                                                                                              | No canonical home in v2.0. Folding into `governance/agents/` would split the agent corpus; folding into `engineering/agents/` would dilute it. |
+| [`../roadmap/agile/`](../roadmap/agile/)         | Sprint planning artifacts (20 files). **Canonical execution plan lives at `audit/product-management/execution-roadmap.md`** — the files under `docs/roadmap/agile/` are historical sprint snapshots, templates, or backlog metadata. | Could fold into `operations/sprint-plans/`. Kept under `docs/roadmap/agile/` for operator navigation. May fold in a future cleanup.            |
+| [`../specs/`](../specs/)                         | Substrate specifications (9 files) — CI/CD pipeline, data governance, observability/resilience/scalability frameworks, USSD protocol, Vault credentials.                                                                             | Protocol 1 v2.0 §Per-Service Documentation Convention explicitly allows `specs/` for sub-service technical specifications.                     |
 
 ### Folders that were removed in the 2026-05-24 cleanup
 
@@ -91,6 +91,6 @@ When this repo is not the authority for a referenced concept:
 
 - [`./README.md`](./README.md) — governance corpus index
 - [`../README.md`](../README.md) — docs index
-- [`../audit/docs-standard-compliance-2026-05-24-cycle-2.md`](../../audit/archive/legacy-docs-audit/docs-standard-compliance-2026-05-24-cycle-2.md) — most recent docs-standard self-attestation
+- [`../audit/docs-standard-compliance-2026-05-24-cycle-2.md`](../../audit/archive/legacy-docs-audit/archive/legacy-docs-audit/docs-standard-compliance-2026-05-24-cycle-2.md) — most recent docs-standard self-attestation
 - Protocol 1 v2.0: https://github.com/gtcx-ecosystem/canon-os/blob/main/system-sop/1-protocols/1-docs-structure/protocol.md
 - Protocol 13: https://github.com/gtcx-ecosystem/canon-os/blob/main/system-sop/1-protocols/13-architecture-diagrams/protocol.md

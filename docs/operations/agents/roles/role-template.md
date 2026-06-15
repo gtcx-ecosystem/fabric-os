@@ -84,7 +84,7 @@ Escalate to human review when:
 Before working in this role, read in order:
 
 1. `01-docs/01-agents/onboarding/orientation.md`
-2. `01-docs/architecture/system-overview.md` — environment topology
+2. `01-docs/architecture/narratives/system-overview.md` — environment topology
 3. `01-docs/architecture/decisions/` — ADRs relevant to this role
 4. `01-docs/01-agents/workflows/safety-rules.md`
 

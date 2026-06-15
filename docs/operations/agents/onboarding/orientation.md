@@ -29,7 +29,7 @@ Session-start protocol for any agent or contributor entering this repo.
 
 In this order — no exceptions:
 
-1. `01-docs/architecture/system-overview.md` — environment topology and service boundaries
+1. `01-docs/architecture/narratives/system-overview.md` — environment topology and service boundaries
 2. [Trust layers & authority DIDs](../../../architecture/narratives/trust-layers-and-did-resolution.md) — INF-49 / protocols #60 (canonical spec in gtcx-protocols)
 3. `01-docs/architecture/decisions/` — ADRs (understand why infra is configured the way it is)
 4. `01-docs/04-ops/runbooks/quality-runbook.md` — gate sequence and failure triage
@@ -100,14 +100,14 @@ See `01-docs/04-ops/runbooks/quality-runbook.md` for the full gate sequence and 
 
 ## Where Things Live
 
-| Need                   | Location                                  |
-| ---------------------- | ----------------------------------------- |
-| Environment topology   | `01-docs/architecture/system-overview.md` |
-| Architecture decisions | `01-docs/architecture/decisions/`         |
-| Security framework     | `01-docs/09-security/`                    |
-| Operations runbooks    | `01-docs/04-ops/runbooks/`                |
-| CI/CD pipeline         | `01-docs/devops/ci-cd/`                   |
-| Sprint and roadmap     | `01-docs/05-audit/agile/`                 |
+| Need                   | Location                                             |
+| ---------------------- | ---------------------------------------------------- |
+| Environment topology   | `01-docs/architecture/narratives/system-overview.md` |
+| Architecture decisions | `01-docs/architecture/decisions/`                    |
+| Security framework     | `01-docs/09-security/`                               |
+| Operations runbooks    | `01-docs/04-ops/runbooks/`                           |
+| CI/CD pipeline         | `01-docs/devops/ci-cd/`                              |
+| Sprint and roadmap     | `01-docs/05-audit/agile/`                            |
 
 ---
 

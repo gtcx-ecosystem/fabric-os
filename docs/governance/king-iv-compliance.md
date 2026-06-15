@@ -45,11 +45,11 @@ Map GTCX governance practices to the 17 principles of King IV to demonstrate rea
 
 ### Principle 3: Responsible Corporate Citizenship
 
-| Requirement   | GTCX Implementation                             | Evidence                                       |
-| ------------- | ----------------------------------------------- | ---------------------------------------------- |
-| Social impact | Offline-first architecture for frontier markets | `01-docs/architecture/offline-architecture.md` |
-| Environmental | Carbon footprint assessment pending             | Target 2026-Q4                                 |
-| Economic      | Zimbabwe pilot supporting local banks           | `01-docs/08-gtm/sandbox-application/`          |
+| Requirement   | GTCX Implementation                             | Evidence                                                  |
+| ------------- | ----------------------------------------------- | --------------------------------------------------------- |
+| Social impact | Offline-first architecture for frontier markets | `01-docs/architecture/narratives/offline-architecture.md` |
+| Environmental | Carbon footprint assessment pending             | Target 2026-Q4                                            |
+| Economic      | Zimbabwe pilot supporting local banks           | `01-docs/08-gtm/sandbox-application/`                     |
 
 ### Principle 4: Strategy and Performance
 

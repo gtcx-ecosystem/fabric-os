@@ -99,7 +99,7 @@ All nodes maintain a replay cache keyed by `(senderId, nonce)` with configurable
 - The `timestamp` is outside the acceptable clock skew window (±5 minutes)
 - The `signature` verification fails
 
-In production, the replay cache must be backed by Redis for multi-instance deployments. See `../../4-operations/runbooks/production-store-integration.md`.
+In production, the replay cache must be backed by Redis for multi-instance deployments. See `../../4-operations/runbooks/sre/production-store-integration.md`.
 
 ---
 

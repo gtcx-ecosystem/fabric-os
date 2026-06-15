@@ -62,8 +62,8 @@ A multi-hour ecosystem strategy session produced a **corrected domain model** fo
 | Lane deploy matrix        | `docs/specs/ecosystem/lane-deploy-matrix.md`                                                      | **fabric execution view** |
 | Initiatives catalog       | `docs/specs/ecosystem/initiatives-from-domain-model-2026-06-12.md`                                | Full INIT-\* list         |
 | Share note                | `docs/operations/coordination/outbound/share-note-trade-ecosystem-lanes-for-fabric-2026-06-12.md` | Paste to team             |
-| Canon handoff (outbound)  | `docs/operations/coordination/to-canon-os-trade-ecosystem-lanes-2026-06-12.md`                    | Ratification track        |
-| Bridge handoff (outbound) | `docs/operations/coordination/to-bridge-os-trade-ecosystem-lanes-registry-2026-06-12.md`          | Registry sync             |
+| Canon handoff (outbound)  | `docs/operations/coordination/outbound/to-canon-os-trade-ecosystem-lanes-2026-06-12.md`           | Ratification track        |
+| Bridge handoff (outbound) | `docs/operations/coordination/outbound/to-bridge-os-trade-ecosystem-lanes-registry-2026-06-12.md` | Registry sync             |
 
 ---
 
@@ -93,7 +93,7 @@ A multi-hour ecosystem strategy session produced a **corrected domain model** fo
 - [x] **Ack** bridge handoff — `XR-BRIDGE-LANES-REGISTRY-001` done (bridge log 2026-06-11)
 - [ ] **Ack** canon handoff when INST-F-006 frame published
 - [x] **Do not** duplicate normative protocol text — link canon-os utilities
-- [x] **Reply** sprint authority eval — `from-fabric-os-sprint-authority-eval-2026-06-12.md`
+- [x] **Reply** sprint authority eval — `inbound/fabric-b/from-fabric-os-sprint-authority-eval-2026-06-12.md`
 
 ---
 

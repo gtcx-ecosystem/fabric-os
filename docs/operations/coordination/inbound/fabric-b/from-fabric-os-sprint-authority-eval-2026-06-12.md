@@ -16,7 +16,7 @@ protocol: P24
 priority: P1
 blocksIR: false
 authorityClass: R
-inReplyTo: from-bridge-os-sprint-authority-ceremony-planning-2026-06-12.md
+inReplyTo: inbound/fabric-b/from-bridge-os-sprint-authority-ceremony-planning-2026-06-12.md
 ---
 
 # Sprint authority evaluation — fabric-os (L2 programme coordination)

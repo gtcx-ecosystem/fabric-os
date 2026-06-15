@@ -42,10 +42,10 @@ The compliance-gateway HTTP API is the substrate's primary surface for consumers
 
 Two distinct auth modes coexist on the gateway:
 
-| Mode            | Where used                                                       | Headers                                                                                                                                                     |
-| --------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Bearer**      | All `/v1/*` endpoints + `/health` (unauth) + `/metrics` (unauth) | `Authorization: Bearer <token>`                                                                                                                             |
-| **Signed-edge** | `/audit/bundles` (mobile contract)                               | 9-field signed envelope per [`01-docs/04-ops/runbooks/audit-signing-key-rotation.md`](../operations/runbooks/audit-signing-key-rotation.md) §canonical form |
+| Mode            | Where used                                                       | Headers                                                                                                                                                              |
+| --------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Bearer**      | All `/v1/*` endpoints + `/health` (unauth) + `/metrics` (unauth) | `Authorization: Bearer <token>`                                                                                                                                      |
+| **Signed-edge** | `/audit/bundles` (mobile contract)                               | 9-field signed envelope per [`01-docs/04-ops/runbooks/audit-signing-key-rotation.md`](../operations/runbooks/audit-dr/audit-signing-key-rotation.md) §canonical form |
 
 Bearer-token permissions follow the principal model:
 
@@ -108,7 +108,7 @@ The gateway intentionally does **not** expose:
 
 - [`openapi.yaml`](./openapi.yaml) — canonical spec
 - [`../architecture/narratives/system-overview.md`](../architecture/narratives/system-overview.md) — system architecture
-- [`../architecture/compliance-substrate-deep-dive.md`](../architecture/compliance-substrate-deep-dive.md) — long-form architecture + failure modes
-- [`../operations/runbooks/deploy.md`](../operations/runbooks/deploy.md) — deployment runbook
+- [`../architecture/narratives/compliance-substrate-deep-dive.md`](../architecture/narratives/compliance-substrate-deep-dive.md) — long-form architecture + failure modes
+- [`../operations/runbooks/audit-dr/deploy.md`](../operations/runbooks/audit-dr/deploy.md) — deployment runbook
 - [`../ops/security/narrative/threat-model-2026-05.md`](../../../../ops/security/narrative/threat-model-2026-05.md) — STRIDE coverage of API surface
 - Source: [`platform/tools/compliance-gateway/src/server.mjs`](../../platform/tools/compliance-gateway/src/server.mjs)

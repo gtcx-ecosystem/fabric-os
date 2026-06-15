@@ -1,17 +1,9 @@
 {
   "schema": "gtcx://fabric-os/session-archive/v1",
-  "at": "2026-06-15T12:52:31.530Z",
+  "at": "2026-06-15T13:00:00.000Z",
   "repo": "fabric-os",
-  "archiveDate": "2026-06-15",
-  "keptHandoff": "handoff-init-gtcx-infra-secas-fabric-6-15-kimi-2026-06-15.md",
-  "moved": [
-    {
-      "from": "sessions/handoffs/handoff-init-gtcx-infra-secas-d0bfedab-2026-06-15.md",
-      "to": "sessions/archive/2026-06-15/handoff-init-gtcx-infra-secas-d0bfedab-2026-06-15.md"
-    },
-    {
-      "from": "sessions/handoffs/handoff-secas-s2-01-fabric-6-15-cursor-2026-06-15.md",
-      "to": "sessions/archive/2026-06-15/handoff-secas-s2-01-fabric-6-15-cursor-2026-06-15.md"
-    }
-  ]
+  "policy": "archive-only-reconciled-handoffs",
+  "reconcileWitness": "sessions/ci/handoff-reconcile-latest.json",
+  "moved": [],
+  "note": "Restored unacknowledged handoffs from archive/2026-06-15/ to handoffs/ per operator policy."
 }

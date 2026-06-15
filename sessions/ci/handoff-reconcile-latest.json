@@ -1,0 +1,7 @@
+{
+  "schema": "gtcx://fabric-os/handoff-reconcile/v1",
+  "repo": "fabric-os",
+  "reconciled": [],
+  "updatedAt": null,
+  "policy": "Hand-offs listed here may be archived via session:archive:write. Unlisted hand-offs remain in sessions/handoffs/."
+}

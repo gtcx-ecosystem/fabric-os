@@ -1,0 +1,8 @@
+{
+  "schema": "gtcx://baseline-os/session-ledger-active/v1",
+  "at": "2026-06-15T17:40:25.800Z",
+  "repo": "fabric-os",
+  "sessionId": "04df2f21-6c18-4848-bde3-431c41a68753",
+  "ledgerPath": "workstream/sessions/ledger/04df2f21-6c18-4848-bde3-431c41a68753.json",
+  "protocol": "51-session-forensic-synthesis"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "gtcx://baseline-os/session-ledger/v1",
+  "sessionId": "4d443dec-a1ef-4d61-90ab-cd2c964219c3",
+  "repo": "fabric-os",
+  "startedAt": "2026-06-15T17:40:12.159Z",
+  "agentTrace": {
+    "id": "gtcx-agent-4d443dec-a1ef-4d61-90ab-cd2c964219c3",
+    "header": "x-gtcx-agent-trace-id",
+    "otelAttribute": "gtcx.agent_trace_id",
+    "traceparent": "00-896f3e2157a7a482333bf07a1b5b68fe-4dad44a442236168-01"
+  },
+  "persona": "platform-engineer",
+  "frame": "regulatory-audit",
+  "p22Head": "SECAS-S4-04",
+  "tracking": {
+    "schema": "gtcx://baseline-os/session-tracked-items/v1",
+    "spec": "baseline-os/pm/spec/session-tracked-items.json",
+    "agentReference": "workstream/sessions/TRACKED-ITEMS.md"
+  },
+  "events": [
+    {
+      "id": "b551826c-56bf-48f3-9d25-7fad4a288e50",
+      "at": "2026-06-15T17:40:12.195Z",
+      "type": "session.start",
+      "source": "hook",
+      "summary": "Session bootstrap — fabric-os",
+      "refs": ["SECAS-S4-04"],
+      "meta": {
+        "ssot": "baseline-os/platform/scripts/agent/session-ledger-init.mjs",
+        "protocol": "51-session-forensic-synthesis"
+      }
+    },
+    {
+      "id": "0a963a67-a942-47aa-883a-9feb34c9a9a8",
+      "at": "2026-06-15T17:40:12.195Z",
+      "type": "p22.head",
+      "source": "hook",
+      "summary": "P22 head: SECAS-S4-04",
+      "refs": ["SECAS-S4-04"],
+      "meta": {
+        "persona": "platform-engineer",
+        "frame": "regulatory-audit"
+      }
+    },
+    {
+      "id": "df87c8b3-7219-41a0-9d59-b58a2616b639",
+      "at": "2026-06-15T17:40:12.200Z",
+      "type": "session.compliance",
+      "source": "hook",
+      "summary": "Agent attests P51 forensic capture: session:init active; session:record obligation for gems, bugs, CI insights during work; session:open-items at closure.",
+      "refs": ["SECAS-S4-04"],
+      "meta": {
+        "protocol": "51-session-forensic-synthesis",
+        "agentObligation": ["session:record during work", "session:open-items at closure"],
+        "complianceGate": "session:compliance:check"
+      }
+    }
+  ],
+  "lastRecordedAt": "2026-06-15T17:40:12.200Z"
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "gtcx://fabric-os/session-transcript-index/v1",
+  "sessionId": "04df2f21-6c18-4848-bde3-431c41a68753",
+  "repo": "fabric-os",
+  "startedAt": "2026-06-15T17:40:25.760Z",
+  "ledgerPath": "workstream/sessions/ledger/04df2f21-6c18-4848-bde3-431c41a68753.json",
+  "transcriptPath": null,
+  "operatorSource": null,
+  "handoffPath": null
+}

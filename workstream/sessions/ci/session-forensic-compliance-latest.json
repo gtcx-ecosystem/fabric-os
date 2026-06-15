@@ -1,0 +1,23 @@
+{
+  "schema": "gtcx://baseline-os/session-forensic-compliance/v1",
+  "at": "2026-06-15T17:40:25.806Z",
+  "repo": "fabric-os",
+  "protocol": "51-session-forensic-synthesis",
+  "ok": true,
+  "errors": [],
+  "sessionId": "04df2f21-6c18-4848-bde3-431c41a68753",
+  "ledgerPath": "workstream/sessions/ledger/04df2f21-6c18-4848-bde3-431c41a68753.json",
+  "eventCount": 3,
+  "steps": [
+    {
+      "step": "session:init",
+      "ok": true
+    },
+    {
+      "step": "session:record",
+      "ok": true,
+      "type": "session.compliance",
+      "recorded": true
+    }
+  ]
+}

@@ -1,68 +1,68 @@
 {
   "$schema": "gtcx://fabric-os/aiops-check-witness/v1",
   "version": "1.0.0",
-  "updated": "2026-06-15T16:41:03.532Z",
+  "updated": "2026-06-15T16:45:53.872Z",
   "repo": "fabric-os",
   "lane": "AIOps",
-  "protocolId": "P53-AIOPS-AS-A-SERVICE",
+  "protocolId": "P49-AIOPS-AS-A-SERVICE",
   "overall": "PASS",
-  "foundationScore100": 100,
-  "transformationalScore100": 98,
+  "foundationScore100": 97,
+  "transformationalScore100": 92,
   "pillars": [
     {
       "id": "compliance",
       "score": 100,
-      "evidence": "spec+runbook+registers"
+      "evidence": "spec+registers"
     },
     {
       "id": "technicalExcellence",
       "score": 100,
-      "evidence": "check+tests+scripts"
+      "evidence": "harness"
     },
     {
       "id": "craft",
       "score": 100,
-      "evidence": "frontmatter"
+      "evidence": "runbook"
     },
     {
       "id": "worldClass",
-      "score": 100,
-      "evidence": "docs six-pack subset"
+      "score": 85,
+      "evidence": "substrate lane"
     },
     {
       "id": "trustAndSafety",
       "score": 100,
-      "evidence": "authority+redaction"
+      "evidence": "no secrets in registers"
     },
     {
       "id": "creativityInnovation",
       "score": 100,
-      "evidence": "signals paths"
+      "evidence": "signals-register"
     },
     {
       "id": "commercialValue",
-      "score": 100,
-      "evidence": "injection-suite"
+      "score": 80,
+      "evidence": "MTTR substrate"
     },
     {
       "id": "defensiveMoat",
-      "score": 100,
-      "evidence": "anomaly-detector"
+      "score": 85,
+      "evidence": "anomaly signals SoR"
     },
     {
       "id": "agenticEmpowerment",
       "score": 100,
-      "evidence": "harness"
+      "evidence": "aiops:check:write"
     },
     {
       "id": "productEcosystemIntegration",
-      "score": 85,
-      "evidence": "handoff"
+      "score": 100,
+      "evidence": "bridge fleet harness"
     },
     {
       "id": "ipMagic",
-      "score": 100,
-      "evidence": "P53 hub"
+      "score": 85,
+      "evidence": "P49 framework"
     }
   ],
   "errors": []

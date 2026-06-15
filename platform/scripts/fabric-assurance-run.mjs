@@ -64,6 +64,11 @@ function runShell(command, cwd) {
   };
 }
 
+function resolveRunCwd(entry) {
+  if (entry.cwd === 'fabric-os') return FABRIC;
+  return BRIDGE;
+}
+
 function executeIndependentRuns(evaluateWitness, catalog) {
   const runIds = [...new Set((evaluateWitness.runs ?? []).map((r) => r.id))];
   const executed = [];
@@ -73,7 +78,7 @@ function executeIndependentRuns(evaluateWitness, catalog) {
     if (!entry) continue;
     if (entry.independent !== true) continue;
     if (entry.delegate !== 'fabric-os') continue;
-    const cwd = entry.delegate === 'fabric-os' ? BRIDGE : BRIDGE;
+    const cwd = resolveRunCwd(entry);
     const result = WRITE ? runShell(entry.command, cwd) : { ok: true, dryRun: true, command: entry.command };
     executed.push({ id: runId, label: entry.label, witness: entry.witness, ...result });
   }

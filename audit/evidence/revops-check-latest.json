@@ -1,0 +1,40 @@
+{
+  "schema": "gtcx://fabric-os/revops-check/v1",
+  "opsLane": "RevOps",
+  "checkedAt": "2026-06-15T16:39:25.907Z",
+  "owner": "bridge-os",
+  "registerHost": "fabric-os",
+  "branch": "feature/fabric-ops-w1",
+  "mergedFrom": "feature/revlops-lane",
+  "gates": {
+    "opsDoc": {
+      "ok": true
+    },
+    "revopsRegister": {
+      "ok": true
+    },
+    "gtmRegister": {
+      "ok": true
+    },
+    "pricingStrategy": {
+      "ok": true
+    },
+    "bridgeSpec": {
+      "ok": true
+    },
+    "revops_friction": {
+      "ok": true,
+      "exitCode": 0
+    },
+    "revops_unit_economics": {
+      "ok": true,
+      "exitCode": 0
+    },
+    "revops_pricing": {
+      "ok": true,
+      "exitCode": 0
+    }
+  },
+  "ok": true,
+  "handoff": "OPS-FABRIC-W1-REVOPS-MERGE"
+}

@@ -2,7 +2,7 @@
   "schema": "gtcx://fabric-os/revops-unit-economics/v1",
   "opsLane": "RevOps",
   "frictionItem": "REV-ECON-01",
-  "checkedAt": "2026-06-15T16:36:05.547Z",
+  "checkedAt": "2026-06-15T16:39:29.662Z",
   "owner": "bridge-os",
   "registerHost": "fabric-os",
   "gates": {

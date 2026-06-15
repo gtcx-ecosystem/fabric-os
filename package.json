@@ -97,6 +97,10 @@
     "haas:friction:check:write": "node platform/scripts/haas-friction-check.mjs --write",
     "aaas:friction:check": "node platform/scripts/aaas-friction-check.mjs",
     "aaas:friction:check:write": "node platform/scripts/aaas-friction-check.mjs --write",
+    "legal:friction:check": "node platform/scripts/legal-friction-check.mjs",
+    "legal:friction:check:write": "node platform/scripts/legal-friction-check.mjs --write",
+    "legalops:check": "node platform/scripts/legalops-check.mjs",
+    "legalops:check:write": "node platform/scripts/legalops-check.mjs --write",
     "payops:providers:check": "node platform/scripts/payops-providers-check.mjs",
     "payops:providers:check:write": "node platform/scripts/payops-providers-check.mjs --write",
     "payops:check": "node platform/scripts/payops-check.mjs",
@@ -162,7 +166,9 @@
     "agent:auto-dev:check": "node ../bridge-os/platform/scripts/checks/check-agent-auto-dev-local.mjs",
     "pm:folder:check": "node ../bridge-os/platform/scripts/workspace/pm-folder-check.mjs",
     "revops:pricing:check": "node platform/scripts/revops-pricing-check.mjs",
-    "revops:pricing:check:write": "node platform/scripts/revops-pricing-check.mjs --write"
+    "revops:pricing:check:write": "node platform/scripts/revops-pricing-check.mjs --write",
+    "revops:check": "node platform/scripts/revops-check.mjs",
+    "revops:check:write": "node platform/scripts/revops-check.mjs --write"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

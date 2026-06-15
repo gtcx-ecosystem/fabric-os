@@ -24,10 +24,12 @@
     {
       "id": "REV-PRICE-01",
       "priority": "P2",
-      "status": "open",
+      "status": "done",
       "title": "Tier pricing strategy SoR linked from PRD economics sections",
       "blocksIR": false,
-      "class": "R"
+      "class": "R",
+      "evidence": "audit/evidence/revops-pricing-check-latest.json",
+      "closedAt": "2026-06-15"
     }
   ]
 }

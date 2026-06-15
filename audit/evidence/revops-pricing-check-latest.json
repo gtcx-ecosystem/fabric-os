@@ -1,0 +1,35 @@
+{
+  "schema": "gtcx://fabric-os/revops-pricing-check/v1",
+  "opsLane": "RevOps",
+  "frictionItem": "REV-PRICE-01",
+  "checkedAt": "2026-06-15T14:37:36.645Z",
+  "owner": "bridge-os",
+  "registerHost": "fabric-os",
+  "gates": {
+    "pricingSoR": {
+      "ok": true
+    },
+    "tierCatalog": {
+      "ok": true,
+      "count": 4
+    },
+    "productGoalsLink": {
+      "ok": true,
+      "path": "pm/revops-pricing-strategy.json"
+    },
+    "prdEconomicsLink": {
+      "ok": true
+    },
+    "prdRefs": {
+      "ok": true
+    },
+    "prdIndex": {
+      "ok": true
+    },
+    "revPrice01": {
+      "ok": true,
+      "status": "done"
+    }
+  },
+  "ok": true
+}

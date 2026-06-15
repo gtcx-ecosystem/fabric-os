@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "repo": "fabric-os",
   "tier": "platform",
-  "updated": "2026-06-14",
+  "updated": "2026-06-15",
   "vision": {
     "statement": "Sovereign deploy substrate — EKS/staging, SecOps, fleet health, observability",
     "horizon": "2026-2028"
@@ -54,9 +54,9 @@
     "finOpsRollup": {
       "owner": "fabric-os",
       "command": "baseline cost-stats --json",
-      "note": "Token/cloud spend attribution feeds RevOps margin analysis — not payment rails (PayOps)."
+      "note": "Token/cloud spend feeds RevOps margin — not PayOps."
     },
-    "pricingSoR": "pm/revops-friction-register.json"
+    "pricingSoR": "pm/revops-pricing-strategy.json"
   },
   "activeMilestone": {
     "id": "SECAS-S4-pentest-remediation",

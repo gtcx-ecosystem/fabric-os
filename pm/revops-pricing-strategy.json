@@ -1,0 +1,63 @@
+{
+  "$schema": "gtcx://fabric-os/revops-pricing-strategy/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "opsLane": "RevOps",
+  "owner": "bridge-os",
+  "registerHost": "fabric-os",
+  "initiative": "INIT-GTCX-SERVICE-FABRIC",
+  "principle": "CRO office tier design — pricing strategy and packaging economics. Payment execution remains PayOps.",
+  "prdRefs": ["prd-product-charter"],
+  "productGoalsRef": "pm/spec/product-goals.json",
+  "gtmTierIndex": "audit/gtm-audit-2026-06-05.md",
+  "tiers": [
+    {
+      "id": "GR-T1",
+      "label": "Library / reference",
+      "motion": "Self-serve docs",
+      "pricingModel": "included",
+      "revenueType": "enablement",
+      "status": "active"
+    },
+    {
+      "id": "GR-T2-partial",
+      "label": "Integrator pilot",
+      "motion": "Sovereign pilot substrate",
+      "pricingModel": "pilot-fee-plus-usage",
+      "revenueType": "pilot-revenue",
+      "status": "active",
+      "witness": "audit/gtm-audit-2026-06-05.md"
+    },
+    {
+      "id": "GR-T2",
+      "label": "Integrator production",
+      "motion": "Production sovereign deploy",
+      "pricingModel": "subscription-plus-infra-pass-through",
+      "revenueType": "arr",
+      "status": "planned"
+    },
+    {
+      "id": "GR-T3",
+      "label": "Ecosystem sovereign",
+      "motion": "Continental rail",
+      "pricingModel": "enterprise-agreement",
+      "revenueType": "strategic-arr",
+      "status": "planned"
+    }
+  ],
+  "packaging": {
+    "functionalProducts": ["DaaS", "SECaaS", "GTMaaS"],
+    "bundles": [
+      {
+        "id": "fabric-pilot-substrate",
+        "tiers": ["GR-T2-partial"],
+        "includes": ["InfraOps", "DevOps", "SecOps witness prep"]
+      }
+    ]
+  },
+  "authority": {
+    "pricingChanges": "S",
+    "blocksIR": false,
+    "note": "Human countersigns published price changes."
+  }
+}

@@ -17,6 +17,7 @@ initiative: INIT-GTCX-SERVICE-FABRIC
 
 **GTM friction SoR:** `pm/gtm-friction-register.json`  
 **Economics friction SoR:** `pm/revops-friction-register.json`  
+**Pricing strategy SoR:** `pm/revops-pricing-strategy.json`
 **Operator doc (GTMaaS):** [gtm-as-a-service.md](./gtm-as-a-service.md)
 
 ## Owns
@@ -40,6 +41,7 @@ pnpm revops:friction:check
 pnpm revops:friction:check:write
 pnpm revops:unit-economics:check
 pnpm revops:unit-economics:check:write
+pnpm revops:pricing:check:write
 pnpm ecosystem:fabric:check   # from bridge-os cwd sibling
 ```
 

@@ -1,6 +1,79 @@
 {
-  "schema": "gtcx://pm/shipping-status/v1",
+  "schema": "gtcx://pm/shipping-status-report/v1",
   "repo": "fabric-os",
-  "generatedAt": "2026-06-13T22:41:18.129Z",
-  "note": "Scaffold for shipping-culture compliance"
+  "productName": "fabric-os",
+  "updated": "2026-06-15",
+  "composite100": 100,
+  "scoreCap": null,
+  "tracks": [
+    {
+      "id": "fleet-gates",
+      "label": "Fleet gates",
+      "subtitle": "P35 + assurance fabric",
+      "progressPct": 100,
+      "statusNote": "SecOps / DevOps / InfraOps programme SoR (DaaS · SECaaS IDs stable)",
+      "bar": "████████████████████"
+    },
+    {
+      "id": "shipping-culture",
+      "label": "Shipping culture PM",
+      "subtitle": "pm/ R1 + ProductOps witness",
+      "progressPct": 100,
+      "statusNote": "pm:folder:check R1 · pm:shipping:report wired",
+      "bar": "████████████████████"
+    },
+    {
+      "id": "product-depth",
+      "label": "Assurance delivery",
+      "subtitle": "SECAS + friction registers",
+      "progressPct": 85,
+      "statusNote": "SECAS-S2-01 awaiting vendor report (Class A parallel)",
+      "bar": "█████████████████░░░"
+    }
+  ],
+  "narrative": {
+    "currentPhase": "assurance fabric owner — SECAS vendor calendar witness prep",
+    "nextMilestone": "Vendor report ingest post 2026-06-21",
+    "preemptedNote": null
+  },
+  "lifts": [
+    {
+      "id": "SECAS-S2-01-INGEST",
+      "title": "Ingest vendor pen-test report after execution window",
+      "authorityClass": "Class A",
+      "owner": "fabric-os",
+      "impact": "closes SECAS-S2-01"
+    },
+    {
+      "id": "INIT-SHIPPING-CULTURE",
+      "title": "Shipping position in every status update via pm:shipping:report",
+      "authorityClass": "Class R",
+      "owner": "fabric-os",
+      "impact": "ProductOps witness — shippable ≠ roadmap-complete"
+    }
+  ],
+  "bottomLine": {
+    "position": "Fabric gates green; ProductOps pm/ R1 sealed; vendor ingest calendar-gated.",
+    "gatingWork": "None — ops:check and pm folder R1 green.",
+    "scoreCap": "—",
+    "nextStrategicMove": "pnpm pm:shipping:report -- --write && pnpm agent:next-work"
+  },
+  "definitionOfDone": {
+    "deploy": "deploy",
+    "referenceGrade": "reference-grade",
+    "deployMinComposite100": null,
+    "referenceMinComposite100": null
+  },
+  "activeWork": {
+    "id": "SECAS-S2-01",
+    "title": "fabric SECAS pen-test + vendor report ingest",
+    "status": "in_progress"
+  },
+  "auditRef": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os-productops/audit/evidence/composite-audit-latest.json",
+  "sources": {
+    "tracks": "pm/shipping-tracks.json",
+    "completion": "pm/completion-model.json",
+    "backlog": "ops/pm/backlog.json"
+  },
+  "markdown": "## Here you are on the **fabric-os** roadmap (plain terms)\n\n**Fleet gates**  `████████████████████`  \n_P35 + assurance fabric — SecOps / DevOps / InfraOps programme SoR (DaaS · SECaaS IDs stable)_\n\n**Shipping culture PM**  `████████████████████`  \n_pm/ R1 + ProductOps witness — pm:folder:check R1 · pm:shipping:report wired_\n\n**Assurance delivery**  `█████████████████░░░`  \n_SECAS + friction registers — SECAS-S2-01 awaiting vendor report (Class A parallel)_\n\nYou are **assurance fabric owner — SECAS vendor calendar witness prep**.\n\n**Next strategic milestone:** Vendor report ingest post 2026-06-21\n\n### What lifts the scores (in order)\n\n1. **SECAS-S2-01-INGEST** (Class A, fabric-os) — Ingest vendor pen-test report after execution window\n   _closes SECAS-S2-01_\n2. **INIT-SHIPPING-CULTURE** (Class R, fabric-os) — Shipping position in every status update via pm:shipping:report\n   _ProductOps witness — shippable ≠ roadmap-complete_\n\n### Bottom line\n\nFabric gates green; ProductOps pm/ R1 sealed; vendor ingest calendar-gated.\nGating work: None — ops:check and pm folder R1 green.\nComposite audit score: **100/100**.\n\n### Definition of Done (reference)\n\n- **Deploy:** deploy (min composite —)\n- **GA / reference:** reference-grade (min composite —)\n\n**Active story:** `SECAS-S2-01` — fabric SECAS pen-test + vendor report ingest (in_progress)"
 }

@@ -143,6 +143,7 @@
     "generate:secas-roadmap": "node platform/scripts/generate-secas-execution-roadmap.mjs",
     "pm:sync": "node platform/scripts/workspace/pm-sync.mjs",
     "pm:status": "node platform/scripts/workspace/pm-status.mjs",
+    "pm:shipping:report": "node platform/scripts/workspace/shipping-status-report.mjs",
     "config:stubs:sync": "node platform/scripts/config/sync-root-stubs.mjs",
     "config:stubs:check": "node platform/scripts/config/sync-root-stubs.mjs --check",
     "validate:rag-config": "node ../baseline-os/platform/scripts/validate-rag-config.mjs --root .",

@@ -1,6 +1,6 @@
 # sessions
 
-Operational continuity for agent sessions.
+Operational continuity for agent sessions. Canonical path: `workstream/sessions/` (P35 v5).
 
 - `handoffs/` — durable hand-off docs for the next agent (Protocol 49)
 - `ci/` — session-specific CI witnesses (closure bar, open-items, hand-off)

@@ -1,0 +1,108 @@
+{
+  "schema": "gtcx://fabric-os/legalops-check/v1",
+  "opsLane": "LegalOps",
+  "protocol": "P45-LEGAL-AS-A-SERVICE",
+  "checkedAt": "2026-06-15T16:39:27.358Z",
+  "owner": "fabric-os",
+  "programmeOwner": "agile-os",
+  "branch": "feature/fabric-ops-w1",
+  "gates": {
+    "spec": {
+      "ok": true
+    },
+    "opsDoc": {
+      "ok": true
+    },
+    "frictionRegister": {
+      "ok": true
+    },
+    "manifest": {
+      "ok": true
+    },
+    "sovereignRegister": {
+      "ok": true
+    },
+    "frictionCheck": {
+      "ok": true,
+      "exitCode": 0
+    },
+    "frictionWitness": {
+      "ok": true
+    },
+    "fleetLegalProgram": {
+      "ok": true,
+      "exitCode": 0
+    },
+    "agileProgramSpec": {
+      "ok": true
+    },
+    "agileProgramCheck": {
+      "ok": true,
+      "exitCode": 0
+    },
+    "programClosed": {
+      "ok": true
+    }
+  },
+  "pillars": [
+    {
+      "id": "compliance",
+      "score": 100,
+      "evidence": "spec+runbook+registers+agile-programme"
+    },
+    {
+      "id": "technicalExcellence",
+      "score": 100,
+      "evidence": "friction+fleet+programme checks"
+    },
+    {
+      "id": "craft",
+      "score": 100,
+      "evidence": "P45 protocol + authority classes"
+    },
+    {
+      "id": "worldClass",
+      "score": 100,
+      "evidence": "fabric+agile runbooks"
+    },
+    {
+      "id": "trustAndSafety",
+      "score": 100,
+      "evidence": "blocksIR:false + Class S crosswalk"
+    },
+    {
+      "id": "creativityInnovation",
+      "score": 100,
+      "evidence": "harness rollup in register"
+    },
+    {
+      "id": "commercialValue",
+      "score": 100,
+      "evidence": "Class S sovereign items approved"
+    },
+    {
+      "id": "defensiveMoat",
+      "score": 100,
+      "evidence": "dual register SoR"
+    },
+    {
+      "id": "agenticEmpowerment",
+      "score": 100,
+      "evidence": "pnpm legalops:check:write"
+    },
+    {
+      "id": "productEcosystemIntegration",
+      "score": 100,
+      "evidence": "fleet legal-program witness"
+    },
+    {
+      "id": "ipMagic",
+      "score": 100,
+      "evidence": "P45 legal-program framework"
+    }
+  ],
+  "foundationScore100": 100,
+  "minPillarScore": 100,
+  "ok": true,
+  "handoff": "XR-BRIDGE-CORE-OPS-FABRIC-W1-001"
+}

@@ -3,19 +3,12 @@
   "repo": "fabric-os",
   "repoKind": "infra",
   "pilotDeep": false,
-  "ok": false,
-  "score100": 75,
-  "openP1": 1,
+  "ok": true,
+  "score100": 100,
+  "openP1": 0,
   "openP2": 0,
-  "itemsPass": 3,
+  "itemsPass": 4,
   "itemsTotal": 4,
-  "violations": [
-    {
-      "packId": "UX-P21-CORE",
-      "itemId": "exr-pack-valid",
-      "severity": "P1",
-      "detail": "FAIL: governance block required"
-    }
-  ],
-  "at": "2026-06-11T21:39:19.208Z"
+  "violations": [],
+  "at": "2026-06-15T16:38:44.631Z"
 }

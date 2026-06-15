@@ -1,0 +1,35 @@
+{
+  "$schema": "gtcx://fabric-os/legalops-as-a-service/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "opsLane": "LegalOps",
+  "owner": "fabric-os",
+  "programmeOwner": "agile-os",
+  "registerOwner": "canon-os",
+  "coOwner": "canon-os",
+  "initiative": "INIT-GTCX-SERVICE-FABRIC",
+  "protocol": "P45-LEGAL-AS-A-SERVICE",
+  "status": "wave-1-active",
+  "principle": "Class S legal gates are parallel sovereign lanes — fabric friction register + sovereign crosswalk; product repos consume manifest href only.",
+  "policySoR": {
+    "frictionRegister": "fabric-os/pm/legal-friction-register.json",
+    "sovereignRegister": "fabric-os/pm/sovereign-approval-register.json",
+    "fleetProtocol": "bridge-os/pm/spec/ecosystem-legal-program-protocol.json",
+    "humanGates": "canon-os/ops/coordination/hub-narrative/human-gates.manifest.json"
+  },
+  "harness": {
+    "check": "pnpm legalops:check",
+    "write": "pnpm legalops:check:write",
+    "friction": "pnpm legal:friction:check:write",
+    "fleet": "pnpm --dir ../bridge-os ecosystem:legal-program:check:write",
+    "programme": "pnpm --dir ../agile-os legalops:program:check:write"
+  },
+  "witness": {
+    "local": "audit/evidence/legalops-check-latest.json",
+    "friction": "audit/evidence/legal-friction-check-latest.json",
+    "fleet": "bridge-os/pm/ci/ops-lanes-100/legalops-fleet-latest.json",
+    "programme": "agile-os/audit/evidence/legalops-program-check-latest.json"
+  },
+  "scopes": ["class-s-gates", "sow", "dtf", "ext-inf", "parallel-lane-messaging"],
+  "forbiddenInProductP22": true
+}

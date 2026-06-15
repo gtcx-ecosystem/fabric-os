@@ -42,6 +42,22 @@
       "max": 90
     }
   },
+  "economics": {
+    "unitEconomics": {
+      "soR": "pm/spec/product-goals.json",
+      "witness": "audit/evidence/revops-unit-economics-latest.json",
+      "rollupSources": [
+        "audit/evidence/five-pillar-latest.json",
+        "pm/revops-friction-register.json"
+      ]
+    },
+    "finOpsRollup": {
+      "owner": "fabric-os",
+      "command": "baseline cost-stats --json",
+      "note": "Token/cloud spend attribution feeds RevOps margin analysis — not payment rails (PayOps)."
+    },
+    "pricingSoR": "pm/revops-friction-register.json"
+  },
   "activeMilestone": {
     "id": "SECAS-S4-pentest-remediation",
     "title": "SECAS-S4 — pen-test findings remediation track",

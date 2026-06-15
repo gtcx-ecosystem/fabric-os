@@ -36,6 +36,10 @@ initiative: INIT-GTCX-SERVICE-FABRIC
 ```bash
 cat pm/gtm-friction-register.json
 cat pm/revops-friction-register.json
+pnpm revops:friction:check
+pnpm revops:friction:check:write
+pnpm revops:unit-economics:check
+pnpm revops:unit-economics:check:write
 pnpm ecosystem:fabric:check   # from bridge-os cwd sibling
 ```
 

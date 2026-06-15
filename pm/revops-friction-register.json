@@ -1,7 +1,7 @@
 {
   "$schema": "gtcx://fabric-os/revops-friction-register/v1",
   "version": "1.0.0",
-  "updated": "2026-06-14",
+  "updated": "2026-06-15",
   "program": "RevOps",
   "opsLane": "RevOps",
   "opsDisplayProgram": "RevOps",
@@ -14,10 +14,12 @@
     {
       "id": "REV-ECON-01",
       "priority": "P1",
-      "status": "open",
+      "status": "done",
       "title": "Fleet unit economics witness — product-goals economics + FinOps rollup",
       "blocksIR": false,
-      "class": "R"
+      "class": "R",
+      "evidence": "audit/evidence/revops-unit-economics-latest.json",
+      "closedAt": "2026-06-15"
     },
     {
       "id": "REV-PRICE-01",

@@ -2,7 +2,7 @@
   "schema": "gtcx://fabric-os/revops-pricing-check/v1",
   "opsLane": "RevOps",
   "frictionItem": "REV-PRICE-01",
-  "checkedAt": "2026-06-15T15:13:57.618Z",
+  "checkedAt": "2026-06-15T16:36:05.802Z",
   "owner": "bridge-os",
   "registerHost": "fabric-os",
   "gates": {

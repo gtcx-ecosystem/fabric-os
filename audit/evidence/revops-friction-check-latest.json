@@ -1,7 +1,7 @@
 {
   "schema": "gtcx://fabric-os/revops-friction-check/v1",
   "opsLane": "RevOps",
-  "checkedAt": "2026-06-15T15:13:57.422Z",
+  "checkedAt": "2026-06-15T16:36:05.282Z",
   "owner": "bridge-os",
   "registerHost": "fabric-os",
   "gates": {

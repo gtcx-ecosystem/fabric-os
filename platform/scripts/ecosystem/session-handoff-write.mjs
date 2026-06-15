@@ -163,7 +163,10 @@ function runOpenItems() {
   if (TRANSCRIPT && !isJsonlTranscript(TRANSCRIPT)) {
     return parsePlainTextTranscript(TRANSCRIPT);
   }
-  const script = join(ROOT, '../baseline-os/platform/scripts/agent/session-open-items.mjs');
+  const runOpenItemsScript = join(ROOT, 'platform/scripts/ecosystem/session/session-open-items.mjs');
+  const script = existsSync(runOpenItemsScript)
+    ? runOpenItemsScript
+    : join(ROOT, '../baseline-os/platform/scripts/agent/session-open-items.mjs');
   const args = ['node', `"${script}"`, '--repo', `"${ROOT}"`, '--json'];
   if (TRANSCRIPT) args.push('--transcript', `"${TRANSCRIPT}"`);
   const r = spawnSync(args.join(' '), { shell: true, cwd: ROOT, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 });
@@ -196,6 +199,37 @@ function ensureSessionsTree() {
   for (const d of ['archive', 'handoffs', 'transcripts', 'ci', 'retrospectives']) {
     mkdirSync(join(SESSIONS_DIR, d), { recursive: true });
   }
+}
+
+function renderTrackedItems(openItems) {
+  const buckets = openItems?.trackedItems?.buckets ?? {};
+  const order = openItems?.trackedItems?.order ?? Object.keys(buckets);
+  const lines = [];
+  const measurement = openItems?.trackedItems?.measurement;
+  if (measurement) {
+    lines.push(
+      `| Metric | Value |`,
+      `| --- | --- |`,
+      `| Commits | ${measurement.commitCount ?? 0} |`,
+      `| Paths created | ${measurement.pathsCreated ?? 0} |`,
+      `| Paths modified | ${measurement.pathsModified ?? 0} |`,
+      `| Protocols observed | ${measurement.protocolsObserved ?? 0} |`,
+      `| Protocols ignored/skipped | ${measurement.protocolsIgnored ?? 0} |`,
+      '',
+    );
+  }
+  for (const catId of order) {
+    const bucket = buckets[catId];
+    if (!bucket?.items?.length) continue;
+    lines.push(`### ${bucket.label} (${bucket.count})`);
+    for (const item of bucket.items.slice(0, 8)) {
+      const refs = item.refs?.length ? ` — \`${item.refs.join('`, `')}\`` : '';
+      lines.push(`- **${item.type}**: ${item.summary}${refs}`);
+    }
+    if (bucket.items.length > 8) lines.push(`- _…and ${bucket.items.length - 8} more_`);
+    lines.push('');
+  }
+  return lines.length ? lines.join('\n') : '_Run `pnpm session:open-items` for tracked inventory._';
 }
 
 function renderHandoff({ bind, openItems, nextWork, git, sessionId, storyOverride }) {
@@ -272,6 +306,10 @@ ${git.recent.map((c) => `- ${c}`).join('\n') || '_none_'}
 
 ${accomplished || '_No completed items recorded._'}
 
+## Tracked items (P51 inventory)
+
+${renderTrackedItems(openItems)}
+
 ## Current P22 head
 
 ${next ? `\`${next.id ?? next.storyId}\` — ${next.title ?? '—'}` : '_Run pnpm agent:next-work._'}
@@ -286,9 +324,14 @@ ${transcript || '_No transcript excerpts._'}
 
 ## Evidence index
 
+- \`sessions/TRACKED-ITEMS.md\` — agent recording taxonomy
+- \`sessions/ci/session-ledger-active.json\`
+- \`sessions/ci/session-forensic-compliance-latest.json\`
 - \`sessions/ci/session-handoff-latest.json\`
 - \`pm/ci/session-open-items-latest.json\`
 - \`.baseline/session/story-persona-bind-latest.json\`
+${openItems?.trackedItems?.buckets?.commits?.count ? `- Commits this session: ${openItems.trackedItems.measurement?.commitCount ?? openItems.trackedItems.buckets.commits.count}` : ''}
+${openItems?.synthesis?.snapshotPath ? `- \`${openItems.synthesis.snapshotPath}\`` : ''}
 ${TRANSCRIPT ? `- \`sessions/transcripts/${sessionId ?? 'index'}.json\`` : ''}
 
 ## Next actions for the receiving agent

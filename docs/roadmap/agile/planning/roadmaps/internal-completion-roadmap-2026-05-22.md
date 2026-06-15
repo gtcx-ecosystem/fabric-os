@@ -20,7 +20,7 @@ autonomy_level: permissioned
 
 **Cycle window:** 2026-05-22 → 2026-06-12 (rolling, no fixed sprint boundaries while uninterrupted)
 **Owner:** Platform Engineering (executed by Claude Opus 4.7 1M as agent-in-loop)
-**Predecessor:** [`execution-roadmap-2026-05-22.md`](./execution-roadmap-2026-05-22.md) §Cycle 2
+**Predecessor:** [`execution-roadmap-2026-05-22.md`](../../../../../audit/archive/legacy-docs-audit/execution-roadmap-2026-05-22.md) §Cycle 2
 **Purpose:** Close every remaining cycle-2 item that does **not** require an external clock (pen-test report, SOC 2 auditor selection, AWS prod credentials, live cluster access, leadership signature) before the external clocks finish ticking. When the external clocks land, the team's full bandwidth should be free for triage and re-validation, not engineering catch-up.
 
 ## Why a separate doc

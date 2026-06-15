@@ -19,7 +19,7 @@ autonomy_level: permissioned
 
 > **Team:** [Team Definition](../planning/backlog/team.md)  
 > **Backlog:** [Backlog](../planning/backlog/backlog.md)  
-> **Execution plan (canonical):** [`audit/product-management/execution-roadmap.md`](../../../../audit/product-management/execution-roadmap.md)
+> **Execution plan (canonical):** [`audit/product-management/execution-roadmap.md`../../../../../../../audit/product-management/execution-roadmap.md)
 
 ## Committed
 

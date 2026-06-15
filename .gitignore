@@ -113,3 +113,6 @@ baseline.config.json
 
 # Local Supabase CLI scratch
 supabase/
+
+# Session plain-text transcript exports (large; index JSON + handoffs are SoR)
+sessions/transcripts/*.txt

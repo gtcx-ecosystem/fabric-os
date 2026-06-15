@@ -18,8 +18,10 @@ const WRITE = process.argv.includes('--write');
 const txIdx = process.argv.indexOf('--transcript');
 const TRANSCRIPT = txIdx >= 0 ? resolve(process.argv[txIdx + 1]) : null;
 const sidIdx = process.argv.indexOf('--session-id');
+const storyIdx = process.argv.indexOf('--story');
+const STORY_OVERRIDE = storyIdx >= 0 ? process.argv[storyIdx + 1] : null;
 const SESSION_ID =
-  sidIdx >= 0 ? process.argv[sidIdx + 1] : TRANSCRIPT ? basename(dirname(TRANSCRIPT)).slice(0, 8) : null;
+  sidIdx >= 0 ? process.argv[sidIdx + 1] : TRANSCRIPT ? basename(TRANSCRIPT).replace(/\.[^.]+$/, '').slice(0, 24) : null;
 
 const SESSIONS_DIR = join(ROOT, 'sessions');
 const HANDOFF_DIR = join(SESSIONS_DIR, 'handoffs');
@@ -64,7 +66,103 @@ function runNextWork() {
   }
 }
 
+function isJsonlTranscript(path) {
+  if (!path || !existsSync(path)) return false;
+  const first = readFileSync(path, 'utf8').split('\n').find((l) => l.trim());
+  if (!first) return false;
+  try {
+    const row = JSON.parse(first);
+    return row && typeof row === 'object' && 'role' in row;
+  } catch {
+    return false;
+  }
+}
+
+const ID_PATTERNS = [
+  /\b(SECAS-S\d+-\d+)\b/g,
+  /\b(INIT-[A-Z0-9-]+)\b/g,
+  /\b(XR-[A-Z0-9-]+)\b/g,
+  /\b(COMPOSITE-[A-Z0-9-]+)\b/g,
+  /\b(BG-\d+-\d+)\b/g,
+  /\b(EXT-INF-\d+)\b/g,
+];
+
+function parsePlainTextTranscript(path) {
+  const text = readFileSync(path, 'utf8');
+  const lines = text.split('\n');
+  const userQueries = [];
+  const completed = [];
+  const openItems = [];
+  const mentionedIds = new Set();
+
+  for (const line of lines) {
+    for (const pat of ID_PATTERNS) {
+      pat.lastIndex = 0;
+      let m;
+      while ((m = pat.exec(line)) !== null) mentionedIds.add(m[1]);
+    }
+    const trimmed = line.trim();
+    if (/^✨\s+/.test(trimmed)) {
+      userQueries.push(trimmed.replace(/^✨\s+/, '').slice(0, 300));
+      continue;
+    }
+    if (/^baseline start$/i.test(trimmed) || trimmed === 'baseline start') {
+      userQueries.push('baseline start');
+      continue;
+    }
+    if (/^commit [0-9a-f]{7,}\b/i.test(trimmed) || /^[0-9a-f]{7,}\s+\w+\(/.test(trimmed)) {
+      completed.push({ kind: 'commit', detail: trimmed.slice(0, 200) });
+    }
+    if (/LLM provider error|rate_limit|Queued message dropped|context:/i.test(trimmed)) {
+      openItems.push({
+        type: 'blocker',
+        id: 'session-interrupted',
+        title: trimmed.slice(0, 160),
+        owner: 'session',
+        status: 'open',
+      });
+    }
+    if (/validate-all.*\d+\/\d+/i.test(trimmed) || /\d+\/\d+ pass/i.test(trimmed)) {
+      completed.push({ kind: 'gate', detail: trimmed.slice(0, 200) });
+    }
+    if (/^\d+\.\s+Docs Standard|missing docs\//i.test(trimmed)) {
+      openItems.push({
+        type: 'task',
+        id: 'docs-standard-drift',
+        title: trimmed.slice(0, 160),
+        owner: 'fabric-os',
+        status: 'open',
+      });
+    }
+  }
+
+  const uniqOpen = [];
+  const seen = new Set();
+  for (const item of openItems) {
+    const key = `${item.type}:${item.id}:${item.title?.slice(0, 40)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    uniqOpen.push(item);
+  }
+
+  return {
+    transcript: {
+      path,
+      format: 'plain-text',
+      lineCount: lines.length,
+      userQueries: [...new Set(userQueries)].slice(-15),
+      mentionedIds: [...mentionedIds],
+    },
+    completed: completed.slice(-30),
+    openItems: uniqOpen.slice(0, 25),
+    closureBar: { sessionComplete: false },
+  };
+}
+
 function runOpenItems() {
+  if (TRANSCRIPT && !isJsonlTranscript(TRANSCRIPT)) {
+    return parsePlainTextTranscript(TRANSCRIPT);
+  }
   const script = join(ROOT, '../baseline-os/platform/scripts/agent/session-open-items.mjs');
   const args = ['node', `"${script}"`, '--repo', `"${ROOT}"`, '--json'];
   if (TRANSCRIPT) args.push('--transcript', `"${TRANSCRIPT}"`);
@@ -100,8 +198,14 @@ function ensureSessionsTree() {
   }
 }
 
-function renderHandoff({ bind, openItems, nextWork, git, sessionId }) {
-  const story = bind?.storyId ?? nextWork?.next?.storyId ?? nextWork?.nextWorkItem?.id ?? 'UNKNOWN';
+function renderHandoff({ bind, openItems, nextWork, git, sessionId, storyOverride }) {
+  const story =
+    storyOverride ??
+    bind?.storyId ??
+    nextWork?.next?.storyId ??
+    nextWork?.nextWorkItem?.id ??
+    openItems?.transcript?.mentionedIds?.find((id) => id.startsWith('SECAS-') || id.startsWith('INIT-')) ??
+    'UNKNOWN';
   const date = isoDate();
   const title = `Hand-off — ${story}${sessionId ? ` — ${sessionId}` : ''} — ${date}`;
 
@@ -200,13 +304,26 @@ function main() {
   const nextWork = runNextWork();
   const git = gitSummary();
 
-  const story = bind?.storyId ?? nextWork?.next?.storyId ?? nextWork?.nextWorkItem?.id ?? 'session';
+  const story =
+    STORY_OVERRIDE ??
+    bind?.storyId ??
+    nextWork?.next?.storyId ??
+    nextWork?.nextWorkItem?.id ??
+    openItems?.transcript?.mentionedIds?.find((id) => id.startsWith('SECAS-') || id.startsWith('INIT-')) ??
+    'session';
   const date = isoDate();
   const suffix = SESSION_ID ? `-${SESSION_ID}` : '';
   const filename = `handoff-${sanitizeFilename(story)}${suffix}-${date}.md`;
   const handoffPath = join(HANDOFF_DIR, filename);
 
-  const markdown = renderHandoff({ bind, openItems, nextWork, git, sessionId: SESSION_ID });
+  const markdown = renderHandoff({
+    bind,
+    openItems,
+    nextWork,
+    git,
+    sessionId: SESSION_ID,
+    storyOverride: STORY_OVERRIDE,
+  });
 
   const payload = {
     schema: 'gtcx://bridge-os/session-handoff/v1',

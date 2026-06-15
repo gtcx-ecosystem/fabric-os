@@ -125,6 +125,73 @@ pnpm session:record -- --category ciInsights --type ci.finding --summary "ops:ch
 
 ---
 
+### commits — Commits (auto + manual)
+
+**Question:** What commits landed during this session?
+
+Auto-captured from `git log --since session start` at `session:open-items`. Agent should also record micro-commits.
+
+| Event types | `commit.session`, `commit.micro`, `evidence.commit` |
+
+```bash
+pnpm session:record -- --category commits --type commit.micro --summary "feat(sessions): taxonomy v1.1" --refs 4120fb3
+```
+
+---
+
+### artifacts — Files & folders (auto + manual)
+
+**Question:** What paths were created, modified, or deleted?
+
+Auto-captured from `git log --name-status` + `git status --porcelain` at synthesis.
+
+| Event types | `artifact.file.created`, `artifact.file.modified`, `artifact.file.deleted`, `artifact.folder`, `artifact.spec`, `artifact.protocol` |
+
+```bash
+pnpm session:record -- --category artifacts --type artifact.protocol --summary "P51 tracked-items taxonomy" --refs canon-os/docs/governance/protocols/51-session-forensic-synthesis/protocol.md
+```
+
+---
+
+### protocolAdherence — Protocol observed / ignored
+
+**Question:** Which protocols were followed, partially followed, or skipped?
+
+Distinct from **violations** (breaches). Log both positive adherence and gaps.
+
+| Event types | `protocol.observed`, `protocol.partial`, `protocol.ignored`, `protocol.skipped` |
+
+```bash
+pnpm session:record -- --category protocolAdherence --type protocol.observed --summary "P27 ops:check in-session exit 0" --refs P27
+pnpm session:record -- --category protocolAdherence --type protocol.ignored --summary "skipped closure bar — inventory-only run"
+```
+
+---
+
+### operatorSignals — Operator signals
+
+**Question:** What did the operator direct, correct, or override?
+
+| Event types | `operator.correction`, `operator.override`, `operator.stop`, `operator.steer` |
+
+```bash
+pnpm session:record -- --category operatorSignals --type operator.correction --summary "archive ≠ hand-off"
+```
+
+---
+
+### decisions — Decisions
+
+**Question:** What design or policy decisions were made?
+
+| Event types | `decision.architecture`, `decision.policy`, `decision.scope` |
+
+```bash
+pnpm session:record -- --category decisions --type decision.policy --summary "open-items is inventory not hand-off"
+```
+
+---
+
 ### gems — Gems & learning
 
 **Question:** What insight or pattern should the fleet retain?
@@ -177,12 +244,15 @@ pnpm session:record -- --category approvals --type approval.class-s --summary "v
 
 ## Measurement per session
 
-| Metric            | Source                    |
-| ----------------- | ------------------------- |
-| Count by category | `trackedItems.counts`     |
-| Open vs resolved  | `status` on ledger events |
-| Ledger depth      | `ledger.events.length`    |
-| Transcript IDs    | `transcript.mentionedIds` |
+| Metric                             | Source                                         |
+| ---------------------------------- | ---------------------------------------------- |
+| Count by category                  | `trackedItems.counts`                          |
+| Commits                            | `git.artifacts.commitCount` + `commits` bucket |
+| Paths created / modified / deleted | `git.artifacts` + `artifacts` bucket           |
+| Protocols observed / ignored       | `trackedItems.measurement`                     |
+| Open vs resolved                   | `status` on ledger events                      |
+| Ledger depth                       | `ledger.events.length`                         |
+| Transcript IDs                     | `transcript.mentionedIds`                      |
 
 ## Related
 

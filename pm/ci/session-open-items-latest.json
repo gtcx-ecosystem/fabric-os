@@ -1,6 +1,6 @@
 {
   "schema": "gtcx://baseline-os/session-open-items/v1",
-  "at": "2026-06-15T13:47:58.992Z",
+  "at": "2026-06-15T13:57:17.589Z",
   "repo": "fabric-os",
   "repoPath": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os",
   "synthesis": {
@@ -8,7 +8,7 @@
     "notHandoff": true,
     "protocol": "51-session-forensic-synthesis",
     "handoffProtocol": "49-session-handoff-archive",
-    "snapshotPath": "sessions/ci/snapshots/session-open-items-4e5621c1-8056-4fc0-83dc-9904dd142e40-2026-06-15T13-47-58-992Z.json"
+    "snapshotPath": "sessions/ci/snapshots/session-open-items-4e5621c1-8056-4fc0-83dc-9904dd142e40-2026-06-15T13-57-17-589Z.json"
   },
   "session": {
     "startedAt": "2026-06-15T13:38:22.487Z",
@@ -36,8 +36,15 @@
     }
   },
   "git": {
-    "dirtyCount": 45,
-    "commitsSinceSession": 2
+    "dirtyCount": 33,
+    "commitsSinceSession": 4,
+    "artifacts": {
+      "commitCount": 4,
+      "pathsCreated": 8,
+      "pathsModified": 42,
+      "pathsDeleted": 0,
+      "uncommittedPaths": 31
+    }
   },
   "productionWeek": null,
   "intake": null,
@@ -51,7 +58,7 @@
       "n": 1
     },
     {
-      "task": "Git-clean fabric-os (45 uncommitted path(s) in working tree)",
+      "task": "Git-clean fabric-os (33 uncommitted path(s) in working tree)",
       "owner": "fabric-os",
       "command": "micro-commit conventional + push when GATE-PUSH green",
       "doneWhen": "working tree clean; ahead=0",
@@ -60,6 +67,16 @@
     }
   ],
   "completed": [
+    {
+      "kind": "commit",
+      "detail": "298483d chore(secas): refresh pre-window witness bundle for S2-01.",
+      "source": "git log"
+    },
+    {
+      "kind": "commit",
+      "detail": "4120fb3 feat(sessions): add TRACKED-ITEMS agent reference and session:tracked-items command.",
+      "source": "git log"
+    },
     {
       "kind": "commit",
       "detail": "2799d59 docs(sessions): clarify open-items inventory vs P49 hand-off interrupt.",
@@ -102,7 +119,7 @@
     {
       "type": "blocker",
       "id": "uncommitted-work",
-      "title": "45 uncommitted path(s) in working tree",
+      "title": "33 uncommitted path(s) in working tree",
       "owner": "fabric-os",
       "source": "git status",
       "status": "open",
@@ -142,10 +159,26 @@
       "gems": 0,
       "coordination": 0,
       "approvals": 0,
+      "commits": 4,
+      "artifacts": 50,
+      "protocolAdherence": 0,
+      "operatorSignals": 0,
+      "decisions": 0,
       "compliance": 1
+    },
+    "measurement": {
+      "commitCount": 4,
+      "pathsCreated": 8,
+      "pathsModified": 42,
+      "pathsDeleted": 0,
+      "protocolsObserved": 0,
+      "protocolsIgnored": 0
     },
     "order": [
       "featuresWorked",
+      "commits",
+      "artifacts",
+      "protocolAdherence",
       "bugs",
       "violations",
       "flags",
@@ -153,6 +186,8 @@
       "blockers",
       "ciInsights",
       "gems",
+      "decisions",
+      "operatorSignals",
       "coordination",
       "approvals"
     ],
@@ -224,7 +259,7 @@
             "id": "uncommitted-work",
             "category": "blockers",
             "type": "blocker",
-            "summary": "45 uncommitted path(s) in working tree",
+            "summary": "33 uncommitted path(s) in working tree",
             "refs": ["uncommitted-work"],
             "status": "open",
             "severity": null,
@@ -251,6 +286,841 @@
       },
       "approvals": {
         "label": "Approvals pending",
+        "items": [],
+        "count": 0
+      },
+      "commits": {
+        "label": "Commits",
+        "items": [
+          {
+            "id": "298483d50c22a70befde449356e015464a0ed778",
+            "category": "commits",
+            "type": "commit.session",
+            "summary": "chore(secas): refresh pre-window witness bundle for S2-01.",
+            "refs": ["298483d50c22"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git",
+            "at": "2026-06-15 15:51:22 +0200",
+            "meta": {
+              "fullSha": "298483d50c22a70befde449356e015464a0ed778"
+            }
+          },
+          {
+            "id": "4120fb368767a42e1450213b91eb7adf39b499a6",
+            "category": "commits",
+            "type": "commit.session",
+            "summary": "feat(sessions): add TRACKED-ITEMS agent reference and session:tracked-items command.",
+            "refs": ["4120fb368767"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git",
+            "at": "2026-06-15 15:48:20 +0200",
+            "meta": {
+              "fullSha": "4120fb368767a42e1450213b91eb7adf39b499a6"
+            }
+          },
+          {
+            "id": "2799d59ebc3f66716e042687bec76fcde1881458",
+            "category": "commits",
+            "type": "commit.session",
+            "summary": "docs(sessions): clarify open-items inventory vs P49 hand-off interrupt.",
+            "refs": ["2799d59ebc3f"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git",
+            "at": "2026-06-15 15:43:52 +0200",
+            "meta": {
+              "fullSha": "2799d59ebc3f66716e042687bec76fcde1881458"
+            }
+          },
+          {
+            "id": "6f82299f5f09f18efe1682baa8e7d89e8cb2e214",
+            "category": "commits",
+            "type": "commit.session",
+            "summary": "feat(sessions): wire P51 compliance check commands and witness.",
+            "refs": ["6f82299f5f09"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git",
+            "at": "2026-06-15 15:38:22 +0200",
+            "meta": {
+              "fullSha": "6f82299f5f09f18efe1682baa8e7d89e8cb2e214"
+            }
+          }
+        ],
+        "count": 4
+      },
+      "artifacts": {
+        "label": "Files & folders",
+        "items": [
+          {
+            "id": ".baseline/memory/session-last-start.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: .baseline/memory/session-last-start.json (uncommitted)",
+            "refs": [".baseline/memory/session-last-start.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": ".baseline/memory/session.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: .baseline/memory/session.md (uncommitted)",
+            "refs": [".baseline/memory/session.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": ".baseline/session/ego-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: .baseline/session/ego-latest.json (uncommitted)",
+            "refs": [".baseline/session/ego-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": ".baseline/session/ego-latest.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: .baseline/session/ego-latest.md (uncommitted)",
+            "refs": [".baseline/session/ego-latest.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": ".baseline/session/persona-read-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: .baseline/session/persona-read-latest.json (uncommitted)",
+            "refs": [".baseline/session/persona-read-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": ".baseline/session/story-persona-bind-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: .baseline/session/story-persona-bind-latest.json (uncommitted)",
+            "refs": [".baseline/session/story-persona-bind-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/archive/2026-06-15/agentic-innovation-audit-2026-06-15.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/archive/2026-06-15/agentic-innovation-audit-2026-06-15.md (uncommitted)",
+            "refs": ["audit/archive/2026-06-15/agentic-innovation-audit-2026-06-15.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/archive/2026-06-15/compliance-security-audit-2026-06-15.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/archive/2026-06-15/compliance-security-audit-2026-06-15.md (uncommitted)",
+            "refs": ["audit/archive/2026-06-15/compliance-security-audit-2026-06-15.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/archive/2026-06-15/product-excellence-audit-2026-06-15.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/archive/2026-06-15/product-excellence-audit-2026-06-15.md (uncommitted)",
+            "refs": ["audit/archive/2026-06-15/product-excellence-audit-2026-06-15.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/archive/2026-06-15/production-grade-audit-2026-06-15.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/archive/2026-06-15/production-grade-audit-2026-06-15.md (uncommitted)",
+            "refs": ["audit/archive/2026-06-15/production-grade-audit-2026-06-15.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/archive/2026-06-15/repo-hygiene-audit-2026-06-15.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/archive/2026-06-15/repo-hygiene-audit-2026-06-15.md (uncommitted)",
+            "refs": ["audit/archive/2026-06-15/repo-hygiene-audit-2026-06-15.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/composite-audit-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/composite-audit-latest.json (uncommitted)",
+            "refs": ["audit/evidence/composite-audit-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/craft-pillar-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/craft-pillar-latest.json (uncommitted)",
+            "refs": ["audit/evidence/craft-pillar-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json (uncommitted)",
+            "refs": ["audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/documentation-audit-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/documentation-audit-latest.json (uncommitted)",
+            "refs": ["audit/evidence/documentation-audit-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/five-pillar-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/five-pillar-latest.json (uncommitted)",
+            "refs": ["audit/evidence/five-pillar-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/injection-suite-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/injection-suite-latest.json (uncommitted)",
+            "refs": ["audit/evidence/injection-suite-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/pen-test-pre-window-fleet-health-2026-06-12.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/pen-test-pre-window-fleet-health-2026-06-12.json",
+            "refs": ["audit/evidence/pen-test-pre-window-fleet-health-2026-06-12.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/pen-test-window-execution-ready-2026-06-12.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/pen-test-window-execution-ready-2026-06-12.json",
+            "refs": ["audit/evidence/pen-test-window-execution-ready-2026-06-12.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/secas-approval-check-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/secas-approval-check-latest.json",
+            "refs": ["audit/evidence/secas-approval-check-latest.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/secas-cards-check-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/secas-cards-check-latest.json",
+            "refs": ["audit/evidence/secas-cards-check-latest.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/secas-friction-check-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/secas-friction-check-latest.json",
+            "refs": ["audit/evidence/secas-friction-check-latest.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/secas-ingest-automation-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/secas-ingest-automation-latest.json",
+            "refs": ["audit/evidence/secas-ingest-automation-latest.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/secas-parallel-lane-check-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/secas-parallel-lane-check-latest.json",
+            "refs": ["audit/evidence/secas-parallel-lane-check-latest.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/secas-pentest-ingest-check-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/secas-pentest-ingest-check-latest.json",
+            "refs": ["audit/evidence/secas-pentest-ingest-check-latest.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/secas-pentest-remediation-check-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/secas-pentest-remediation-check-latest.json",
+            "refs": ["audit/evidence/secas-pentest-remediation-check-latest.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/strategic-depth-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/strategic-depth-latest.json (uncommitted)",
+            "refs": ["audit/evidence/strategic-depth-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/technical-excellence-pillar-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/technical-excellence-pillar-latest.json (uncommitted)",
+            "refs": ["audit/evidence/technical-excellence-pillar-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/trust-safety-pillar-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/trust-safety-pillar-latest.json (uncommitted)",
+            "refs": ["audit/evidence/trust-safety-pillar-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/world-class-pillar-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/world-class-pillar-latest.json (uncommitted)",
+            "refs": ["audit/evidence/world-class-pillar-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/pen-test-intake-evidence-2026-05-31.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/pen-test-intake-evidence-2026-05-31.md (uncommitted)",
+            "refs": ["audit/pen-test-intake-evidence-2026-05-31.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "baseline/launch-focus.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: baseline/launch-focus.json (uncommitted)",
+            "refs": ["baseline/launch-focus.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "ops/pm/backlog.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: ops/pm/backlog.json (uncommitted)",
+            "refs": ["ops/pm/backlog.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "package.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: package.json",
+            "refs": ["package.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "platform/scripts/fabric-assurance-run.mjs",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: platform/scripts/fabric-assurance-run.mjs",
+            "refs": ["platform/scripts/fabric-assurance-run.mjs"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "pm/ci/session-open-items-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: pm/ci/session-open-items-latest.json",
+            "refs": ["pm/ci/session-open-items-latest.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "pm/ci/settlement-commit-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: pm/ci/settlement-commit-latest.json (uncommitted)",
+            "refs": ["pm/ci/settlement-commit-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "pm/ci/settlement-push-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: pm/ci/settlement-push-latest.json (uncommitted)",
+            "refs": ["pm/ci/settlement-push-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "pm/ci/settlement-story-scope-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: pm/ci/settlement-story-scope-latest.json (uncommitted)",
+            "refs": ["pm/ci/settlement-story-scope-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "sessions/ci/session-forensic-compliance-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: sessions/ci/session-forensic-compliance-latest.json",
+            "refs": ["sessions/ci/session-forensic-compliance-latest.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "A"
+            }
+          },
+          {
+            "id": "sessions/ci/session-ledger-active.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: sessions/ci/session-ledger-active.json (uncommitted)",
+            "refs": ["sessions/ci/session-ledger-active.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "sessions/ci/snapshots/README.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: sessions/ci/snapshots/README.md",
+            "refs": ["sessions/ci/snapshots/README.md"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "A"
+            }
+          },
+          {
+            "id": "sessions/ci/snapshots/session-open-items-4e5621c1-8056-4fc0-83dc-9904dd142e40-2026-06-15T13-47-58-992Z.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: sessions/ci/snapshots/session-open-items-4e5621c1-8056-4fc0-83dc-9904dd142e40-2026-06-15T13-47-58-992Z.json (uncommitted)",
+            "refs": [
+              "sessions/ci/snapshots/session-open-items-4e5621c1-8056-4fc0-83dc-9904dd142e40-2026-06-15T13-47-58-992Z.json"
+            ],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "sessions/handoffs/README.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: sessions/handoffs/README.md",
+            "refs": ["sessions/handoffs/README.md"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "sessions/ledger/4e5621c1-8056-4fc0-83dc-9904dd142e40.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: sessions/ledger/4e5621c1-8056-4fc0-83dc-9904dd142e40.json (uncommitted)",
+            "refs": ["sessions/ledger/4e5621c1-8056-4fc0-83dc-9904dd142e40.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "sessions/ledger/d37118a7-8dd5-495b-9e57-63c80b43f24a.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: sessions/ledger/d37118a7-8dd5-495b-9e57-63c80b43f24a.json",
+            "refs": ["sessions/ledger/d37118a7-8dd5-495b-9e57-63c80b43f24a.json"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "sessions/ledger/README.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: sessions/ledger/README.md",
+            "refs": ["sessions/ledger/README.md"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "sessions/README.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: sessions/README.md",
+            "refs": ["sessions/README.md"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "sessions/TRACKED-ITEMS.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: sessions/TRACKED-ITEMS.md",
+            "refs": ["sessions/TRACKED-ITEMS.md"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "A"
+            }
+          },
+          {
+            "id": "sessions/transcripts/4e5621c1-8056-4fc0-83dc-9904dd142e40.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: sessions/transcripts/4e5621c1-8056-4fc0-83dc-9904dd142e40.json (uncommitted)",
+            "refs": ["sessions/transcripts/4e5621c1-8056-4fc0-83dc-9904dd142e40.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          }
+        ],
+        "count": 50
+      },
+      "protocolAdherence": {
+        "label": "Protocol adherence",
+        "items": [],
+        "count": 0
+      },
+      "operatorSignals": {
+        "label": "Operator signals",
+        "items": [],
+        "count": 0
+      },
+      "decisions": {
+        "label": "Decisions",
         "items": [],
         "count": 0
       },

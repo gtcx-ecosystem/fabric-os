@@ -1,0 +1,11 @@
+{
+  "schema": "gtcx://fabric-os/session-transcript-index/v1",
+  "sessionId": "fabric-6-15-cursor",
+  "agent": "cursor",
+  "transcriptPath": "sessions/transcripts/fabric-6-15-cursor.txt",
+  "operatorSource": "/Users/amanianai/Sites/fabric 6.15",
+  "handoffPath": "sessions/archive/2026-06-15/handoff-secas-s2-01-fabric-6-15-cursor-2026-06-15.md",
+  "story": "SECAS-S2-01",
+  "interrupted": true,
+  "at": "2026-06-15T12:52:29.887Z"
+}

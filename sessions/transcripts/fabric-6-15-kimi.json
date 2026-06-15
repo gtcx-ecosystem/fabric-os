@@ -1,0 +1,13 @@
+{
+  "schema": "gtcx://fabric-os/session-transcript-index/v1",
+  "sessionId": "fabric-6-15-kimi",
+  "agent": "kimi-cli",
+  "kimiSessionId": "a9f6a367-ad3f-4e18-a53d-fcb1a0fd9b9f",
+  "transcriptPath": "sessions/transcripts/fabric-6-15-kimi.txt",
+  "operatorSource": "/Users/amanianai/Sites/fabric 6.15 session 2",
+  "handoffPath": "sessions/handoffs/handoff-init-gtcx-infra-secas-fabric-6-15-kimi-2026-06-15.md",
+  "story": "INIT-GTCX-INFRA-SECAS",
+  "interrupted": true,
+  "interruptReason": "kimi-429-rate-limit",
+  "at": "2026-06-15T12:52:31.528Z"
+}

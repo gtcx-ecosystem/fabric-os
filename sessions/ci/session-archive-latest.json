@@ -1,17 +1,17 @@
 {
   "schema": "gtcx://fabric-os/session-archive/v1",
-  "at": "2026-06-15T12:49:39.989Z",
+  "at": "2026-06-15T12:52:31.530Z",
   "repo": "fabric-os",
   "archiveDate": "2026-06-15",
-  "keptHandoff": "handoff-init-gtcx-infra-secas-d0bfedab-2026-06-15.md",
+  "keptHandoff": "handoff-init-gtcx-infra-secas-fabric-6-15-kimi-2026-06-15.md",
   "moved": [
     {
-      "from": "sessions/handoffs/handoff-init-gtcx-infra-secas-e6196bcc-2026-06-15.md",
-      "to": "sessions/archive/2026-06-15/handoff-init-gtcx-infra-secas-e6196bcc-2026-06-15.md"
+      "from": "sessions/handoffs/handoff-init-gtcx-infra-secas-d0bfedab-2026-06-15.md",
+      "to": "sessions/archive/2026-06-15/handoff-init-gtcx-infra-secas-d0bfedab-2026-06-15.md"
     },
     {
-      "from": "sessions/handoffs/secas-s2-01-vendor-prep-2026-06-15.md",
-      "to": "sessions/archive/2026-06-15/secas-s2-01-vendor-prep-2026-06-15.md"
+      "from": "sessions/handoffs/handoff-secas-s2-01-fabric-6-15-cursor-2026-06-15.md",
+      "to": "sessions/archive/2026-06-15/handoff-secas-s2-01-fabric-6-15-cursor-2026-06-15.md"
     }
   ]
 }

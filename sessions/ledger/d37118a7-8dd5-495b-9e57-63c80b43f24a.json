@@ -44,7 +44,20 @@
       "source": "agent",
       "summary": "Protocol 51 — ledger at bootstrap, not post-hoc",
       "refs": []
+    },
+    {
+      "id": "6ab97889-d47f-4b0f-b75f-4a4a3c702f2d",
+      "at": "2026-06-15T13:38:08.507Z",
+      "type": "session.compliance",
+      "source": "hook",
+      "summary": "Agent attests P51 forensic capture: session:init active; session:record obligation for gems, bugs, CI insights during work; session:open-items at closure.",
+      "refs": ["SECAS-S2-01"],
+      "meta": {
+        "protocol": "51-session-forensic-synthesis",
+        "agentObligation": ["session:record during work", "session:open-items at closure"],
+        "complianceGate": "session:compliance:check"
+      }
     }
   ],
-  "lastRecordedAt": "2026-06-15T13:30:10.276Z"
+  "lastRecordedAt": "2026-06-15T13:38:08.507Z"
 }

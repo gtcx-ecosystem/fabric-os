@@ -1,0 +1,33 @@
+{
+  "schema": "gtcx://fabric-os/revops-unit-economics/v1",
+  "opsLane": "RevOps",
+  "frictionItem": "REV-ECON-01",
+  "checkedAt": "2026-06-15T14:19:31.151Z",
+  "owner": "bridge-os",
+  "registerHost": "fabric-os",
+  "gates": {
+    "productGoals": {
+      "ok": true
+    },
+    "economicsSection": {
+      "ok": true,
+      "witness": "audit/evidence/revops-unit-economics-latest.json"
+    },
+    "fivePillarWitness": {
+      "ok": true
+    },
+    "revopsRegister": {
+      "ok": true
+    },
+    "revEcon01": {
+      "ok": true,
+      "status": "done"
+    },
+    "compositeRollup": {
+      "ok": true,
+      "composite100": 99,
+      "mode": "full-unlock"
+    }
+  },
+  "ok": true
+}

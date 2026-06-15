@@ -163,4 +163,4 @@ The maximum offline queue duration across all components is **30 days**. After 3
 ## Reference
 
 - [system-overview.md](system-overview.md)
-- [production-store-integration.md](../../operations/runbooks/deploy/production-store-integration.md)
+- [production-store-integration.md](../../operations/runbooks/sre/production-store-integration.md)

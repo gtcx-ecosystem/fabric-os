@@ -11,7 +11,7 @@ review_cycle: on-change
 
 # `docs/specs/` — provisioning
 
-> Parent: [`docs/FOLDER-SPEC.md`](../FOLDER-SPEC.md)
+> Parent: [`docs/FOLDER-SPEC.md`](../folder-spec.md)
 
 ## Purpose
 

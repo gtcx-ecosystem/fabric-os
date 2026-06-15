@@ -16,13 +16,13 @@ protocol: P24
 
 ## Raw transcript (SoR)
 
-| Field               | Value                                                                                                             |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Transcript ID**   | `d0bfedab-a143-456d-9740-14ab22cf4b49`                                                                            |
-| **Workspace**       | `Sites-gtcx-ecosystem-fabric-os`                                                                                  |
-| **Lines / turns**   | 255 / 14 user                                                                                                     |
-| **Machine witness** | [`pm/ci/session-open-items-latest.json`](../../../pm/ci/session-open-items-latest.json)                           |
-| **Raise witness**   | [`pm/ci/session-open-items-raise-bridge-latest.json`](../../../pm/ci/session-open-items-raise-bridge-latest.json) |
+| Field               | Value                                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Transcript ID**   | `d0bfedab-a143-456d-9740-14ab22cf4b49`                                                                               |
+| **Workspace**       | `Sites-gtcx-ecosystem-fabric-os`                                                                                     |
+| **Lines / turns**   | 255 / 14 user                                                                                                        |
+| **Machine witness** | [`pm/ci/session-open-items-latest.json`](../../../../pm/ci/session-open-items-latest.json)                           |
+| **Raise witness**   | [`pm/ci/session-open-items-raise-bridge-latest.json`](../../../../pm/ci/session-open-items-raise-bridge-latest.json) |
 
 ---
 
@@ -79,4 +79,4 @@ Failing: program-office-ops (harness), git-settlement, initiative-closure-witnes
 
 ## Raise
 
-Outbound: [`to-bridge-os-session-open-items-forensic-2026-06-14.md`](./to-bridge-os-session-open-items-forensic-2026-06-14.md)
+Outbound: [`to-bridge-os-session-open-items-forensic-2026-06-14.md`](../inbound/to-a/to-bridge-os-session-open-items-forensic-2026-06-14.md)

@@ -58,12 +58,12 @@
     {
       "id": "T46",
       "title": "INIT-WORLD-CLASS-SECOPS — Gap list (what to build next)",
-      "status": "done",
+      "status": "triaged",
       "priority": "P1",
       "owner": "fabric-os",
       "sprint": "SPR-2026-06-INTAKE",
       "intakeSource": "baseline-os/pm/ci/session-open-items-latest.json#backlogCandidates",
-      "auditNotes": "2026-06-15 — XR-BRIDGE-SECOPS-WC-001 bridge ack; gap list in to-bridge-os-init-world-class-secops handoff"
+      "auditNotes": "2026-06-15 — XR-BRIDGE-SECOPS-WC-001 bridge ack; initiative execution deferred"
     },
     {
       "id": "BL-SOC2-01",

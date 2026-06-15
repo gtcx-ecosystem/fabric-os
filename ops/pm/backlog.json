@@ -2,10 +2,10 @@
   "$schema": "gtcx://workspace/pm-backlog/v1",
   "repo": "fabric-os",
   "updated": "2026-06-15",
-  "syncSource": "ecosystem:intake:populate",
+  "syncSource": "secas-s2-01-internal-closure",
   "active": {
-    "storyId": "SECAS-S2-01",
-    "title": "fabric SECAS pen-test + vendor report ingest",
+    "storyId": "SECAS-S4-04",
+    "title": "Pen-test findings remediation track + re-test witness",
     "status": "in_progress",
     "owner": null,
     "tier": null
@@ -111,20 +111,22 @@
     {
       "id": "SECAS-S4-04",
       "title": "Pen-test findings remediation track + re-test witness",
-      "status": "open",
+      "status": "in_progress",
       "priority": "P0",
       "owner": "fabric-os",
-      "sprint": "SPR-2026-06-INTAKE",
-      "intakeSource": "fabric-os/pm/secas-stories.json"
+      "sprint": "SECAS-S4",
+      "intakeSource": "fabric-os/pm/secas-stories.json#SECAS-S4-04",
+      "auditNotes": "2026-06-15 — scaffold structural done; execution awaits vendor report findings mapping"
     },
     {
       "id": "SECAS-S2-01",
       "title": "fabric SECAS pen-test + vendor report ingest",
-      "status": "in_progress",
-      "priority": "P2",
+      "status": "done",
+      "priority": "P0",
       "owner": "fabric-os",
-      "sprint": "SPR-2026-06-INTAKE",
-      "intakeSource": "bridge-os/pm/ci/session-open-items-latest.json#openItems"
+      "sprint": "SECAS-S2",
+      "intakeSource": "pm/secas-stories.json#SECAS-S2-01",
+      "auditNotes": "2026-06-15 — internal Class R sealed; vendor report ingest post-launch external (BG-10-10-REPORT)"
     },
     {
       "id": "XR-FABRIC-SPRIN",

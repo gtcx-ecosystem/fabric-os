@@ -95,7 +95,8 @@
         }
       ],
       "blockers": null,
-      "postLaunchExternal": ["BG-10-10", "BG-10-10-REPORT"]
+      "postLaunchExternal": ["BG-10-10", "BG-10-10-REPORT"],
+      "auditNotes": "2026-06-15 — internal Class R sealed (internalScopeComplete); UAT item 4 post-launch external only"
     },
     {
       "id": "SECAS-S2-02",

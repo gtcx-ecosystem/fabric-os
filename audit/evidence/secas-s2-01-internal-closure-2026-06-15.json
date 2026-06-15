@@ -1,0 +1,31 @@
+{
+  "schema": "gtcx://fabric-os/secas-s2-01-internal-closure/v1",
+  "storyId": "SECAS-S2-01",
+  "program": "INIT-GTCX-INFRA-SECAS",
+  "closedAt": "2026-06-15T00:00:00.000Z",
+  "closureType": "class-r-internal",
+  "internalScopeComplete": true,
+  "storyComplete": false,
+  "phase": "awaiting_vendor_report",
+  "window": {
+    "start": "2026-06-17",
+    "end": "2026-06-21",
+    "ingestEarliest": "2026-06-21"
+  },
+  "uat": {
+    "internal": "4/4 Class R items done (item 4 explicitly post-launch external)",
+    "external": "vendor report ingest — BG-10-10-REPORT · SECAS-S2-01-INGEST"
+  },
+  "witnesses": [
+    "audit/evidence/secas-pentest-ingest-check-latest.json",
+    "audit/evidence/secas-ingest-automation-latest.json",
+    "audit/evidence/secas-parallel-lane-check-latest.json",
+    "bridge-os/pm/ci/secas-witness-rollup-latest.json"
+  ],
+  "p22Advance": {
+    "nextStoryId": "SECAS-S4-04",
+    "reason": "Remediation scaffold structural done; execution awaits vendor findings"
+  },
+  "parallelSovereignGates": ["SECAS-S2-01-INGEST", "BG-10-10", "BG-10-11"],
+  "blocksIR": false
+}

@@ -10,16 +10,25 @@ last_reconciled: 2026-06-14T10:15:00.000Z
 
 ## Programs
 
-| Program                           | Status                                  |
-| --------------------------------- | --------------------------------------- |
-| **DAAS** (INIT-GTCX-INFRA-DAAS)   | **complete** — S1–S3 sealed             |
-| **SECAS** (INIT-GTCX-INFRA-SECAS) | S1/S3 **complete** · S2 **in_progress** |
+| Program                           | Status                                                     |
+| --------------------------------- | ---------------------------------------------------------- |
+| **DAAS** (INIT-GTCX-INFRA-DAAS)   | **complete** — S1–S3 sealed                                |
+| **SECAS** (INIT-GTCX-INFRA-SECAS) | S1/S2/S3 **complete** · S4 **in_progress** (`SECAS-S4-04`) |
 
 ## Active Phase
 
-- **ID:** SECAS-S2
-- **Status:** in_progress (3/4 UAT — pre-window gates green 2026-06-14)
-- **Reason:** Pen-test window **2026-06-17..21**; vendor report ingest pending (`awaiting_vendor_report`); five-pillar composite **100/100** restored 2026-06-14.
+- **ID:** SECAS-S4
+- **Status:** in_progress — remediation track scaffold sealed; findings mapping awaits vendor report
+- **Reason:** SECAS-S2-01 internal Class R **sealed** 2026-06-15; pen-test window **2026-06-17..21**; vendor report ingest Class A post **2026-06-21**
+
+## SECAS-S2-01 internal closure (2026-06-15)
+
+- **Outcome:** **done** (Class R) — internal prep witnesses sealed; `storyComplete=false` until vendor report ingested
+- **Witness:** `internalScopeComplete` + `classRStoryComplete` on `secas-pentest-ingest-check-latest.json`
+- **Harness sweep:** friction · approval · cards · ingest · automation · parallel-lane · window-readiness · remediation · supply-chain · vuln-cadence · csirt — all **PASS**
+- **Bridge rollup:** `ecosystem-secas-witness-rollup --write` **8/8** · phase `awaiting_vendor_report`
+- **P22 advance:** `SECAS-S4-04` remediation track (scaffold done; execution blocked on BG-10-10-REPORT)
+- **Parallel sovereign gates:** SECAS-S2-01-INGEST · BG-10-10 · BG-10-11 — `blocksIR: false`
 
 ## SECAS-S2-01 prep cycle (2026-06-15)
 

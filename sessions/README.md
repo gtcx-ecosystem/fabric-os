@@ -2,18 +2,28 @@
 
 Operational continuity for agent sessions.
 
-- `handoffs/` — **open** hand-off docs (until acknowledged + reconciled)
-- `ci/` — session witnesses (hand-off, reconcile, archive, open-items)
-- `transcripts/` — transcript index / pointer to transcript SoR
-- `retrospectives/` — per-session retrospectives
-- `archive/` — **reconciled** hand-offs only (moved from `handoffs/`)
+| Folder            | Purpose                                                                        |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `handoffs/`       | **Hand-offs** — continuity queue for the next agent (stays here; not archived) |
+| `transcripts/`    | Live transcript index + local copies                                           |
+| `archive/`        | **Cold evidence** — archived transcripts, open-items snapshots, forensic CI    |
+| `ci/`             | Machine witnesses (hand-off, reconcile, archive, open-items)                   |
+| `retrospectives/` | Session retrospectives                                                         |
 
-## Hand-off lifecycle
+## Hand-off vs archive (different concerns)
 
 ```text
-session:handoff:write  →  sessions/handoffs/*.md  (stays until reconciled)
-session:handoff:reconcile  →  sessions/ci/handoff-reconcile-latest.json
-session:archive:write  →  sessions/archive/<date>/  (reconciled only)
+Hand-off (continuity)                Archive (evidence)
+─────────────────────                ──────────────────
+session:handoff:write                session:archive:write
+  → sessions/handoffs/*.md             → sessions/archive/<date>/transcripts/
+  → stays until reconciled             → sessions/archive/<date>/ci/
+session:handoff:reconcile              (never moves handoffs/)
+  → ci/handoff-reconcile-latest.json
+  → marks work absorbed into workstream
 ```
 
-**Rule:** Any hand-off not yet acknowledged into the workstream stays in `handoffs/`.
+**Hand-off** answers: _what must the next agent do?_  
+**Archive** answers: _what raw session evidence do we retain for audit/replay?_
+
+See Protocol 49 · `baseline-os/pm/spec/session-open-items.json` for synthesis.

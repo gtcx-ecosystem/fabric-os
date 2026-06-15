@@ -1,12 +1,17 @@
 # sessions/handoffs
 
-**Active hand-off queue** — Protocol 49.
+**Hand-off queue** — continuity docs for incoming agents (Protocol 49).
 
-Hand-offs remain here until they are:
+A hand-off is **not** an archive. It is an operational instruction set: story, open items, next actions, transcript excerpts.
 
-1. **Acknowledged and reconciled** into the current workstream (`pnpm session:handoff:reconcile -- --handoff <file> --write`)
-2. **Archived** after reconciliation (`pnpm session:archive:write`)
+| State      | Location                                                               | Meaning                                                           |
+| ---------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Open       | `handoffs/*.md`                                                        | Not yet reconciled into workstream                                |
+| Reconciled | Still `handoffs/*.md` + entry in `../ci/handoff-reconcile-latest.json` | Absorbed into P22 / backlog / coordination — file stays for audit |
 
-Unacknowledged hand-offs are **never** auto-moved to `archive/` when a newer hand-off is written.
+**Never** move hand-offs to `archive/`. Use `session:archive:write` for transcript and CI evidence only.
 
-See [../README.md](../README.md).
+```bash
+pnpm session:handoff:write -- --transcript <path> --session-id <id>
+pnpm session:handoff:reconcile:write -- --handoff <file.md>
+```

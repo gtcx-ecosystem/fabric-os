@@ -67,7 +67,7 @@ function main() {
     writeFileSync(RECONCILE_PATH, `${JSON.stringify(existing, null, 2)}\n`);
     console.log(`reconciled ${name}`);
     console.log(`witness ${RECONCILE_PATH}`);
-    console.log('Run pnpm session:archive:write to move reconciled handoffs to archive/.');
+    console.log('Hand-off stays in sessions/handoffs/. Use session:archive:write for transcript evidence.');
   } else {
     console.log(JSON.stringify({ wouldReconcile: entry, witness: existing }, null, 2));
     console.log('\nDry run. Use --write to persist.');

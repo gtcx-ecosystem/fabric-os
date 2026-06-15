@@ -11,6 +11,8 @@ A hand-off is **not** an archive. It is an operational instruction set: story, o
 
 **Never** move hand-offs to `archive/`. Use `session:archive:write` for transcript and CI evidence only.
 
+**Do not** confuse with `session:open-items` — that is a **rolling inventory snapshot** (milestones, long sessions). Hand-off is lean continuity at an **interrupt**; link latest open-items witness, do not paste the full inventory.
+
 ```bash
 pnpm session:handoff:write -- --transcript <path> --session-id <id>
 pnpm session:handoff:reconcile:write -- --handoff <file.md>

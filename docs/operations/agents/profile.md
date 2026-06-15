@@ -166,6 +166,6 @@ When working on `gtcx-infrastructure`:
 
 ## Related
 
-- [Sprint Planning](../agile/sprint-planning.md)
+- [Sprint Planning](../../roadmap/agile/planning/backlog/sprint-planning.md)
 - [Execution Roadmap](../../../audit/product-management/execution-roadmap.md)
-- [AGENTS.md](../../AGENTS.md)
+- [AGENTS.md](../../../AGENTS.md)

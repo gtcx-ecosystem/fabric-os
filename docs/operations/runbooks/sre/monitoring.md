@@ -133,11 +133,11 @@ Every alert must have an owner and link to a runbook.
 
 ## Production Store Observability
 
-When Redis or Postgres become unavailable, the protocol layer emits error-level logs and the counters above. The fail-open / fail-closed behavior is determined by the policy in [production-store-integration.md](production-store-integration.md).
+When Redis or Postgres become unavailable, the protocol layer emits error-level logs and the counters above. The fail-open / fail-closed behavior is determined by the policy in [production-store-integration.md](../sre/production-store-integration.md).
 
 ## Reference
 
-- [incident-response.md](incident-response.md)
-- [production-store-integration.md](production-store-integration.md)
-- [01-docs/reference/performance-slos.md](../../reference/performance-slos.md)
-- [ADR-010 In-Memory Stub Guards](../../architecture/decisions/batch-a/ADR-010-in-memory-stub-guards.md)
+- [incident-response.md](../../runbooks/deploy/incident-response.md)
+- [production-store-integration.md](../sre/production-store-integration.md)
+- [01-docs/reference/performance-slos.md](../../../reference/performance-slos.md)
+- [ADR-010 In-Memory Stub Guards](../../../architecture/decisions/batch-a/ADR-010-in-memory-stub-guards.md)

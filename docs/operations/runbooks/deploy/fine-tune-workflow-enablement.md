@@ -28,12 +28,12 @@ autonomy_level: permissioned
 Before setting `enable_fine_tune_workflow = true` in any Terraform environment:
 
 1. Pin `curator_image`, `trainer_image`, `evaluator_image`, and `promoter_image` to immutable SHA or release tags.
-2. Create an evidence manifest JSON file based on [fine-tune-workflow-enable-evidence.example.json](../fine-tune-workflow-enable-evidence.example.json).
+2. Create an evidence manifest JSON file based on [fine-tune-workflow-enable-evidence.example.json](../../fine-tune-workflow-enable-evidence.example.json).
 3. Set `enablement_evidence_manifest` to the relative path of that evidence file from the Terraform environment directory.
 4. Run the policy guard:
    `pnpm check:fine-tune-workflow-policy`
 5. Run `terraform plan` and confirm the workflow policy guard passes.
-6. Use the manual operator path in [fine-tune-workflow-operations.md](./fine-tune-workflow-operations.md) for one staging/testnet run before any cron enablement.
+6. Use the manual operator path in [fine-tune-workflow-operations.md](../deploy/fine-tune-workflow-operations.md) for one staging/testnet run before any cron enablement.
 
 The workflow must not be enabled with `:latest` tags.
 The red-team step must not be enabled by setting `red_team_image` alone; it requires `enable_red_team_workflow = true`.

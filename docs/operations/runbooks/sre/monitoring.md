@@ -140,4 +140,4 @@ When Redis or Postgres become unavailable, the protocol layer emits error-level 
 - [incident-response.md](incident-response.md)
 - [production-store-integration.md](production-store-integration.md)
 - [01-docs/reference/performance-slos.md](../../reference/performance-slos.md)
-- [ADR-010 In-Memory Stub Guards](../../architecture/decisions/ADR-010-in-memory-stub-guards.md)
+- [ADR-010 In-Memory Stub Guards](../../architecture/decisions/batch-a/ADR-010-in-memory-stub-guards.md)

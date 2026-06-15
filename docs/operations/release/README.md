@@ -29,4 +29,4 @@ Release-gate procedures and supporting policies. The actual release runbook is a
 
 - [`../runbooks/release.md`](../runbooks/release.md) — release runbook
 - [`../runbooks/release-evidence.md`](../runbooks/release-evidence.md) — evidence-bundle collection
-- [`../../architecture/decisions/ADR-021-npm-publish-discipline.md`](../../architecture/decisions/ADR-021-npm-publish-discipline.md) — npm publish discipline
+- [`../../architecture/decisions/batch-b/ADR-021-npm-publish-discipline.md`](../../architecture/decisions/batch-b/ADR-021-npm-publish-discipline.md) — npm publish discipline

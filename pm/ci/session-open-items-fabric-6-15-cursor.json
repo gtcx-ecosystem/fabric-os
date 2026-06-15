@@ -1,0 +1,293 @@
+{
+  "transcript": {
+    "path": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os/sessions/transcripts/fabric-6-15-cursor.txt",
+    "format": "plain-text",
+    "lineCount": 10618,
+    "userQueries": [
+      "baseline start",
+      "--resolve: \"file not found\" [Pasted text #1 +21 lines]",
+      "--violation: debug: [Pasted text #2 +57 lines]",
+      "--resolve:",
+      "--resolve: [Pasted text #3 +22 lines]",
+      "referencing fabric-os for docs? or another repo?",
+      "--resolve",
+      "--resolved: [Pasted text #4 +37 lines]",
+      "--resolved? [Pasted text #5 +36 lines]",
+      "--backlog?",
+      "session:open-items forensic-audit"
+    ],
+    "mentionedIds": [
+      "EXT-INF-013",
+      "SECAS-S2-01",
+      "COMPOSITE-RESTORE-100",
+      "BG-10-10",
+      "BG-10-11",
+      "EXT-INF-002",
+      "EXT-INF-016",
+      "EXT-INF-014",
+      "EXT-INF-015",
+      "BG-10-07",
+      "COMPOSITE-RESTORE",
+      "SECAS-S4-02",
+      "SECAS-S4-04",
+      "SECAS-S4-05",
+      "XR-1",
+      "XR-101",
+      "XR-2",
+      "XR-202",
+      "XR-3",
+      "XR-401",
+      "XR-403",
+      "XR-FABRIC-SPRINT-AUTH-001",
+      "EXT-INF-003",
+      "BG-10-08",
+      "BG-10-09",
+      "BG-10-12",
+      "BG-10-00",
+      "INIT-PRODUCT-TEAM-MODEL-R5",
+      "SECAS-S4-03",
+      "XR-MKT-PROTOCOL-NATIVE-001-GT",
+      "SECAS-S4-01",
+      "XR-FABRIC-SESSION",
+      "XR-FABRIC-SESSION-OPEN-003",
+      "INIT-EXECUTIVE-GAP-PROGRAM",
+      "INIT-EXECUTIVE-GAP-PROGRAM-",
+      "INIT-EXEC-GAP",
+      "XR-BRIDGE-EXEC-GAP-001",
+      "INIT-SESSION-OPEN-ITEMS",
+      "XR-FABRIC-SESSIO",
+      "SECAS-S3-01",
+      "INIT-EXECUTIVE-GAP",
+      "SECAS-S1-01",
+      "SECAS-S1-02",
+      "SECAS-S5-01",
+      "INIT-GTCX-INFRA-SECAS",
+      "INIT-DOCS-PROVISIONING-V1-W1",
+      "XR-FABRIC-SESSION-OPEN-004",
+      "XR-FABRIC-SESSION-OPEN",
+      "XR-FABRIC-SESSION-OPEN-005",
+      "XR-FABRIC-SESSION-OPEN-006"
+    ]
+  },
+  "completed": [
+    {
+      "kind": "gate",
+      "detail": "| **UAT offline vitest**      | done            | terra-os            | 38/38 pass — 2026-06-13                     ..."
+    },
+    {
+      "kind": "gate",
+      "detail": "| **UAT offline vitest**      | done            | terra-os            | 38/38 pass — 2026-06-13                     ..."
+    },
+    {
+      "kind": "commit",
+      "detail": "17318d4 fix(pm): point fabric-os milestone at SECAS-S4 not vendor calendar"
+    },
+    {
+      "kind": "commit",
+      "detail": "8896001 docs(forensic): expand session open-items pack to agile-os template."
+    },
+    {
+      "kind": "commit",
+      "detail": "0e6f27f feat(governance): institutionalize post-launch external gate lifecycle fleet-wide."
+    },
+    {
+      "kind": "commit",
+      "detail": "17318d4 fix(pm): point fabric-os milestone at SECAS-S4 not vendor calendar"
+    },
+    {
+      "kind": "commit",
+      "detail": "0e6f27f feat(governance): institutionalize post-launch external gate lifecycle fleet-wide."
+    },
+    {
+      "kind": "commit",
+      "detail": "17318d4 fix(pm): point fabric-os milestone at SECAS-S4 not vendor calendar"
+    },
+    {
+      "kind": "commit",
+      "detail": "fa1f7fd fix(ops): repair EXT-INF-013 object in remaining-work.json"
+    },
+    {
+      "kind": "commit",
+      "detail": "8896001 docs(forensic): expand session open-items pack to agile-os template."
+    },
+    {
+      "kind": "gate",
+      "detail": "| **UAT offline vitest**      | done            | terra-os            | 38/38 pass — 2026-06-13                     ..."
+    },
+    {
+      "kind": "gate",
+      "detail": "| **UAT offline vitest**      | done            | terra-os            | 38/38 pass — 2026-06-13                     ..."
+    },
+    {
+      "kind": "commit",
+      "detail": "17318d4 fix(pm): point fabric-os milestone at SECAS-S4 not vendor calendar"
+    },
+    {
+      "kind": "commit",
+      "detail": "8896001 docs(forensic): expand session open-items pack to agile-os template."
+    },
+    {
+      "kind": "commit",
+      "detail": "0e6f27f feat(governance): institutionalize post-launch external gate lifecycle fleet-wide."
+    },
+    {
+      "kind": "commit",
+      "detail": "17318d4 fix(pm): point fabric-os milestone at SECAS-S4 not vendor calendar"
+    },
+    {
+      "kind": "commit",
+      "detail": "0e6f27f feat(governance): institutionalize post-launch external gate lifecycle fleet-wide."
+    },
+    {
+      "kind": "commit",
+      "detail": "17318d4 fix(pm): point fabric-os milestone at SECAS-S4 not vendor calendar"
+    },
+    {
+      "kind": "commit",
+      "detail": "fa1f7fd fix(ops): repair EXT-INF-013 object in remaining-work.json"
+    },
+    {
+      "kind": "commit",
+      "detail": "8896001 docs(forensic): expand session open-items pack to agile-os template."
+    },
+    {
+      "kind": "gate",
+      "detail": "│ 279   | validate-all | **55/55** | all gates pass |                                                                                                                                                   "
+    },
+    {
+      "kind": "gate",
+      "detail": "│ 300 +   - `pnpm agent:work-selection:check` 9/9 pass                                                                                                                                                  "
+    },
+    {
+      "kind": "gate",
+      "detail": "• Verification ladder — pnpm agent:work-selection:check 9/9 pass, Prettier clean on modified files, node --check on scripts pass."
+    },
+    {
+      "kind": "gate",
+      "detail": "│ 325 + - **validate-all:** 53/55 pass — pre-existing Docs Standard (27) + Ecosystem Integration Matrix failures                                                                                        "
+    },
+    {
+      "kind": "gate",
+      "detail": "6. validate-all: 53/55 pass (2 pre-existing failures)"
+    },
+    {
+      "kind": "gate",
+      "detail": "• Verification ladder — pnpm agent:work-selection:check 9/9 pass; node platform/tools/scripts/validate-all.mjs 53/55 pass."
+    },
+    {
+      "kind": "gate",
+      "detail": "This is another change from compaction (which said 9/9 pass). The manifest likely moved or changed."
+    },
+    {
+      "kind": "gate",
+      "detail": "│ validate-all 53/55 pass                                    │ 49/55 pass; 6 failures                                                                                                                   "
+    },
+    {
+      "kind": "gate",
+      "detail": "│ agent:work-selection:check 9/9 pass                        │ Transient 7/9 due to manifest path race; now 9/9                                                                                         "
+    }
+  ],
+  "openItems": [
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "1. Docs Standard — 27 violations (subdirectories missing README.md/index.md)",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "1. Docs Standard — 378 violations (was 27 in compaction).",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "2. Trace Correlation — missing docs/architecture/agent-topology-2026-q3.md.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "3. LLM Ops — missing docs/operations/runbooks/staging-monitoring-apply.md.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "5. Alert Runbook Anchors — missing docs/operations/runbooks/alerts.md.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "1. Docs Standard: 378 violations.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "2. Trace Correlation: missing docs/architecture/agent-topology-2026-q3.md.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "3. LLM Ops: missing docs/operations/runbooks/staging-monitoring-apply.md.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "5. Alert Runbook Anchors: missing docs/operations/runbooks/alerts.md.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "1. Missing docs/architecture/agent-topology-2026-q3.md.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "2. Missing docs/operations/runbooks/staging-monitoring-apply.md.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "4. Missing docs/operations/runbooks/alerts.md.",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "task",
+      "id": "docs-standard-drift",
+      "title": "1. Docs Standard — 520 violations (was 378 in compaction). Mostly broken links from docs/roadmap/agile/ to legacy audit/execution-roadmap.md, audit/archive/lega",
+      "owner": "fabric-os",
+      "status": "open"
+    },
+    {
+      "type": "blocker",
+      "id": "session-interrupted",
+      "title": "context: 23.5% (61.6k/262.1k)",
+      "owner": "session",
+      "status": "open"
+    }
+  ],
+  "closureBar": {
+    "sessionComplete": false
+  }
+}

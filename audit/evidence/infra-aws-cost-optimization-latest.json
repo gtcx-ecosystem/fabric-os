@@ -2,7 +2,7 @@
   "storyId": "T7",
   "initiative": "INIT-P35-TOOLCHAIN",
   "status": "done",
-  "checkedAt": "2026-06-12T19:57:49.005Z",
+  "checkedAt": "2026-06-15T15:19:07.840Z",
   "owner": "fabric-os",
   "policySoR": "bridge-os/pm/spec/environment-cost-policy.json",
   "governanceSoR": "bridge-os/pm/spec/aws-cost-governance.json",
@@ -86,7 +86,10 @@
       "detail": "4/4 pass"
     }
   },
-  "ecoEnvStories": ["ECO-ENV-07", "ECO-ENV-08"],
+  "ecoEnvStories": [
+    "ECO-ENV-07",
+    "ECO-ENV-08"
+  ],
   "runtimeOps": {
     "costReport": "pnpm --dir ../bridge-os env:cost:report:write",
     "warm": "pnpm --dir ../bridge-os env:warm",

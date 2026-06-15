@@ -1,0 +1,32 @@
+{
+  "$schema": "gtcx://fabric-os/finops-as-a-service/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "opsLane": "FinOps",
+  "owner": "fabric-os",
+  "extends": "InfraOps",
+  "initiative": "INIT-GTCX-SERVICE-FABRIC",
+  "protocol": "P48",
+  "status": "wave-1-active",
+  "principle": "Unified cloud + token + SaaS economics — lane-attributed, witness-backed, no secret leakage in cost logs.",
+  "policySoR": {
+    "environmentCost": "bridge-os/pm/spec/environment-cost-policy.json",
+    "awsGovernance": "bridge-os/pm/spec/aws-cost-governance.json",
+    "frictionRegister": "bridge-os/pm/spec/finops-friction-register.json"
+  },
+  "harness": {
+    "check": "pnpm finops:check",
+    "write": "pnpm finops:check:write",
+    "infraCostAudit": "pnpm infra:cost:audit:write"
+  },
+  "witness": {
+    "local": "audit/evidence/finops-check-latest.json",
+    "fleet": "bridge-os/pm/ci/ops-lanes-100/finops-fleet-latest.json"
+  },
+  "scopes": ["aws-cost", "token-spend", "saas-vendor-spend", "lane-attribution"],
+  "runtimeOps": {
+    "costStats": "baseline cost-stats --json",
+    "costReport": "pnpm --dir ../bridge-os env:cost:report:write",
+    "governanceCheck": "pnpm --dir ../bridge-os env:governance:check"
+  }
+}

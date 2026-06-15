@@ -17,7 +17,7 @@ autonomy_level: permissioned
 
 `gtcx-infrastructure` owns all deployment, IaC, and operational tooling for the GTCX ecosystem. It has no application logic. It orchestrates, deploys, and operates the services defined in other repos.
 
-**Compliance boundary:** `gtcx-infrastructure` also owns platform-level compliance (SOC 2, pen-test, shared policies). Service repos inherit platform compliance and only maintain application-layer controls. See [`platform-compliance-governance.md`](../../ops/compliance/narrative/platform-compliance-governance.md).
+**Compliance boundary:** `gtcx-infrastructure` also owns platform-level compliance (SOC 2, pen-test, shared policies). Service repos inherit platform compliance and only maintain application-layer controls. See [`platform-compliance-governance.md`](../../../ops/compliance/narrative/platform-compliance-governance.md).
 
 ---
 
@@ -210,7 +210,7 @@ pnpm lint && pnpm typecheck
 
 ## Reference
 
-- [`01-docs/01-agents/orientation.md`](../agents/onboarding/orientation.md) — session-start reading order
-- [`01-docs/01-agents/safety-rules.md`](../agents/workflows/agent-safety-rules.md) — authority tiers
-- [`01-docs/4-operations/runbooks/deploy.md`](../operations/runbooks/deploy.md) — deploy process
-- [`01-docs/4-operations/runbooks/migrate.md`](../operations/runbooks/migrate.md) — migration discipline
+- [`01-docs/01-agents/orientation.md`](../../operations/agents/onboarding/orientation.md) — session-start reading order
+- [`01-docs/01-agents/safety-rules.md`](../../operations/agents/workflows/agent-safety-rules.md) — authority tiers
+- [`01-docs/4-operations/runbooks/deploy.md`](../../operations/runbooks/deploy/README.md) — deploy process
+- [`01-docs/4-operations/runbooks/migrate.md`](../../operations/runbooks/sre/migrate.md) — migration discipline

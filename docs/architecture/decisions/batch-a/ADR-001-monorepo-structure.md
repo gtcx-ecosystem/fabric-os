@@ -93,4 +93,4 @@ We adopt a **documentation-first monorepo** with the following structure:
 
 ## References
 
-- [Original ADR-001 from [Protocol Partner]](https://github.com/gtcx/gtcx/01-docs/02-architecture/decisions/ADR-001-monorepo-structure.md)
+- [Original ADR-001 from [Protocol Partner]](https://github.com/gtcx/gtcx/01-docs/02-architecture/decisions/batch-a/ADR-001-monorepo-structure.md)

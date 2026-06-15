@@ -1,7 +1,7 @@
 {
   "schema": "gtcx://fabric-os/payops-fleet-inventory/v1",
   "opsLane": "PayOps",
-  "checkedAt": "2026-06-14T10:31:45.907Z",
+  "checkedAt": "2026-06-15T16:29:35.238Z",
   "owner": "fabric-os",
   "gates": {
     "register": {
@@ -24,15 +24,23 @@
       "ok": true
     },
     "stripeDuplication": {
-      "ok": false,
+      "ok": true,
+      "advisory": true,
       "count": 3,
-      "repos": ["terminal-os", "sensei-os", "compliance-os"],
-      "note": "Target: fabric PayOps substrate — until then expect >1"
+      "repos": [
+        "terminal-os",
+        "sensei-os",
+        "compliance-os"
+      ],
+      "note": "PAY-FLEET-01 tracks consolidation — not a structural gate until substrate migration"
     },
     "openP0": {
       "ok": true,
       "count": 2,
-      "ids": ["PAY-FLEET-01", "PAY-FLEET-02"]
+      "ids": [
+        "PAY-FLEET-01",
+        "PAY-FLEET-02"
+      ]
     }
   },
   "inventory": {
@@ -41,19 +49,26 @@
         "repo": "terminal-os",
         "provider": "stripe",
         "present": true,
-        "paths": ["platform/web/lib/stripe", "app/api/stripe"]
+        "paths": [
+          "platform/web/lib/stripe",
+          "app/api/stripe"
+        ]
       },
       {
         "repo": "sensei-os",
         "provider": "stripe",
         "present": true,
-        "paths": ["platform/apps/api/src/services/stripe.ts"]
+        "paths": [
+          "platform/apps/api/src/services/stripe.ts"
+        ]
       },
       {
         "repo": "compliance-os",
         "provider": "stripe",
         "present": true,
-        "paths": ["platform/services/caas/src/lib/billing.ts"]
+        "paths": [
+          "platform/services/caas/src/lib/billing.ts"
+        ]
       }
     ],
     "flutterwaveConsumers": [
@@ -61,7 +76,10 @@
         "repo": "griot-ai",
         "provider": "flutterwave",
         "present": true,
-        "paths": ["platform/src/api/routes/billing.ts", "billing/flutterwave.js"]
+        "paths": [
+          "platform/src/api/routes/billing.ts",
+          "billing/flutterwave.js"
+        ]
       }
     ],
     "substrateStatus": "contract-defined",

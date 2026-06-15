@@ -1,0 +1,35 @@
+{
+  "$schema": "gtcx://fabric-os/payops-as-a-service/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "opsLane": "PayOps",
+  "owner": "fabric-os",
+  "coOwner": "product-repos",
+  "initiative": "INIT-GTCX-SERVICE-FABRIC",
+  "protocol": "P52",
+  "status": "wave-1-active",
+  "principle": "Shared billing substrate on fabric — product repos consume via ESO; RevOps never holds provider keys.",
+  "policySoR": {
+    "domainRegistry": "bridge-os/pm/spec/payops-domain-registry.json",
+    "frictionRegister": "fabric-os/pm/payops-friction-register.json",
+    "substrateContract": "fabric-os/pm/payops-substrate-contract.json"
+  },
+  "harness": {
+    "check": "pnpm payops:check",
+    "write": "pnpm payops:check:write",
+    "providers": "pnpm payops:providers:check:write"
+  },
+  "witness": {
+    "local": "audit/evidence/payops-check-latest.json",
+    "inventory": "audit/evidence/payops-fleet-inventory-latest.json",
+    "fleet": "bridge-os/pm/ci/ops-lanes-100/payops-fleet-latest.json"
+  },
+  "scopes": [
+    "stripe-substrate",
+    "flutterwave-substrate",
+    "webhook-ingress",
+    "metering-rollup",
+    "billing-health"
+  ],
+  "revOpsBoundary": "bridge-os/pm/spec/payops-domain-registry.json#strategyBoundary"
+}

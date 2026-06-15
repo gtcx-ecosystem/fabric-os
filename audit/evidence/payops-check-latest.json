@@ -1,0 +1,43 @@
+{
+  "schema": "gtcx://fabric-os/payops-check/v1",
+  "opsLane": "PayOps",
+  "checkedAt": "2026-06-15T16:29:35.245Z",
+  "owner": "fabric-os",
+  "branch": "feature/fabric-ops-w1",
+  "gates": {
+    "spec": {
+      "ok": true
+    },
+    "opsDoc": {
+      "ok": true
+    },
+    "frictionRegister": {
+      "ok": true
+    },
+    "substrateContract": {
+      "ok": true
+    },
+    "domainRegistry": {
+      "ok": true
+    },
+    "providersCheck": {
+      "ok": true,
+      "exitCode": 0
+    },
+    "inventoryWitness": {
+      "ok": true
+    },
+    "openP0": {
+      "ok": true,
+      "count": 2,
+      "ids": [
+        "PAY-FLEET-01",
+        "PAY-FLEET-02"
+      ],
+      "advisory": true
+    }
+  },
+  "openP0": 2,
+  "ok": true,
+  "handoff": "XR-BRIDGE-CORE-OPS-FABRIC-W1-001"
+}

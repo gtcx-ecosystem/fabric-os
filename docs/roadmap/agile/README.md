@@ -19,7 +19,7 @@ This directory contains agile documentation for the GTCX infrastructure.
 ## Contents
 
 > **Looking for the current execution plan?** It lives at
-> [`audit/execution-roadmap.md`](../../audit/execution-roadmap.md),
+> [`audit/product-management/execution-roadmap.md`](../../../audit/product-management/execution-roadmap.md),
 > not under this directory. The roadmap files below tagged
 > `(template)` or `(superseded)` should not be used for current
 > sprint planning.

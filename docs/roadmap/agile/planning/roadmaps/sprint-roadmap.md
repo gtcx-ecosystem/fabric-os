@@ -8,7 +8,7 @@ tags: [['infrastructure', 'api', 'frontend', 'backend', 'database']]
 review_cycle: on-change
 document_type: protocol
 role: frontier-infra-engineer
-template_note: Scaffold file with placeholder text. Not a current roadmap. Canonical execution plan: 01-docs/05-audit/execution-roadmap.md.
+template_note: Scaffold file with placeholder text. Not a current roadmap. Canonical execution plan: 01-docs/05-audit/product-management/execution-roadmap.md.
 agent_id: agent://gtcx-infrastructure/2026-05-27/session-backfill
 trust_score: 60
 autonomy_level: permissioned

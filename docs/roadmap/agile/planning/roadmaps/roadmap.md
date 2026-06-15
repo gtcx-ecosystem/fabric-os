@@ -16,6 +16,6 @@ document_type: protocol
 
 ## Local execution roadmap
 
-| Story                                                                                          | Status  | Notes |
-| ---------------------------------------------------------------------------------------------- | ------- | ----- |
-| (populate from 01-docs/05-audit/execution-roadmap.md or 01-docs/strategy/execution-roadmap.md) | pending |       |
+| Story                                                                                                             | Status  | Notes |
+| ----------------------------------------------------------------------------------------------------------------- | ------- | ----- |
+| (populate from 01-docs/05-audit/product-management/execution-roadmap.md or 01-docs/strategy/execution-roadmap.md) | pending |       |

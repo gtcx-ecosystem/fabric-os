@@ -17,9 +17,9 @@ autonomy_level: permissioned
 
 # Sprint Current — gtcx-infrastructure
 
-> **Team:** [Team Definition](../team.md)  
-> **Backlog:** [Backlog](../backlog.md)  
-> **Execution plan (canonical):** [`audit/execution-roadmap.md`](../../../audit/execution-roadmap.md)
+> **Team:** [Team Definition](../planning/backlog/team.md)  
+> **Backlog:** [Backlog](../planning/backlog/backlog.md)  
+> **Execution plan (canonical):** [`audit/product-management/execution-roadmap.md`](../../../../audit/product-management/execution-roadmap.md)
 
 ## Committed
 

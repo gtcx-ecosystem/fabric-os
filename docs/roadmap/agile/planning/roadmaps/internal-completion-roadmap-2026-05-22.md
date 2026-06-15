@@ -8,9 +8,9 @@ tags: [['agile', 'roadmap', 'sprint-plan', 'internal-only']]
 review_cycle: on-change
 document_type: protocol
 role: protocol-architect
-superseded_by: 01-docs/05-audit/execution-roadmap.md
+superseded_by: 01-docs/05-audit/product-management/execution-roadmap.md
 superseded_on: 2026-05-31
-superseded_reason: Cycle 2.5 four-sprint plan replaced by the reconciled 3-sprint plan in 01-docs/05-audit/execution-roadmap.md.
+superseded_reason: Cycle 2.5 four-sprint plan replaced by the reconciled 3-sprint plan in 01-docs/05-audit/product-management/execution-roadmap.md.
 agent_id: agent://gtcx-infrastructure/2026-05-27/session-backfill
 trust_score: 60
 autonomy_level: permissioned

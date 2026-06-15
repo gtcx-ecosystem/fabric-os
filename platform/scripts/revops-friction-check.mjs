@@ -10,7 +10,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const REVOPS_REG = join(ROOT, 'pm/revops-friction-register.json');
 const GTM_REG = join(ROOT, 'pm/gtm-friction-register.json');
-const OPS = join(ROOT, 'docs/operations/revops-as-a-service.md');
+const OPS = join(ROOT, 'docs/operations/platform-services/revops-as-a-service.md');
+const OPS_CANONICAL = join(ROOT, 'docs/operations/revops-as-a-service.md');
 const OUT = join(ROOT, 'audit/evidence/revops-friction-check-latest.json');
 const WRITE = process.argv.includes('--write');
 const JSON_OUT = process.argv.includes('--json');
@@ -18,7 +19,7 @@ const JSON_OUT = process.argv.includes('--json');
 const gates = {};
 gates.revopsRegister = { ok: existsSync(REVOPS_REG) };
 gates.gtmRegister = { ok: existsSync(GTM_REG) };
-gates.opsDoc = { ok: existsSync(OPS) };
+gates.opsDoc = { ok: existsSync(OPS) || existsSync(OPS_CANONICAL) };
 gates.revopsLane = { ok: false };
 
 if (existsSync(GTM_REG)) {

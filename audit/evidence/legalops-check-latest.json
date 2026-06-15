@@ -2,7 +2,7 @@
   "schema": "gtcx://fabric-os/legalops-check/v1",
   "opsLane": "LegalOps",
   "protocol": "P45-LEGAL-AS-A-SERVICE",
-  "checkedAt": "2026-06-15T16:39:27.358Z",
+  "checkedAt": "2026-06-15T16:40:16.541Z",
   "owner": "fabric-os",
   "programmeOwner": "agile-os",
   "branch": "feature/fabric-ops-w1",

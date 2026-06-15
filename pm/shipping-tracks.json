@@ -2,7 +2,7 @@
   "$schema": "gtcx://pm/shipping-tracks/v1",
   "repo": "fabric-os",
   "productName": "fabric-os",
-  "updated": "2026-06-14",
+  "updated": "2026-06-15",
   "tracks": [
     {
       "id": "fleet-gates",
@@ -14,27 +14,44 @@
     {
       "id": "shipping-culture",
       "label": "Shipping culture PM",
-      "subtitle": "pm/ R1 folder",
+      "subtitle": "pm/ R1 + ProductOps witness",
       "progressPct": 100,
-      "statusNote": "INIT-SHIPPING-CULTURE rollout"
+      "statusNote": "pm:folder:check R1 · pm:shipping:report wired"
     },
     {
       "id": "product-depth",
       "label": "Assurance delivery",
-      "subtitle": "ZenHub + friction registers",
+      "subtitle": "SECAS + friction registers",
       "progressPct": 85,
-      "statusNote": "fabric-os executes parallel Class S lanes"
+      "statusNote": "SECAS-S2-01 awaiting vendor report (Class A parallel)"
     }
   ],
   "narrative": {
-    "currentPhase": "assurance fabric owner — SecOps ingest awaiting vendor report",
-    "nextMilestone": "pm:folder:check R1 green + pm:shipping:report witness"
+    "currentPhase": "assurance fabric owner — SECAS vendor calendar witness prep",
+    "nextMilestone": "Vendor report ingest post 2026-06-21"
   },
+  "lifts": [
+    {
+      "id": "SECAS-S2-01-INGEST",
+      "title": "Ingest vendor pen-test report after execution window",
+      "authorityClass": "Class A",
+      "owner": "fabric-os",
+      "impact": "closes SECAS-S2-01"
+    },
+    {
+      "id": "INIT-SHIPPING-CULTURE",
+      "title": "Shipping position in every status update via pm:shipping:report",
+      "authorityClass": "Class R",
+      "owner": "fabric-os",
+      "impact": "ProductOps witness — shippable ≠ roadmap-complete"
+    }
+  ],
   "bottomLine": {
-    "position": "Fabric gates green; vendor report ingest calendar-gated.",
-    "gatingWork": "None for pm folder R1.",
-    "nextStrategicMove": "pnpm pm:folder:check && pnpm agent:next-work",
+    "position": "Fabric gates green; ProductOps pm/ R1 sealed; vendor ingest calendar-gated.",
+    "gatingWork": "None — ops:check and pm folder R1 green.",
+    "nextStrategicMove": "pnpm pm:shipping:report -- --write && pnpm agent:next-work",
     "auditComposite100": 100
   },
+  "composite100": 100,
   "fiveCoreSyncedAt": "2026-06-15"
 }

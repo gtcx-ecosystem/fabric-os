@@ -5,7 +5,7 @@
   "date": "2026-06-15",
   "auditType": "documentation-pillar",
   "ok": true,
-  "composite100": 88,
+  "composite100": 90,
   "pillars": {
     "compliance": {
       "score100": 100,
@@ -13,8 +13,8 @@
       "source": "documentation-pack"
     },
     "technicalExcellence": {
-      "score100": 87,
-      "score100Raw": 87,
+      "score100": 92,
+      "score100Raw": 92,
       "packTe100": 100,
       "capped": false,
       "source": "pack+forensic-links"
@@ -31,10 +31,10 @@
       "source": "forensic-doc-standard"
     },
     "worldClass": {
-      "score100": 76,
-      "documentationQuality100": 72,
+      "score100": 78,
+      "documentationQuality100": 74,
       "worldClassBar100": 95,
-      "gap100": 23,
+      "gap100": 21,
       "gapLabel": "world-class",
       "references": ["Stripe docs", "Kubernetes docs", "gtcx-docs hub"],
       "source": "documentation-quality-vs-global-bar"
@@ -52,8 +52,8 @@
     "signals": {
       "competingRoots": [],
       "docsHub": "docs",
-      "markdownFileCount": 520,
-      "brokenLinks": 414,
+      "markdownFileCount": 525,
+      "brokenLinks": 126,
       "scaffoldFileCount": 0,
       "aiSlopFileCount": 0
     }

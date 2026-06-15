@@ -2,7 +2,7 @@
   "schema": "gtcx://audit/trust-safety-pillar/v1",
   "repo": "fabric-os",
   "date": "2026-06-15",
-  "score100": 100,
+  "score100": 97,
   "published": true,
   "metrics": {
     "evidence-coverage": {
@@ -23,7 +23,7 @@
       "publishBlocked": false
     },
     "anti-hallucination": {
-      "score100": 100,
+      "score100": 94,
       "weight": 20
     },
     "audit-trail": {
@@ -33,7 +33,7 @@
       "versionBloatHits": 0
     },
     "independent-replay": {
-      "score100": 100,
+      "score100": 90,
       "weight": 15,
       "opsCheck": true
     }

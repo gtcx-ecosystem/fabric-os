@@ -32,7 +32,7 @@ priority: P0
 | validate-all       | **50/50 PASS**       | `node 03-platform/tools/scripts/validate-all.mjs`                                                                |
 | Lane 1 engineering | **7.9**              | [`engineering-audit-2026-06-07.md`](../../../../audit/archive/legacy-docs-audit/engineering-audit-2026-06-07.md) |
 | Lane 4 bank-grade  | **8.3**              | [`bank-grade-audit-2026-06-07.md`](../../../../audit/archive/legacy-docs-audit/bank-grade-audit-2026-06-07.md)   |
-| Sprint 4 code      | S4-04/05/06 **done** | [`execution-roadmap.md`](../../../../audit/execution-roadmap.md)                                                 |
+| Sprint 4 code      | S4-04/05/06 **done** | [`execution-roadmap.md`](../../../../audit/product-management/execution-roadmap.md)                              |
 | Optional P2        | S4-07 test flake     | `pnpm test` quick 1/359 — does not block validate-all                                                            |
 
 **Forbidden:** Treat EXT-INF as merge freeze on infra IR; parallel witness required.

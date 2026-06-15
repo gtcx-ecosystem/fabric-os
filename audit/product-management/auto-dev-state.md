@@ -29,6 +29,13 @@ last_reconciled: 2026-06-14T10:15:00.000Z
 - **Synthetic ingest:** `pen-test-report-synthetic.json --dry-run` PASS
 - **Bridge rollup:** `ecosystem-secas-witness-rollup --write` **8/8** · `storyComplete=false`
 
+## COMPOSITE-RESTORE-100 (2026-06-15 — cycle 3)
+
+- **Outcome:** **done** — composite100 **59 → 100** · trust **100** · p35 strict **true**
+- **Root cause:** stray root `sessions/` not in P35 allowlist (P51 runtime vs layout contract conflict)
+- **Fix:** sessions continuity under `workstream/sessions/` (ae444e8); no root `sessions/` hub; `pnpm ops:check` PASS · `run-five-pillar-audit --write` composite **100/100**
+- **SECAS witness:** friction · approval · cards · ingest · automation · parallel-lane · window · supply-chain · csirt · vuln-cadence — all **PASS**
+
 ## COMPOSITE-RESTORE-100 (2026-06-15 — cycle 2)
 
 - **Outcome:** **done** — composite100 **59 → 100** after `fdd47cf` removed IA shadow stubs

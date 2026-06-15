@@ -2,7 +2,7 @@
   "schema": "gtcx://fabric-os/secas-supply-chain-check/v2",
   "storyId": "SECAS-S4-02",
   "frictionId": "SEC-SUPPLY-01",
-  "checkedAt": "2026-06-15T12:35:14.299Z",
+  "checkedAt": "2026-06-15T14:25:18.251Z",
   "owner": "fabric-os",
   "policy": {
     "json": "pm/spec/supply-chain-cve-policy.json",

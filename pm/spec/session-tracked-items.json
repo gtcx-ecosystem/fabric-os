@@ -1,0 +1,341 @@
+{
+  "$schema": "gtcx://baseline-os/session-tracked-items/v1",
+  "version": "1.1.0",
+  "updated": "2026-06-15",
+  "protocol": "51-session-forensic-synthesis",
+  "title": "Session tracked items — agent recording taxonomy",
+  "principle": "Every agent session measures the same item classes. Record with session:record during work; synthesize into inventory buckets with session:open-items.",
+  "agentReference": "sessions/TRACKED-ITEMS.md",
+  "recordCommand": "baseline session:record --category <id> --type <type> --summary \"...\" [--refs ID] [--status open|resolved|deferred]",
+  "categories": [
+    {
+      "id": "featuresWorked",
+      "label": "Features / stories worked",
+      "question": "What story, feature, or deliverable did we execute?",
+      "recordWhen": [
+        "P22 story selected or switched",
+        "substantive implementation started",
+        "story marked done or milestone reached",
+        "commit tied to a story"
+      ],
+      "eventTypes": [
+        "feature.worked",
+        "feature.done",
+        "work.in_progress",
+        "work.done",
+        "p22.head",
+        "evidence.commit"
+      ],
+      "openItemTypes": ["task", "initiative", "story"],
+      "exampleRefs": ["SECAS-S2-01", "INIT-GTCX-INFRA-SECAS", "XR-BASELINE-001"],
+      "exampleRecord": "session:record --category featuresWorked --type feature.worked --summary \"SECAS witness composite restore\" --refs SECAS-S2-01"
+    },
+    {
+      "id": "bugs",
+      "label": "Bugs",
+      "question": "What defect, regression, or incorrect behavior was found or fixed?",
+      "recordWhen": [
+        "test or gate failure from a defect",
+        "operator reports incorrect behavior",
+        "fix committed for a bug",
+        "regression discovered"
+      ],
+      "eventTypes": ["bug.found", "bug.fixed", "bug.regression", "bug"],
+      "openItemTypes": ["bug"],
+      "severity": ["critical", "high", "medium", "low"],
+      "exampleRefs": ["BASELINE-START-P22-001"],
+      "exampleRecord": "session:record --category bugs --type bug.found --summary \"baseline start opaque P22 failure\" --refs BASELINE-START-P22-001 --status open"
+    },
+    {
+      "id": "violations",
+      "label": "Violations",
+      "question": "What protocol, conduct, governance, or spec rule was breached?",
+      "recordWhen": [
+        "forbidden agent phrase or menu-picking observed",
+        "protocol drift (wrong artifact path, skipped gate)",
+        "conduct spec breach",
+        "implementation in wrong owner repo"
+      ],
+      "eventTypes": [
+        "violation.protocol",
+        "violation.conduct",
+        "violation.governance",
+        "violation.spec"
+      ],
+      "openItemTypes": ["violation"],
+      "severity": ["blocker", "major", "minor"],
+      "exampleRefs": ["P27", "P26", "GATE-COMMIT"],
+      "exampleRecord": "session:record --category violations --type violation.protocol --summary \"operator command dump without in-session attempt\" --refs P27"
+    },
+    {
+      "id": "flags",
+      "label": "Flags",
+      "question": "What warning, risk, or attention item is not yet a blocker?",
+      "recordWhen": [
+        "gate warning or partial pass",
+        "hygiene drift noticed",
+        "security or compliance concern not yet ticketed",
+        "technical debt spotted",
+        "rate limit or resource pressure"
+      ],
+      "eventTypes": [
+        "flag.ci",
+        "flag.security",
+        "flag.hygiene",
+        "flag.risk",
+        "flag.debt",
+        "flag.resource"
+      ],
+      "openItemTypes": ["flag", "deferred"],
+      "severity": ["watch", "elevated", "critical-watch"],
+      "exampleRecord": "session:record --category flags --type flag.ci --summary \"validate-all 49/55 at interrupt\" --refs SECAS-S2-01"
+    },
+    {
+      "id": "intakeItems",
+      "label": "Intake items",
+      "question": "What new work candidate emerged for triage (not yet ZenHub-authoritative)?",
+      "recordWhen": [
+        "INIT/XR/ECO id mentioned as new work",
+        "operator requests new initiative",
+        "signals-inbox candidate",
+        "backlog candidate from conversation"
+      ],
+      "eventTypes": ["intake.candidate", "intake.triage", "intake.signal", "idea"],
+      "openItemTypes": ["initiative", "idea", "task"],
+      "exampleRefs": ["INIT-SESSION-FORENSIC", "XR-FABRIC-001"],
+      "exampleRecord": "session:record --category intakeItems --type intake.candidate --summary \"Protocol 51 fleet rollout\" --refs INIT-SESSION-FORENSIC"
+    },
+    {
+      "id": "blockers",
+      "label": "Blockers",
+      "question": "What hard stop prevents progress right now?",
+      "recordWhen": [
+        "Class S external gate",
+        "missing credentials or permission",
+        "sibling repo blocker",
+        "vendor or human dependency"
+      ],
+      "eventTypes": [
+        "work.blocker",
+        "blocker.external",
+        "blocker.credential",
+        "blocker.cross-repo",
+        "blocker"
+      ],
+      "openItemTypes": ["blocker"],
+      "exampleRefs": ["EXT-INF", "H-03"],
+      "exampleRecord": "session:record --category blockers --type blocker.credential --summary \"aws kubectl denied\" --status open"
+    },
+    {
+      "id": "ciInsights",
+      "label": "CI / gate insights",
+      "question": "What did probes, gates, or CI report?",
+      "recordWhen": [
+        "ops:check, validate-all, lint, test exit codes",
+        "closure bar dimension fail",
+        "settlement gate result",
+        "probe evidence captured"
+      ],
+      "eventTypes": ["ci.finding", "evidence.probe", "evidence.gate", "gate.pass", "gate.fail"],
+      "openItemTypes": ["ci.insight"],
+      "exampleRecord": "session:record --category ciInsights --type ci.finding --summary \"ops:check exit 0\" --refs fabric-os"
+    },
+    {
+      "id": "gems",
+      "label": "Gems & learning",
+      "question": "What insight, pattern, or learning should the fleet retain?",
+      "recordWhen": [
+        "operator correction that changes policy",
+        "architecture decision in chat",
+        "reusable pattern discovered",
+        "clarifying question with durable answer"
+      ],
+      "eventTypes": ["gem", "pattern", "query", "learning"],
+      "openItemTypes": ["gem", "pattern", "question", "idea"],
+      "exampleRecord": "session:record --category gems --type gem --summary \"archive ≠ hand-off — separate artifacts\""
+    },
+    {
+      "id": "coordination",
+      "label": "Coordination",
+      "question": "What cross-repo or handoff coordination occurred?",
+      "recordWhen": [
+        "inbound/outbound ticket filed",
+        "P24 handoff",
+        "bridge raise",
+        "ecosystem:repo:report-work"
+      ],
+      "eventTypes": [
+        "handoff.signal",
+        "coordination.inbound",
+        "coordination.outbound",
+        "coordination.bridge"
+      ],
+      "openItemTypes": ["handoff"],
+      "exampleRefs": ["to-baseline-os-baseline-start-p22-fail-2026-06-15.md"],
+      "exampleRecord": "session:record --category coordination --type coordination.outbound --summary \"BASELINE-START-P22-001 to baseline-os\" --refs BASELINE-START-P22-001"
+    },
+    {
+      "id": "approvals",
+      "label": "Approvals pending",
+      "question": "What Class A or Class S human gate remains?",
+      "recordWhen": [
+        "Class A ceremony required",
+        "Class S sovereign decision",
+        "legal or vendor sign-off",
+        "explicit operator approval needed"
+      ],
+      "eventTypes": ["approval.class-a", "approval.class-s", "approval.deferred"],
+      "openItemTypes": ["approval"],
+      "exampleRecord": "session:record --category approvals --type approval.class-s --summary \"vendor pen-test SOW countersign\" --status open"
+    },
+    {
+      "id": "commits",
+      "label": "Commits",
+      "question": "What commits landed during this session?",
+      "recordWhen": [
+        "every micro-commit during session",
+        "auto-captured from git log at synthesis"
+      ],
+      "eventTypes": ["commit.session", "commit.micro", "evidence.commit"],
+      "autoCapture": "git log --since session start",
+      "openItemTypes": ["commit"],
+      "exampleRecord": "session:record --category commits --type commit.micro --summary \"feat(sessions): P51 taxonomy\" --refs abc1234"
+    },
+    {
+      "id": "artifacts",
+      "label": "Files & folders",
+      "question": "What paths were created, modified, or deleted?",
+      "recordWhen": [
+        "new file or folder created",
+        "substantive doc or spec added",
+        "auto-captured from git name-status + porcelain at synthesis"
+      ],
+      "eventTypes": [
+        "artifact.file.created",
+        "artifact.file.modified",
+        "artifact.file.deleted",
+        "artifact.folder.created",
+        "artifact.folder.modified",
+        "artifact.spec",
+        "artifact.protocol",
+        "artifact.runbook"
+      ],
+      "autoCapture": "git log --name-status + git status --porcelain since session start",
+      "exampleRecord": "session:record --category artifacts --type artifact.file.created --summary \"sessions/TRACKED-ITEMS.md\" --refs sessions/TRACKED-ITEMS.md"
+    },
+    {
+      "id": "protocolAdherence",
+      "label": "Protocol adherence",
+      "question": "Which protocols were followed, skipped, or violated?",
+      "recordWhen": [
+        "P22/P26/P27/P28/P49/P51 explicitly followed",
+        "gate skipped or hook bypass attempted",
+        "forbidden conduct phrase emitted",
+        "wrong-repo implementation"
+      ],
+      "eventTypes": [
+        "protocol.observed",
+        "protocol.partial",
+        "protocol.ignored",
+        "protocol.skipped"
+      ],
+      "openItemTypes": ["protocol"],
+      "exampleRefs": ["P22", "P27", "P49", "P51", "GATE-COMMIT"],
+      "exampleRecord": "session:record --category protocolAdherence --type protocol.observed --summary \"P27 in-session ops:check exit 0\" --refs P27",
+      "note": "violations category = breaches; protocolAdherence = positive/negative adherence log"
+    },
+    {
+      "id": "operatorSignals",
+      "label": "Operator signals",
+      "question": "What did the operator direct, correct, or override?",
+      "recordWhen": [
+        "stop / correct: / story ID override",
+        "mode change",
+        "policy correction",
+        "do not commit"
+      ],
+      "eventTypes": ["operator.correction", "operator.override", "operator.stop", "operator.steer"],
+      "exampleRecord": "session:record --category operatorSignals --type operator.correction --summary \"archive ≠ hand-off\""
+    },
+    {
+      "id": "decisions",
+      "label": "Decisions",
+      "question": "What design or policy decisions were made?",
+      "recordWhen": ["architecture choice", "approach selected", "scope cut or expansion"],
+      "eventTypes": ["decision.architecture", "decision.policy", "decision.scope"],
+      "exampleRecord": "session:record --category decisions --type decision.policy --summary \"open-items is inventory not hand-off\""
+    },
+    {
+      "id": "compliance",
+      "label": "Session compliance",
+      "question": "Session bootstrap and forensic capture obligations (system + agent).",
+      "recordWhen": ["baseline start", "session interrupt", "compliance check"],
+      "eventTypes": ["session.start", "session.compliance", "session.interrupt"],
+      "systemOnly": true,
+      "exampleRecord": "auto at baseline start"
+    }
+  ],
+  "statusValues": ["open", "resolved", "deferred", "wontfix"],
+  "severityValues": [
+    "critical",
+    "high",
+    "medium",
+    "low",
+    "watch",
+    "elevated",
+    "blocker",
+    "major",
+    "minor"
+  ],
+  "synthesis": {
+    "rollupField": "trackedItems",
+    "groupBy": "category",
+    "witnessPaths": [
+      "pm/ci/session-open-items-latest.json",
+      "sessions/ci/snapshots/session-open-items-{sessionId}-{timestamp}.json"
+    ],
+    "markdownSections": [
+      "featuresWorked",
+      "commits",
+      "artifacts",
+      "protocolAdherence",
+      "bugs",
+      "violations",
+      "flags",
+      "intakeItems",
+      "blockers",
+      "ciInsights",
+      "gems",
+      "decisions",
+      "operatorSignals",
+      "coordination",
+      "approvals"
+    ]
+  },
+  "autoCapture": {
+    "at": "session:open-items synthesis",
+    "git": {
+      "commits": "git log --since session-last-start",
+      "paths": "git log --name-status + git status --porcelain",
+      "categories": ["commits", "artifacts"]
+    },
+    "ledger": {
+      "categories": "all agent session:record events"
+    }
+  },
+  "measurement": {
+    "perSession": [
+      "countByCategory",
+      "openVsResolved",
+      "ledgerEventCount",
+      "transcriptMentionedIds",
+      "commitCount",
+      "pathsCreated",
+      "pathsModified",
+      "pathsDeleted",
+      "protocolsObserved",
+      "protocolsIgnored"
+    ],
+    "fleetRollup": "bridge-os dojo encoding + signals-inbox triage"
+  }
+}

@@ -28,4 +28,15 @@ session:handoff:reconcile             (NOT hand-off boundary)
 **Open-items** answers: _what is open / learned / deferred right now?_ (cumulative in long sessions)  
 **Archive** answers: _what raw session evidence do we retain?_
 
-See Protocol 51 · `baseline-os/pm/spec/session-forensic-synthesis.json` · Protocol 49 for hand-off.
+See Protocol 51 · `pm/spec/session-tracked-items.json` · `sessions/TRACKED-ITEMS.md`
+
+## Commands (fabric-os)
+
+```bash
+pnpm agent:start              # baseline start + session:post-start
+pnpm session:post-start       # ledger bootstrap + protocol/ci capture
+pnpm session:tracked-items    # taxonomy reference
+pnpm session:record -- --category gems --type gem --summary "..."
+pnpm session:open-items       # inventory snapshot + git auto-catalog
+pnpm session:handoff:write    # P49 interrupt continuity
+```

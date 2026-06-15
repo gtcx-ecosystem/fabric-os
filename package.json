@@ -131,6 +131,8 @@
     "session": "node ../baseline-os/platform/packages/baselineos/dist/cli/bin.js session",
     "session:handoff:write": "node platform/scripts/ecosystem/session-handoff-write.mjs --write",
     "session:handoff:check": "node platform/scripts/ecosystem/session-handoff-write.mjs",
+    "session:handoff:reconcile": "node platform/scripts/ecosystem/session-handoff-reconcile.mjs",
+    "session:handoff:reconcile:write": "node platform/scripts/ecosystem/session-handoff-reconcile.mjs --write",
     "session:archive:write": "node platform/scripts/ecosystem/session-archive.mjs --write",
     "session:archive:check": "node platform/scripts/ecosystem/session-archive.mjs",
     "next": "node ../baseline-os/platform/scripts/ecosystem/work-next.mjs",

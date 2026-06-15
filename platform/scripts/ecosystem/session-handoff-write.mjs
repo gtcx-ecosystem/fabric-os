@@ -243,6 +243,7 @@ frame: '${bind?.productTeam?.frame ?? 'development'}'
 handoffSchema: 'gtcx://bridge-os/session-handoff/v1'
 sessionComplete: ${sessionComplete}
 interrupted: true
+acknowledged: false
 ---
 
 # ${title}

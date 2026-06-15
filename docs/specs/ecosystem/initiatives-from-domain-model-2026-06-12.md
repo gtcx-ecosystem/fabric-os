@@ -47,7 +47,7 @@ Each initiative below was indicated in the 2026-06-11/12 strategy session. **Own
 | **Title**      | Constitution Article IV bis — Trade lanes planes                                            |
 | **Status**     | proposed                                                                                    |
 | **Owner**      | canon-os                                                                                    |
-| **Handoff**    | `docs/operations/coordination/to-canon-os-trade-ecosystem-lanes-2026-06-12.md`              |
+| **Handoff**    | `docs/operations/coordination/outbound/to-canon-os-trade-ecosystem-lanes-2026-06-12.md`     |
 | **Goal**       | Add Trade core (C), AI OS (A), Infra (I), Utilities (U), Program office (B) to constitution |
 | **Acceptance** | CONSTITUTION-001 amended; quarterly review cycle                                            |
 | **Authority**  | S for ratification; R for draft                                                             |
@@ -94,16 +94,16 @@ Each initiative below was indicated in the 2026-06-11/12 strategy session. **Own
 
 ### INIT-BRIDGE-LANES-REGISTRY-SYNC
 
-| Field          | Value                                                                                    |
-| -------------- | ---------------------------------------------------------------------------------------- |
-| **Title**      | Sync gtcx-execution-engine + fleet registry to lane taxonomy                             |
-| **Status**     | **complete** (bridge log 2026-06-11)                                                     |
-| **Owner**      | bridge-os                                                                                |
-| **Handoff**    | `docs/operations/coordination/to-bridge-os-trade-ecosystem-lanes-registry-2026-06-12.md` |
-| **Witness**    | XR-BRIDGE-LANES-REGISTRY-001 · `pnpm ecosystem:lanes:check` PASS 2026-06-12              |
-| **Goal**       | Add `tradeCore` plane; remove gtcx-os from fabric/agentRuntime confusion                 |
-| **Files**      | `pm/spec/gtcx-execution-engine.json`, `config/fleet-deploy-readiness-registry.json`      |
-| **Acceptance** | `pnpm ecosystem:lanes:check` green with lane refs                                        |
+| Field          | Value                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------- |
+| **Title**      | Sync gtcx-execution-engine + fleet registry to lane taxonomy                                      |
+| **Status**     | **complete** (bridge log 2026-06-11)                                                              |
+| **Owner**      | bridge-os                                                                                         |
+| **Handoff**    | `docs/operations/coordination/outbound/to-bridge-os-trade-ecosystem-lanes-registry-2026-06-12.md` |
+| **Witness**    | XR-BRIDGE-LANES-REGISTRY-001 · `pnpm ecosystem:lanes:check` PASS 2026-06-12                       |
+| **Goal**       | Add `tradeCore` plane; remove gtcx-os from fabric/agentRuntime confusion                          |
+| **Files**      | `pm/spec/gtcx-execution-engine.json`, `config/fleet-deploy-readiness-registry.json`               |
+| **Acceptance** | `pnpm ecosystem:lanes:check` green with lane refs                                                 |
 
 ---
 

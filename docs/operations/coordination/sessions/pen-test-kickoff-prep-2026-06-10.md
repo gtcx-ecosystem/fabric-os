@@ -24,13 +24,13 @@ authorityClass: A
 
 ## Intake pack (attach to vendor kickoff)
 
-| Artifact        | Path                                                                                      |
-| --------------- | ----------------------------------------------------------------------------------------- |
-| Scope           | `audit/pen-test-scope-2026.md`                                                            |
-| RFP             | `audit/pen-test-rfp-2026.md`                                                              |
-| Intake evidence | `audit/pen-test-intake-evidence-2026-05-31.md`                                            |
-| Vendor pack ack | `docs/operations/coordination/outbound/from-fabric-os-ext-inf-002-pack-ack-2026-06-07.md` |
-| Fleet witness   | `audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json`                    |
+| Artifact        | Path                                                                                                |
+| --------------- | --------------------------------------------------------------------------------------------------- |
+| Scope           | `audit/pen-test-scope-2026.md`                                                                      |
+| RFP             | `audit/pen-test-rfp-2026.md`                                                                        |
+| Intake evidence | `audit/pen-test-intake-evidence-2026-05-31.md`                                                      |
+| Vendor pack ack | `docs/operations/coordination/outbound/from-gtcx-infrastructure-ext-inf-002-pack-ack-2026-06-07.md` |
+| Fleet witness   | `audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json`                              |
 
 ## In-scope staging targets (post-DAAS-S1/S3) — by lane
 

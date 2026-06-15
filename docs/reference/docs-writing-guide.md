@@ -116,7 +116,7 @@ Never use bare fenced code blocks without a language tag.
 See [trust model](../architecture/narratives/trust-model.md)
 
 <!-- Bad -->
-See trust model (`Users/dev/3-protocols/01-docs/architecture/trust-model.md`)
+See trust model (`Users/dev/3-protocols/01-docs/architecture/narratives/trust-model.md`)
 ````
 
 ### READMEs Link to Every Child

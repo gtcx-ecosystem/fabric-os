@@ -64,7 +64,7 @@ priority: P0
 | Pen-test intake      | [`pen-test-intake-evidence-2026-05-31.md`](../../../../audit/pen-test-intake-evidence-2026-05-31.md)                                       |
 | GTM audit (GR-T3)    | [`gtm-audit-2026-06-05.md`](../../../../audit/archive/legacy-docs-audit/gtm-audit-2026-06-05.md)                                           |
 | Launch focus         | `.baseline/launch-focus.json` — `sessionMode: witness`, human: EXT-INF-002                                                                 |
-| EXT-INF-002 pack ack | [`from-fabric-os-ext-inf-002-pack-ack-2026-06-07.md`](./from-fabric-os-ext-inf-002-pack-ack-2026-06-07.md)                                 |
+| EXT-INF-002 pack ack | [`from-gtcx-infrastructure-ext-inf-002-pack-ack-2026-06-07.md`](./from-gtcx-infrastructure-ext-inf-002-pack-ack-2026-06-07.md)             |
 
 ---
 

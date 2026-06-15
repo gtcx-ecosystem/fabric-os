@@ -172,15 +172,15 @@ Operator asked to:
 
 **Downstream artifacts:**
 
-| Artifact               | Path                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| Normative lane spec    | `docs/specs/ecosystem/trade-ecosystem-lanes-spec.md`                                              |
-| Machine registry       | `pm/spec/trade-ecosystem-lanes.json`                                                              |
-| Initiatives catalog    | `docs/specs/ecosystem/initiatives-from-domain-model-2026-06-12.md`                                |
-| Fabric handoff         | `docs/operations/coordination/from-ecosystem-strategy-to-fabric-os-trade-lanes-2026-06-12.md`     |
-| Share note             | `docs/operations/coordination/outbound/share-note-trade-ecosystem-lanes-for-fabric-2026-06-12.md` |
-| Canon handoff (draft)  | `docs/operations/coordination/to-canon-os-trade-ecosystem-lanes-2026-06-12.md`                    |
-| Bridge handoff (draft) | `docs/operations/coordination/to-bridge-os-trade-ecosystem-lanes-registry-2026-06-12.md`          |
+| Artifact               | Path                                                                                                           |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Normative lane spec    | `docs/specs/ecosystem/trade-ecosystem-lanes-spec.md`                                                           |
+| Machine registry       | `pm/spec/trade-ecosystem-lanes.json`                                                                           |
+| Initiatives catalog    | `docs/specs/ecosystem/initiatives-from-domain-model-2026-06-12.md`                                             |
+| Fabric handoff         | `docs/operations/coordination/inbound/fabric-b/from-ecosystem-strategy-to-fabric-os-trade-lanes-2026-06-12.md` |
+| Share note             | `docs/operations/coordination/outbound/share-note-trade-ecosystem-lanes-for-fabric-2026-06-12.md`              |
+| Canon handoff (draft)  | `docs/operations/coordination/outbound/to-canon-os-trade-ecosystem-lanes-2026-06-12.md`                        |
+| Bridge handoff (draft) | `docs/operations/coordination/outbound/to-bridge-os-trade-ecosystem-lanes-registry-2026-06-12.md`              |
 
 ---
 

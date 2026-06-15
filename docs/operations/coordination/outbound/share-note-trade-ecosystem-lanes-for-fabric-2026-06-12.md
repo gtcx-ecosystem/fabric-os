@@ -34,7 +34,7 @@ Full specs are in fabric-os already — start with the handoff doc.
 ## Start here (read order)
 
 1. **Handoff (your execution checklist)**  
-   `docs/operations/coordination/from-ecosystem-strategy-to-fabric-os-trade-lanes-2026-06-12.md`
+   `docs/operations/coordination/inbound/fabric-b/from-ecosystem-strategy-to-fabric-os-trade-lanes-2026-06-12.md`
 
 2. **Normative spec**  
    `docs/specs/ecosystem/trade-ecosystem-lanes-spec.md`

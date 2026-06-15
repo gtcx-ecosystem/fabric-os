@@ -1,9 +1,9 @@
 {
   "schema": "gtcx://bridge-os/settlement-commit/v1",
-  "at": "2026-06-15T16:44:20.685Z",
+  "at": "2026-06-15T16:45:31.836Z",
   "repo": "fabric-os",
   "ok": true,
-  "stagedFiles": 2,
+  "stagedFiles": 23,
   "errors": [],
   "warnings": []
 }

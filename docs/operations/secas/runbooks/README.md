@@ -15,4 +15,4 @@ Incident response and security operations runbooks.
 
 ## Contents
 
-- [incident-response](incident-response.md)
+- [incident-response](../../runbooks/deploy/incident-response.md)

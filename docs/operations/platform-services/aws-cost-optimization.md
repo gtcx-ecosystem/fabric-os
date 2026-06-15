@@ -13,8 +13,8 @@ goals: 'Hub documentation — runbook'
 # AWS cost optimization (T7)
 
 **Owner:** `gtcx-infrastructure`  
-**Policy SoR:** [`bridge-os/pm/spec/environment-cost-policy.json`](../../../bridge-os/pm/spec/environment-cost-policy.json)  
-**Governance SoR:** [`bridge-os/pm/spec/aws-cost-governance.json`](../../../bridge-os/pm/spec/aws-cost-governance.json)
+**Policy SoR:** [`bridge-os/pm/spec/environment-cost-policy.json`](https://github.com/gtcx-ecosystem/bridge-os/blob/main/pm/spec/environment-cost-policy.json)  
+**Governance SoR:** [`bridge-os/pm/spec/aws-cost-governance.json`](https://github.com/gtcx-ecosystem/bridge-os/blob/main/pm/spec/aws-cost-governance.json)
 
 ## Principle
 

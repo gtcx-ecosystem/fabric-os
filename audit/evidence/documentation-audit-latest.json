@@ -13,8 +13,8 @@
       "source": "documentation-pack"
     },
     "technicalExcellence": {
-      "score100": 98,
-      "score100Raw": 98,
+      "score100": 99,
+      "score100Raw": 99,
       "packTe100": 100,
       "capped": false,
       "source": "pack+forensic-links"
@@ -43,7 +43,7 @@
   "forensic": {
     "axes": {
       "structural": 100,
-      "naming": 82,
+      "naming": 80,
       "frontmatter": 98,
       "links": 100,
       "agentic": 85
@@ -52,8 +52,8 @@
     "signals": {
       "competingRoots": [],
       "docsHub": "docs",
-      "markdownFileCount": 583,
-      "brokenLinks": 16,
+      "markdownFileCount": 524,
+      "brokenLinks": 0,
       "scaffoldFileCount": 0,
       "aiSlopFileCount": 0
     }

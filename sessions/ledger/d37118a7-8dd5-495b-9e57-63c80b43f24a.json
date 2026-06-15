@@ -1,0 +1,50 @@
+{
+  "schema": "gtcx://baseline-os/session-ledger/v1",
+  "sessionId": "d37118a7-8dd5-495b-9e57-63c80b43f24a",
+  "repo": "fabric-os",
+  "startedAt": "2026-06-15T13:24:10.041Z",
+  "agentTrace": {
+    "id": "gtcx-agent-d37118a7-8dd5-495b-9e57-63c80b43f24a",
+    "header": "x-gtcx-agent-trace-id",
+    "otelAttribute": "gtcx.agent_trace_id",
+    "traceparent": "00-fb0860dd12abd42d0e67201235f1783a-3835ca98345acd82-01"
+  },
+  "persona": "platform-engineer",
+  "frame": "regulatory-audit",
+  "p22Head": "SECAS-S2-01",
+  "events": [
+    {
+      "id": "c819c45e-d0a8-4643-999e-fcf36bfd0e96",
+      "at": "2026-06-15T13:29:58.628Z",
+      "type": "session.start",
+      "source": "hook",
+      "summary": "Session bootstrap — fabric-os",
+      "refs": ["SECAS-S2-01"],
+      "meta": {
+        "ssot": "baseline-os/platform/scripts/agent/session-ledger-init.mjs",
+        "protocol": "51-session-forensic-synthesis"
+      }
+    },
+    {
+      "id": "548c8267-7052-4aaa-ae01-0860f01066d2",
+      "at": "2026-06-15T13:29:58.628Z",
+      "type": "p22.head",
+      "source": "hook",
+      "summary": "P22 head: SECAS-S2-01",
+      "refs": ["SECAS-S2-01"],
+      "meta": {
+        "persona": "platform-engineer",
+        "frame": "regulatory-audit"
+      }
+    },
+    {
+      "id": "c98a14a6-5030-4937-bbd7-d18b2663302e",
+      "at": "2026-06-15T13:30:10.276Z",
+      "type": "gem",
+      "source": "agent",
+      "summary": "Protocol 51 — ledger at bootstrap, not post-hoc",
+      "refs": []
+    }
+  ],
+  "lastRecordedAt": "2026-06-15T13:30:10.276Z"
+}

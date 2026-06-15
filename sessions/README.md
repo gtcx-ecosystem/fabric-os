@@ -2,14 +2,15 @@
 
 Operational continuity for agent sessions.
 
-| Folder            | Purpose                                                                                |
-| ----------------- | -------------------------------------------------------------------------------------- |
-| `handoffs/`       | **Hand-offs** — continuity queue for the next agent (stays here; not archived)         |
-| `ledger/`         | **Live session ledger** — gems, CI insights, ideas (P51 — created at `baseline start`) |
-| `transcripts/`    | Live transcript index + local copies                                                   |
-| `archive/`        | **Cold evidence** — archived transcripts, open-items snapshots, forensic CI            |
-| `ci/`             | Machine witnesses (hand-off, reconcile, archive, open-items)                           |
-| `retrospectives/` | Session retrospectives                                                                 |
+| Folder             | Purpose                                                                            |
+| ------------------ | ---------------------------------------------------------------------------------- |
+| `handoffs/`        | **Hand-offs** — continuity queue for the next agent (stays here; not archived)     |
+| `TRACKED-ITEMS.md` | **Agent taxonomy** — bugs, violations, flags, features, intake, … (what to record) |
+| `ledger/`          | **Live session ledger** — structured events per TRACKED-ITEMS (P51)                |
+| `transcripts/`     | Live transcript index + local copies                                               |
+| `archive/`         | **Cold evidence** — archived transcripts, open-items snapshots, forensic CI        |
+| `ci/`              | Machine witnesses (hand-off, reconcile, archive, open-items)                       |
+| `retrospectives/`  | Session retrospectives                                                             |
 
 ## Hand-off vs archive vs inventory (different concerns)
 

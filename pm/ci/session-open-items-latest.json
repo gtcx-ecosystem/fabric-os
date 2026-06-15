@@ -1,40 +1,31 @@
 {
   "schema": "gtcx://baseline-os/session-open-items/v1",
-  "at": "2026-06-15T12:49:39.290Z",
+  "at": "2026-06-15T13:47:58.992Z",
   "repo": "fabric-os",
   "repoPath": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os",
+  "synthesis": {
+    "role": "inventory-snapshot",
+    "notHandoff": true,
+    "protocol": "51-session-forensic-synthesis",
+    "handoffProtocol": "49-session-handoff-archive",
+    "snapshotPath": "sessions/ci/snapshots/session-open-items-4e5621c1-8056-4fc0-83dc-9904dd142e40-2026-06-15T13-47-58-992Z.json"
+  },
   "session": {
-    "startedAt": "2026-06-15T12:44:41.924Z",
-    "agentTrace": "gtcx-agent-09986951-c058-4f1d-97ad-d96b17bf4dcd"
+    "startedAt": "2026-06-15T13:38:22.487Z",
+    "agentTrace": "gtcx-agent-4e5621c1-8056-4fc0-83dc-9904dd142e40"
+  },
+  "ledger": {
+    "sessionId": "4e5621c1-8056-4fc0-83dc-9904dd142e40",
+    "eventCount": 3,
+    "path": "sessions/ledger/4e5621c1-8056-4fc0-83dc-9904dd142e40.json",
+    "protocol": "51-session-forensic-synthesis"
   },
   "transcript": {
-    "path": "/Users/amanianai/.cursor/projects/Users-amanianai-Sites-gtcx-ecosystem-fabric-os/agent-transcripts/d0bfedab-a143-456d-9740-14ab22cf4b49/d0bfedab-a143-456d-9740-14ab22cf4b49.jsonl",
-    "lineCount": 255,
-    "userTurns": 14,
-    "userQueries": [
-      "baseline start",
-      "these are human blockers? Not operator approval to continue fleet work. External human/vendor artifacts with blocksIR: false — implement queue continues; fabric-os owner witnesses only.\n\n  • Class A · SECAS-S2-01-INGEST · What: Vendor pen-test report file arrives; operator authorizes ingest into fabric-os evidence path · Why: Agent cannot receive or ingest vendor security artifact before the execution window closes · Unblock: Place\n    vendor report JSON and run pnpm secas:pentest:report:ingest ",
-      "UNBLOCK - Parallel sovereign gates\n\n  • Class S · BG-10-11 · Why: SOC 2 Type I letter · Unblock: external auditor · blocksIR: false · Does not block: BG-10-07-hygiene\n  • Class A · BG-10-10 · Why: Vendor pen-test ingest · Unblock: fabric-os window ~Jun 17–21 · blocksIR: false · Does not block: BG-10-07-hygiene",
-      "what needs to happend for each human gate, if it cannot happen by @amanianai or someone intrenal ot the gtcx TEAM DO NOT INCLDU IT IN THE AGENT WROK ....oragnize it in a post-launch category!!!!",
-      "stop flagging or raising EXTERNALLY-DEPENEDENT WORK ON OUR INTERNAL ROADMAP!!!",
-      "GO THROUGH EACH REPO AND RESOLVE THIS ACROSS THE GTCX-ECOSYSTEM IT HAS CUASED SIGNIFICNAT NOISE, DISTRACTION AND BLOAT IN ENGINEERING AND GTM ROADMAP....throughfully instintutionalize a systamtic way to organize gate and trigger externally dependent issues like pen test, etc...this should only become a gate for POST LAUNCH formal customer adptoion or a formal gtm roadmap that is owned by one of our ops teams ...",
-      "GO THROUGH EACH REPO AND RESOLVE THIS ACROSS THE GTCX-ECOSYSTEM IT HAS CUASED SIGNIFICNAT NOISE, DISTRACTION AND BLOAT IN ENGINEERING AND GTM ROADMAP....throughfully instintutionalize a systamtic way to organize gate and trigger externally dependent issues like pen test, etc...this should only become a gate for POST LAUNCH formal customer adptoion or a formal gtm roadmap that is owned by one of our ops teams ...",
-      "execute",
-      "backlog:add @fabric-os Expanded to match the agile-os forensic template. Artifact set now mirrors session-forensic-agile-os-2026-06-14.md.\n\n  Primary forensic doc\n\n  session-forensic-fabric-os-session-open-items-2026-06-13.md (https://github.com/gtcx-ecosystem/fabric-os/blob/main/docs/operations/coordination/session-forensic-fabric-os-session-open-items-2026-06-13.md)\n\n  ┌─────────────────────┬──────────────────────────────────────────────────────────────────────────────────────┐\n  │ Section    ",
-      "execute",
-      "Briefly inform the user about the task result and perform any follow-up actions (if needed). If there's no follow-ups needed, don't explicitly say that.",
-      "Briefly inform the user about the task result and perform any follow-up actions (if needed). If there's no follow-ups needed, don't explicitly say that.",
-      "execute",
-      "execute"
-    ],
-    "mentionedIds": [
-      "BL-SOC2-01",
-      "INIT-EXEC-GAP",
-      "T48",
-      "XR-FABRIC-SESSION-OPEN-003",
-      "T49",
-      "INIT-EXECUTIVE-GAP-PROGRAM-"
-    ]
+    "path": null,
+    "lineCount": 0,
+    "userTurns": 0,
+    "userQueries": [],
+    "mentionedIds": []
   },
   "p22": {
     "backlogClear": false,
@@ -45,8 +36,8 @@
     }
   },
   "git": {
-    "dirtyCount": 17,
-    "commitsSinceSession": 10
+    "dirtyCount": 45,
+    "commitsSinceSession": 2
   },
   "productionWeek": null,
   "intake": null,
@@ -60,7 +51,7 @@
       "n": 1
     },
     {
-      "task": "Git-clean fabric-os (17 uncommitted path(s) in working tree)",
+      "task": "Git-clean fabric-os (45 uncommitted path(s) in working tree)",
       "owner": "fabric-os",
       "command": "micro-commit conventional + push when GATE-PUSH green",
       "doneWhen": "working tree clean; ahead=0",
@@ -71,86 +62,26 @@
   "completed": [
     {
       "kind": "commit",
-      "detail": "bb2d25d fix(docs): repair specs, gitbook, reference, and overview links.",
+      "detail": "2799d59 docs(sessions): clarify open-items inventory vs P49 hand-off interrupt.",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "d80bc96 fix(docs): repair coordination and core-ops doc links.",
+      "detail": "6f82299 feat(sessions): wire P51 compliance check commands and witness.",
       "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "3c9b792 fix(docs): repair runbook and release doc cross-links.",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "646f1bd fix(docs): repair agent spine and provider README links.",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "fa78cb2 docs(coordination): hand off baseline-start P22 opaque failure to baseline-os.",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "54a1553 fix(docs): repair agile roadmap audit and backlog links.",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "0ce7b96 fix(docs): repair architecture and ADR links after IA uplift.",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "4648cb6 fix(docs): restore RDS live-restore runbook at canonical gate path.",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "8bd4d59 fix(docs): restore alerts runbook anchor path at canonical location.",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "178d87f fix(docs): restore trace and LLM ops gate paths after IA uplift.",
-      "source": "git log"
-    },
-    {
-      "kind": "session-outcome",
-      "detail": "Here is the gate inventory organized by **who can actually action it**, and whether it belongs in **agent work** at all. ## Rule (your policy — correct) | Actor | P22 / agent work? | Status Update b",
-      "source": "transcript"
-    },
-    {
-      "kind": "session-outcome",
-      "detail": "**Done.** External/vendor-dependent work is off the internal roadmap and out of P22. ## What changed ### New registers (not agent work) | Register | Path | Holds | |----------|------|--------| | **",
-      "source": "transcript"
-    },
-    {
-      "kind": "session-outcome",
-      "detail": "## Proceed Brief **Next:** Complete SECAS-S4-02 — fleet supply-chain security gates **Because:** P22 head story · composite milestone SECAS-S4-supply-chain **Active persona:** platform-architect ",
-      "source": "transcript"
-    },
-    {
-      "kind": "session-outcome",
-      "detail": "## Proceed Brief **Next:** Complete T48 closure-bar repair for `XR-FABRIC-SESSION-OPEN-003` **Because:** P22 keep-working pointer · bridge program office owns closure bar **Active persona:** plat",
-      "source": "transcript"
-    },
-    {
-      "kind": "session-outcome",
-      "detail": "**pnpm audit probe (fabric-os)** — exit **1** after ~4.7 minutes. No JSON came back (registry timeout/unreachable). That’s expected locally; SECAS-S4-02 already treats this as **`verdict: partial`** a",
-      "source": "transcript"
-    },
-    {
-      "kind": "session-outcome",
-      "detail": "## Proceed Brief **Next:** SECAS-S4-03 closed; composite restored to 100; advance to SECAS-S4-04 remediation scaffolding (internal prep only — vendor report remains post-launch external). **Because:",
-      "source": "transcript"
     }
   ],
   "openItems": [
+    {
+      "type": "session.compliance",
+      "category": null,
+      "id": "SECAS-S2-01",
+      "title": "Agent attests P51 forensic capture: session:init active; session:record obligation for gems, bugs, CI insights during work; session:open-items at closure.",
+      "owner": "fabric-os",
+      "source": "ledger",
+      "status": "open",
+      "ledgerEventId": "da1f95c1-c448-4c5a-9715-25b9555d9131"
+    },
     {
       "type": "story",
       "id": "SECAS-S2-01",
@@ -169,97 +100,9 @@
       "because": "PM SoR"
     },
     {
-      "type": "deferred",
-      "id": null,
-      "title": "## Institutional model (fleet) External/vendor dependencies are now split into **four lanes** — spec: `bridge-os/pm/spec",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "handoff",
-      "id": null,
-      "title": "## Institutional model (fleet) External/vendor dependencies are now split into **four lanes** — spec: `bridge-os/pm/spec",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "task",
-      "id": null,
-      "title": "### Next work item\n\n- **Type:** Story\n- **ID:** `SECAS-S4-02`\n- **Title:** Fleet supply-chain security gates\n- **Owner:*",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "deferred",
-      "id": null,
-      "title": "## Proceed Brief **Next:** Complete SECAS-S4-02 — fleet supply-chain security gates **Because:** P22 head story · compos",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "task",
-      "id": null,
-      "title": "### Next work item\n\n- **Type:** Story\n- **ID:** `SECAS-S4-03`\n- **Title:** Standing vulnerability management cadence + f",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "deferred",
-      "id": null,
-      "title": "The zsh errors happened because the forensic summary was pasted into the terminal as plain text. zsh tried to run lines ",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "handoff",
-      "id": null,
-      "title": "The zsh errors happened because the forensic summary was pasted into the terminal as plain text. zsh tried to run lines ",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "task",
-      "id": "XR-FABRIC-SESSION-OPEN-003",
-      "title": "### Next work item\n\n- **Type:** Task  \n- **ID:** `T48`  \n- **Title:** Session open-items forensic raise — fabric-os (bri",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "deferred",
-      "id": "XR-FABRIC-SESSION-OPEN-003",
-      "title": "## Proceed Brief **Next:** Complete T48 closure-bar repair for `XR-FABRIC-SESSION-OPEN-003` **Because:** P22 keep-workin",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "task",
-      "id": "T48",
-      "title": "### Next work item\n\n- **Type:** Task  \n- **ID:** `T48`  \n- **Title:** Session open-items forensic raise — fabric-os (git",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
-      "type": "task",
-      "id": null,
-      "title": "### Next work item\n\n- **Type:** Story\n- **ID:** `SECAS-S4-04`\n- **Title:** Pen-test findings remediation track + re-test",
-      "owner": "session",
-      "source": "transcript",
-      "status": "open"
-    },
-    {
       "type": "blocker",
       "id": "uncommitted-work",
-      "title": "17 uncommitted path(s) in working tree",
+      "title": "45 uncommitted path(s) in working tree",
       "owner": "fabric-os",
       "source": "git status",
       "status": "open",
@@ -267,32 +110,168 @@
         " M .baseline/launch-focus.json",
         " M .baseline/memory/session-last-start.json",
         " M .baseline/memory/session.md",
+        " M .baseline/session/persona-read-latest.json",
         " M .baseline/session/story-persona-bind-latest.json",
-        " M audit/evidence/injection-suite-latest.json",
-        " M audit/pen-test-intake-evidence-2026-05-31.md",
-        " M package.json",
-        " M pm/ci/session-open-items-latest.json",
-        " M pm/ci/settlement-commit-latest.json",
-        " M pm/ci/settlement-story-scope-latest.json",
-        "?? .baseline/session/ego-latest.json",
-        "?? .baseline/session/ego-latest.md",
-        "?? platform/scripts/ecosystem/",
-        "?? pm/ci/session-open-items-e6196bcc.json",
-        "?? sessions/ci/session-handoff-latest.json"
+        " M audit/archive/2026-06-15/agentic-innovation-audit-2026-06-15.md",
+        " M audit/archive/2026-06-15/compliance-security-audit-2026-06-15.md",
+        " M audit/archive/2026-06-15/product-excellence-audit-2026-06-15.md",
+        " M audit/archive/2026-06-15/production-grade-audit-2026-06-15.md",
+        " M audit/archive/2026-06-15/repo-hygiene-audit-2026-06-15.md",
+        " M audit/evidence/composite-audit-latest.json",
+        " M audit/evidence/craft-pillar-latest.json",
+        " M audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json",
+        " M audit/evidence/documentation-audit-latest.json",
+        " M audit/evidence/five-pillar-latest.json"
       ]
     }
   ],
-  "threads": [
-    "backlog:add @fabric-os Expanded to match the agile-os forensic template. Artifact set now mirrors session-forensic-agile",
-    "execute",
-    "Briefly inform the user about the task result and perform any follow-up actions (if needed). If there's no follow-ups ne"
-  ],
-  "backlogCandidates": [
-    "BL-SOC2-01",
-    "INIT-EXEC-GAP",
-    "T48",
-    "XR-FABRIC-SESSION-OPEN-003",
-    "T49",
-    "INIT-EXECUTIVE-GAP-PROGRAM-"
-  ]
+  "threads": [],
+  "backlogCandidates": [],
+  "trackedItems": {
+    "schema": "gtcx://baseline-os/session-tracked-items/v1",
+    "spec": "baseline-os/pm/spec/session-tracked-items.json",
+    "agentReference": "sessions/TRACKED-ITEMS.md",
+    "counts": {
+      "featuresWorked": 3,
+      "bugs": 0,
+      "violations": 0,
+      "flags": 0,
+      "intakeItems": 0,
+      "blockers": 1,
+      "ciInsights": 0,
+      "gems": 0,
+      "coordination": 0,
+      "approvals": 0,
+      "compliance": 1
+    },
+    "order": [
+      "featuresWorked",
+      "bugs",
+      "violations",
+      "flags",
+      "intakeItems",
+      "blockers",
+      "ciInsights",
+      "gems",
+      "coordination",
+      "approvals"
+    ],
+    "buckets": {
+      "featuresWorked": {
+        "label": "Features / stories worked",
+        "items": [
+          {
+            "id": "f65bc4ae-398d-43b9-a25f-5355a68ea92a",
+            "category": "featuresWorked",
+            "label": "Features / stories worked",
+            "type": "p22.head",
+            "summary": "P22 head: SECAS-S2-01",
+            "refs": ["SECAS-S2-01"],
+            "status": "open",
+            "severity": null,
+            "source": "hook",
+            "at": "2026-06-15T13:38:22.518Z"
+          },
+          {
+            "id": "SECAS-S2-01",
+            "category": "featuresWorked",
+            "type": "story",
+            "summary": "fabric SECAS pen-test + vendor report ingest",
+            "refs": ["SECAS-S2-01"],
+            "status": "in_progress",
+            "severity": null,
+            "source": "P22 agent:next-work",
+            "at": null
+          },
+          {
+            "id": "INIT-GTCX-INFRA-SECAS",
+            "category": "featuresWorked",
+            "type": "task",
+            "summary": "INIT-GTCX-INFRA-SECAS",
+            "refs": ["INIT-GTCX-INFRA-SECAS"],
+            "status": "in_progress",
+            "severity": null,
+            "source": "pm/_tasks",
+            "at": null
+          }
+        ],
+        "count": 3
+      },
+      "bugs": {
+        "label": "Bugs",
+        "items": [],
+        "count": 0
+      },
+      "violations": {
+        "label": "Violations",
+        "items": [],
+        "count": 0
+      },
+      "flags": {
+        "label": "Flags",
+        "items": [],
+        "count": 0
+      },
+      "intakeItems": {
+        "label": "Intake items",
+        "items": [],
+        "count": 0
+      },
+      "blockers": {
+        "label": "Blockers",
+        "items": [
+          {
+            "id": "uncommitted-work",
+            "category": "blockers",
+            "type": "blocker",
+            "summary": "45 uncommitted path(s) in working tree",
+            "refs": ["uncommitted-work"],
+            "status": "open",
+            "severity": null,
+            "source": "git status",
+            "at": null
+          }
+        ],
+        "count": 1
+      },
+      "ciInsights": {
+        "label": "CI / gate insights",
+        "items": [],
+        "count": 0
+      },
+      "gems": {
+        "label": "Gems & learning",
+        "items": [],
+        "count": 0
+      },
+      "coordination": {
+        "label": "Coordination",
+        "items": [],
+        "count": 0
+      },
+      "approvals": {
+        "label": "Approvals pending",
+        "items": [],
+        "count": 0
+      },
+      "compliance": {
+        "label": "Session compliance",
+        "items": [
+          {
+            "id": "da1f95c1-c448-4c5a-9715-25b9555d9131",
+            "category": "compliance",
+            "label": "Session compliance",
+            "type": "session.compliance",
+            "summary": "Agent attests P51 forensic capture: session:init active; session:record obligation for gems, bugs, CI insights during work; session:open-items at closure.",
+            "refs": ["SECAS-S2-01"],
+            "status": "open",
+            "severity": null,
+            "source": "hook",
+            "at": "2026-06-15T13:38:22.524Z"
+          }
+        ],
+        "count": 1
+      }
+    }
+  }
 }

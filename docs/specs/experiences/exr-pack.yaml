@@ -1,5 +1,5 @@
 schema: gtcx.exrPack.v1
-repo: gtcx-infrastructure
+repo: fabric-os
 tier: control-plane
 maturity: p0
 
@@ -10,6 +10,12 @@ p0:
   - docs/specs/experiences/EXR-001-staging-handoff-to-witness.md
   - docs/specs/experiences/EXR-002-fleet-health-probe.md
   - docs/specs/experiences/EXR-003-secas-evidence-delivery.md
+
+governance:
+  protocol: canon-os/docs/governance/protocols/21-ux-documentation-ops/protocol.md
+  citationContract: '<journey> | Control plane | <feature> | <EXR>'
+  validationCommand: pnpm agent:exr-pack:validate
+  auditCommand: baseline audit exr-pack-audit --contract
 
 notes:
   - P0 is operator/integrator journeys for DaaS + SECaaS — not end-user commodity trade UI.

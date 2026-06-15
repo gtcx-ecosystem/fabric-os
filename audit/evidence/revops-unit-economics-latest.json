@@ -2,7 +2,7 @@
   "schema": "gtcx://fabric-os/revops-unit-economics/v1",
   "opsLane": "RevOps",
   "frictionItem": "REV-ECON-01",
-  "checkedAt": "2026-06-15T14:19:31.151Z",
+  "checkedAt": "2026-06-15T14:36:22.462Z",
   "owner": "bridge-os",
   "registerHost": "fabric-os",
   "gates": {
@@ -25,7 +25,7 @@
     },
     "compositeRollup": {
       "ok": true,
-      "composite100": 99,
+      "composite100": 100,
       "mode": "full-unlock"
     }
   },

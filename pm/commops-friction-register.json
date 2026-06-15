@@ -1,0 +1,30 @@
+{
+  "$schema": "gtcx://fabric-os/commops-friction-register/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "program": "CommOps",
+  "opsLane": "CommOps",
+  "owner": "fabric-os",
+  "principle": "Communications execution friction — shared provider keys, deliverability, template registry.",
+  "items": [
+    {
+      "id": "COMM-FLEET-01",
+      "priority": "P0",
+      "status": "open",
+      "title": "SendGrid + AT + Twilio implemented 3×; no deliverability SoR",
+      "blocksIR": false,
+      "class": "R",
+      "finding": "COMM-FLEET-01"
+    },
+    {
+      "id": "COMM-SUB-01",
+      "priority": "P0",
+      "status": "done",
+      "title": "Fabric SM path contract for shared comm providers",
+      "blocksIR": false,
+      "class": "R",
+      "witness": "pm/commops-substrate-contract.json",
+      "closedAt": "2026-06-15"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "gtcx://fabric-os/commops-as-a-service/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "opsLane": "CommOps",
+  "owner": "fabric-os",
+  "initiative": "INIT-GTCX-SERVICE-FABRIC",
+  "protocol": "P53",
+  "status": "wave-1-scaffold",
+  "principle": "Shared email/SMS/push substrate — fleet deliverability witness, redacted subscriber data.",
+  "policySoR": {
+    "frictionRegister": "fabric-os/pm/commops-friction-register.json",
+    "substrateContract": "fabric-os/pm/commops-substrate-contract.json",
+    "forensic": "audit/archive/2026-06-15/audit/ecosystem-revops-commops-forensic-2026-06-14.md"
+  },
+  "harness": {
+    "check": "pnpm commops:check",
+    "write": "pnpm commops:check:write",
+    "deliverability": "pnpm commops:deliverability:check:write"
+  },
+  "witness": {
+    "local": "audit/evidence/commops-check-latest.json",
+    "deliverability": "audit/evidence/commops-deliverability-check-latest.json",
+    "fleet": "bridge-os/pm/ci/ops-lanes-100/commops-fleet-latest.json"
+  },
+  "scopes": ["sendgrid", "twilio", "africas-talking", "resend", "deliverability"]
+}

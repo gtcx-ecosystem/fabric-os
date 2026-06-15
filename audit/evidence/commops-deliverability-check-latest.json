@@ -1,0 +1,66 @@
+{
+  "schema": "gtcx://fabric-os/commops-deliverability-check/v1",
+  "opsLane": "CommOps",
+  "checkedAt": "2026-06-15T16:31:05.760Z",
+  "owner": "fabric-os",
+  "gates": {
+    "register": {
+      "ok": true
+    },
+    "substrateContract": {
+      "ok": true
+    },
+    "opsDoc": {
+      "ok": true
+    },
+    "webhookMatrix": {
+      "ok": true,
+      "count": 3
+    },
+    "smPaths": {
+      "ok": true
+    },
+    "providerDuplication": {
+      "ok": true,
+      "advisory": true,
+      "sendgrid": 1,
+      "twilio": 0,
+      "africasTalking": 1,
+      "note": "COMM-FLEET-01 tracks consolidation — advisory until substrate migration"
+    },
+    "openP0": {
+      "ok": true,
+      "count": 1,
+      "ids": [
+        "COMM-FLEET-01"
+      ],
+      "advisory": true
+    }
+  },
+  "inventory": {
+    "sendgridConsumers": [
+      {
+        "repo": "terra-os",
+        "provider": "sendgrid",
+        "present": true,
+        "paths": [
+          "platform/app/services/notification_providers.py"
+        ]
+      }
+    ],
+    "twilioConsumers": [],
+    "africasTalkingConsumers": [
+      {
+        "repo": "terra-os",
+        "provider": "africas-talking",
+        "present": true,
+        "paths": [
+          "platform/app/services/notification_providers.py"
+        ]
+      }
+    ],
+    "webhookIngressCount": 3
+  },
+  "openP0": 1,
+  "ok": true
+}

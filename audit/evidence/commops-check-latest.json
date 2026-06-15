@@ -1,0 +1,30 @@
+{
+  "schema": "gtcx://fabric-os/commops-check/v1",
+  "opsLane": "CommOps",
+  "checkedAt": "2026-06-15T16:31:05.767Z",
+  "owner": "fabric-os",
+  "branch": "feature/fabric-ops-w1",
+  "gates": {
+    "spec": {
+      "ok": true
+    },
+    "opsDoc": {
+      "ok": true
+    },
+    "frictionRegister": {
+      "ok": true
+    },
+    "substrateContract": {
+      "ok": true
+    },
+    "deliverabilityCheck": {
+      "ok": true,
+      "exitCode": 0
+    },
+    "deliverabilityWitness": {
+      "ok": true
+    }
+  },
+  "ok": true,
+  "handoff": "XR-BRIDGE-CORE-OPS-FABRIC-W1-001"
+}

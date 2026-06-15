@@ -1,0 +1,58 @@
+{
+  "$schema": "gtcx://fabric-os/commops-substrate-contract/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "opsLane": "CommOps",
+  "owner": "fabric-os",
+  "initiative": "INIT-GTCX-SERVICE-FABRIC",
+  "principle": "Shared communications provider custody on fabric — product repos consume via ESO; deliverability witnessed fleet-wide.",
+  "status": "contract-defined",
+  "secretsManager": {
+    "sendgrid": {
+      "staging": "gtcx/shared/staging/commops/sendgrid",
+      "production": "gtcx/shared/production/commops/sendgrid",
+      "keys": ["SENDGRID_API_KEY", "SENDGRID_WEBHOOK_SECRET"]
+    },
+    "twilio": {
+      "staging": "gtcx/shared/staging/commops/twilio",
+      "production": "gtcx/shared/production/commops/twilio",
+      "keys": ["TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_MESSAGING_SERVICE_SID"]
+    },
+    "africasTalking": {
+      "staging": "gtcx/shared/staging/commops/africas-talking",
+      "production": "gtcx/shared/production/commops/africas-talking",
+      "keys": ["AT_API_KEY", "AT_USERNAME"]
+    },
+    "resend": {
+      "staging": "gtcx/shared/staging/commops/resend",
+      "production": "gtcx/shared/production/commops/resend",
+      "keys": ["RESEND_API_KEY"]
+    }
+  },
+  "webhookIngress": [
+    {
+      "repo": "terra-os",
+      "path": "/webhooks/sendgrid",
+      "provider": "sendgrid",
+      "layer": "domain",
+      "substrateConsumer": "pending"
+    },
+    {
+      "repo": "nyota-ai",
+      "path": "/webhooks/twilio",
+      "provider": "twilio",
+      "layer": "domain",
+      "substrateConsumer": "pending"
+    },
+    {
+      "repo": "sensei-os",
+      "path": "/email/webhook",
+      "provider": "sendgrid",
+      "layer": "domain",
+      "substrateConsumer": "pending"
+    }
+  ],
+  "deliverabilityWitness": "audit/evidence/commops-deliverability-check-latest.json",
+  "harness": ["pnpm commops:deliverability:check:write"],
+  "frictionCloses": []
+}

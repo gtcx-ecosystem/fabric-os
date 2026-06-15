@@ -1,0 +1,50 @@
+{
+  "schema": "gtcx://bridge-os/session-handoff/v1",
+  "at": "2026-06-15T12:49:39.708Z",
+  "repo": "fabric-os",
+  "story": "INIT-GTCX-INFRA-SECAS",
+  "sessionId": "d0bfedab",
+  "transcript": "/Users/amanianai/.cursor/projects/Users-amanianai-Sites-gtcx-ecosystem-fabric-os/agent-transcripts/d0bfedab-a143-456d-9740-14ab22cf4b49/d0bfedab-a143-456d-9740-14ab22cf4b49.jsonl",
+  "persona": "platform-engineer",
+  "frame": "development",
+  "handoffPath": "sessions/handoffs/handoff-init-gtcx-infra-secas-d0bfedab-2026-06-15.md",
+  "sessionComplete": false,
+  "interrupted": true,
+  "nextWorkItem": {
+    "storyId": "SECAS-S2-01",
+    "title": "fabric SECAS pen-test + vendor report ingest",
+    "status": "in_progress"
+  },
+  "git": {
+    "branch": "feature/secas-s2-01-vendor-prep",
+    "recent": [
+      "bb2d25d fix(docs): repair specs, gitbook, reference, and overview links.",
+      "d80bc96 fix(docs): repair coordination and core-ops doc links.",
+      "3c9b792 fix(docs): repair runbook and release doc cross-links.",
+      "646f1bd fix(docs): repair agent spine and provider README links.",
+      "fa78cb2 docs(coordination): hand off baseline-start P22 opaque failure to baseline-os.",
+      "54a1553 fix(docs): repair agile roadmap audit and backlog links.",
+      "0ce7b96 fix(docs): repair architecture and ADR links after IA uplift.",
+      "4648cb6 fix(docs): restore RDS live-restore runbook at canonical gate path."
+    ],
+    "dirty": [
+      "M .baseline/launch-focus.json",
+      " M .baseline/memory/session-last-start.json",
+      " M .baseline/memory/session.md",
+      " M .baseline/session/story-persona-bind-latest.json",
+      " M audit/evidence/injection-suite-latest.json",
+      " M audit/pen-test-intake-evidence-2026-05-31.md",
+      " M package.json",
+      " M pm/ci/session-open-items-latest.json",
+      " M pm/ci/settlement-commit-latest.json",
+      " M pm/ci/settlement-story-scope-latest.json",
+      "?? .baseline/session/ego-latest.json",
+      "?? .baseline/session/ego-latest.md",
+      "?? platform/scripts/ecosystem/",
+      "?? pm/ci/session-open-items-e6196bcc.json",
+      "?? sessions/ci/session-handoff-latest.json",
+      "?? sessions/handoffs/handoff-init-gtcx-infra-secas-e6196bcc-2026-06-15.md",
+      "?? sessions/transcripts/e6196bcc.json"
+    ]
+  }
+}

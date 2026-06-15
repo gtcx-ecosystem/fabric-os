@@ -1,0 +1,8 @@
+{
+  "schema": "gtcx://fabric-os/session-transcript-index/v1",
+  "sessionId": "e6196bcc",
+  "transcriptPath": "/Users/amanianai/.cursor/projects/Users-amanianai-Sites-gtcx-ecosystem-fabric-os/agent-transcripts/e6196bcc-bdcc-44b2-b959-7d9a9d2fc6fd/e6196bcc-bdcc-44b2-b959-7d9a9d2fc6fd.jsonl",
+  "handoffPath": "sessions/handoffs/handoff-init-gtcx-infra-secas-e6196bcc-2026-06-15.md",
+  "story": "INIT-GTCX-INFRA-SECAS",
+  "at": "2026-06-15T12:49:38.826Z"
+}

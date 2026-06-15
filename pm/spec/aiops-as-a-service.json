@@ -1,0 +1,34 @@
+{
+  "$schema": "gtcx://fabric-os/aiops-as-a-service/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "protocolId": "P49-AIOPS-AS-A-SERVICE",
+  "title": "AIOps-as-a-Service (substrate)",
+  "opsLane": "AIOps",
+  "initiative": "INIT-GTCX-BRIDGE-AI-ML-OPS",
+  "status": "active",
+  "hubProtocolTarget": "canon-os/docs/governance/protocols/49-aiops-as-a-service/protocol.md",
+  "principle": "fabric-os supplies agentic reliability substrate; bridge-os runs fleet gate; baseline-os owns MLOps.",
+  "ownerSplit": {
+    "fabricOs": [
+      "pm/spec/aiops-as-a-service.json",
+      "pm/aiops-friction-register.json",
+      "pm/aiops-signals-register.json",
+      "platform/scripts/aiops-check.mjs",
+      "audit/evidence/aiops-check-latest.json"
+    ],
+    "bridgeOs": ["ecosystem:aiops:check:fleet", "pm/ci/aiops-fleet-latest.json"],
+    "baselineOs": ["mlops:check", "pm/spec/mlops-as-a-service.json"]
+  },
+  "artifacts": {
+    "spec": "pm/spec/aiops-as-a-service.json",
+    "frictionRegister": "pm/aiops-friction-register.json",
+    "signalsRegister": "pm/aiops-signals-register.json",
+    "opsEntry": "docs/operations/aiops-as-a-service.md",
+    "witness": "audit/evidence/aiops-check-latest.json"
+  },
+  "harness": {
+    "check": "pnpm aiops:check",
+    "checkWrite": "pnpm aiops:check:write"
+  }
+}

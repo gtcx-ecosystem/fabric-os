@@ -39,11 +39,12 @@
     {
       "id": "XR-FABRIC-SESSION-OPEN-003",
       "title": "XR-FABRIC-SESSION-OPEN-003",
-      "status": "open",
+      "status": "done",
       "priority": "P2",
       "owner": "fabric-os",
       "sprint": "SPR-2026-06-INTAKE",
-      "intakeSource": "baseline-os/pm/ci/session-open-items-latest.json#backlogCandidates"
+      "intakeSource": "baseline-os/pm/ci/session-open-items-latest.json#backlogCandidates",
+      "auditNotes": "2026-06-15 — session forensic pack + agile-os template parity; T49 record closure"
     },
     {
       "id": "XR-FABRIC-SESSION-OPEN-004",
@@ -57,11 +58,12 @@
     {
       "id": "T46",
       "title": "INIT-WORLD-CLASS-SECOPS — Gap list (what to build next)",
-      "status": "open",
+      "status": "done",
       "priority": "P1",
       "owner": "fabric-os",
       "sprint": "SPR-2026-06-INTAKE",
-      "intakeSource": "baseline-os/pm/ci/session-open-items-latest.json#backlogCandidates"
+      "intakeSource": "baseline-os/pm/ci/session-open-items-latest.json#backlogCandidates",
+      "auditNotes": "2026-06-15 — XR-BRIDGE-SECOPS-WC-001 bridge ack; gap list in to-bridge-os-init-world-class-secops handoff"
     },
     {
       "id": "BL-SOC2-01",
@@ -84,11 +86,12 @@
     {
       "id": "T49",
       "title": "Session forensic pack expanded to agile-os template (XR-FABRIC-SESSIO...",
-      "status": "open",
+      "status": "done",
       "priority": "P2",
       "owner": "fabric-os",
       "sprint": "SPR-2026-06-INTAKE",
-      "intakeSource": "fabric-os/pm/ci/session-open-items-latest.json#backlogCandidates"
+      "intakeSource": "fabric-os/pm/ci/session-open-items-latest.json#backlogCandidates",
+      "auditNotes": "2026-06-15 — agile-os audit/session-open-items-forensic-2026-06-15.md + pm/ci/session-open-items-latest.json witness"
     },
     {
       "id": "SECAS-S4-05",

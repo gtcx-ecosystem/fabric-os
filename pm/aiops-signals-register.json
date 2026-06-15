@@ -1,0 +1,26 @@
+{
+  "$schema": "gtcx://fabric-os/aiops-signals-register/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "opsLane": "AIOps",
+  "signals": [
+    {
+      "id": "agent-conduct-drift",
+      "source": "bridge-os/pm/ci/agent-conduct-latest.json",
+      "severity": "P1",
+      "status": "active"
+    },
+    {
+      "id": "settlement-gate-fail",
+      "source": "pm/ci/settlement-commit-latest.json",
+      "severity": "P1",
+      "status": "active"
+    },
+    {
+      "id": "assurance-milestone-block",
+      "source": "bridge-os/pm/ci/assurance-milestone-block-latest.json",
+      "severity": "P2",
+      "status": "active"
+    }
+  ]
+}

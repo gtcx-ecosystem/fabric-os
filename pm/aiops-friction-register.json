@@ -1,0 +1,27 @@
+{
+  "$schema": "gtcx://fabric-os/aiops-friction-register/v1",
+  "version": "1.0.0",
+  "updated": "2026-06-15",
+  "opsLane": "AIOps",
+  "owner": "fabric-os",
+  "items": [
+    {
+      "id": "AIOPS-ANOM-01",
+      "priority": "P1",
+      "status": "open",
+      "title": "Fleet anomaly signal rollup from agent conduct witnesses",
+      "because": "P49 requires anomaly detector wired to pm/ci agent-conduct fleet",
+      "owner": "fabric-os",
+      "blocksIR": false
+    },
+    {
+      "id": "AIOPS-RED-01",
+      "priority": "P2",
+      "status": "open",
+      "title": "Prompt-injection red-team evidence register",
+      "because": "Class S red-team cadence not yet automated",
+      "owner": "bridge-os",
+      "blocksIR": false
+    }
+  ]
+}

@@ -156,10 +156,10 @@ System design, component diagrams, trust model, and ADRs.
 
 ## Contents
 
-| Document                                                 | Description                              |
-| -------------------------------------------------------- | ---------------------------------------- |
-| [system-overview.md](../architecture/system-overview.md) | Three-layer stack, components, data flow |
-| [decisions/](../architecture/decisions/)                 | Architectural Decision Records           |
+| Document                                                            | Description                              |
+| ------------------------------------------------------------------- | ---------------------------------------- |
+| [system-overview.md](../architecture/narratives/system-overview.md) | Three-layer stack, components, data flow |
+| [decisions/](../architecture/decisions/)                            | Architectural Decision Records           |
 
 ## What Belongs Here
 

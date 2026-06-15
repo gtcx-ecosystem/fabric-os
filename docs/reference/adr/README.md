@@ -13,4 +13,4 @@ ADR filenames use the `ADR-NNNN-*` convention (approved docs-standard naming exc
 | ------------------------------------------------------------------------ | ----------------------------------------- |
 | [ADR-0007-fabric-os-repo-rename.md](./ADR-0007-fabric-os-repo-rename.md) | fabric-os rename from gtcx-infrastructure |
 
-Additional ADRs live under [`docs/architecture/decisions/`](../../architecture/decisions/).
+Additional ADRs live under [`docs/architecture/decisions/`](../../architecture/decisions/batch-b/).

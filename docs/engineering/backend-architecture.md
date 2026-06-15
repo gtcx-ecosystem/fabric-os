@@ -245,7 +245,7 @@ Scheduled:
 
 ## Documentation References
 
-- [system-overview.md](../architecture/system-overview.md) — full infrastructure map
+- [system-overview.md](../architecture/narratives/system-overview.md) — full infrastructure map
 - [trust-model.md](../architecture/trust-model.md) — zero-trust security zones
 - [network-architecture.md](../architecture/network-architecture.md) — network topology and PANX transport
 - [deploy runbook](../operations/runbooks/deploy.md) — deployment procedures

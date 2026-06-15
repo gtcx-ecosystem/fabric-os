@@ -42,4 +42,4 @@ The following template stubs were deleted as part of the docs cleanup — none h
 - `content-schema.md` — `[Organization Name]` template; not applicable
 - `database-schema.md` — `{Project Name}` template; see `../decisions/ADR-008-dual-database-architecture.md` for the canonical dual-DB spec
 - `microservices-architecture.md` — `{Service Name}` template; not applicable
-- `system-architecture-spec.md` — `{system-name}` template; superseded by `../architecture/system-overview.md`
+- `system-architecture-spec.md` — `{system-name}` template; superseded by `../architecture/narratives/system-overview.md`

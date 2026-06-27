@@ -1,0 +1,63 @@
+{
+  "schema": "gtcx://fabric-os/durable-host-service-witness/v1",
+  "repo": "fabric-os",
+  "ticketId": "TO-FABRIC-OS-LEDGER-DURABLE-HOST-SERVICE-2026-06-27",
+  "storyId": "STORY-G4-2",
+  "sourceRepo": "ledger-os",
+  "durableUrl": "https://ledger.gtcx.trade",
+  "verifiedAt": "2026-06-27T12:22:00Z",
+  "status": "PASS",
+  "owner": "fabric-os / ops",
+  "host": "local-mac-staging (amanianai)",
+  "services": [
+    {
+      "name": "com.gtcx.ledger-os-workbench",
+      "type": "launchd-user-agent",
+      "plist": "/Users/amanianai/Library/LaunchAgents/com.gtcx.ledger-os-workbench.plist",
+      "wrapperScript": "/Users/amanianai/Sites/gtcx-ecosystem/ledger-os/deploy/staging/ledger-os-workbench-service.sh",
+      "workingDirectory": "/Users/amanianai/Sites/gtcx-ecosystem/ledger-os",
+      "command": "deploy/staging/ledger-os-workbench-service.sh",
+      "logs": "/Users/amanianai/Library/Logs/gtcx/ledger-os/workbench.log",
+      "errorLogs": "/Users/amanianai/Library/Logs/gtcx/ledger-os/workbench.error.log",
+      "restartCommand": "launchctl unload /Users/amanianai/Library/LaunchAgents/com.gtcx.ledger-os-workbench.plist && launchctl load -w /Users/amanianai/Library/LaunchAgents/com.gtcx.ledger-os-workbench.plist",
+      "keepAlive": true,
+      "runAtLoad": true
+    },
+    {
+      "name": "com.gtcx.cloudflared-ledger-os-staging",
+      "type": "launchd-user-agent",
+      "plist": "/Users/amanianai/Library/LaunchAgents/com.gtcx.cloudflared-ledger-os-staging.plist",
+      "wrapperScript": "/Users/amanianai/Sites/gtcx-ecosystem/ledger-os/deploy/staging/cloudflared-ledger-os-staging-service.sh",
+      "config": "/Users/amanianai/.cloudflared/config-ledger-os-staging.yml",
+      "tunnelId": "83d32e7e-f3fa-4bba-8446-8152c083af58",
+      "tunnelName": "ledger-os-staging",
+      "logs": "/Users/amanianai/Library/Logs/gtcx/ledger-os/cloudflared.log",
+      "errorLogs": "/Users/amanianai/Library/Logs/gtcx/ledger-os/cloudflared.error.log",
+      "restartCommand": "launchctl unload /Users/amanianai/Library/LaunchAgents/com.gtcx.cloudflared-ledger-os-staging.plist && launchctl load -w /Users/amanianai/Library/LaunchAgents/com.gtcx.cloudflared-ledger-os-staging.plist",
+      "keepAlive": true,
+      "runAtLoad": true
+    }
+  ],
+  "validation": {
+    "command": "cd /Users/amanianai/Sites/gtcx-ecosystem/ledger-os && LEDGER_OS_BASE_URL=https://ledger.gtcx.trade LEDGER_OS_TENANT_PROFILE=sis-inspections LEDGER_OS_ROUTE_AUDIT_HTTP=1 LEDGER_OS_ROUTE_AUDIT_WARM_MS=3000 pnpm routes:audit:http",
+    "exitCode": 0,
+    "result": "PASS",
+    "ledgerWitness": "/Users/amanianai/Sites/gtcx-ecosystem/ledger-os/audit/evidence/route-audit-latest.json"
+  },
+  "healthCheck": {
+    "url": "https://ledger.gtcx.trade/api/health",
+    "status": 200,
+    "deploymentMode": "staging",
+    "tenantProfile": "sis-inspections"
+  },
+  "restartTest": {
+    "performed": true,
+    "method": "launchctl unload / load for both services",
+    "postRestartValidation": "PASS"
+  },
+  "notes": [
+    "Wrapper script forces staging/gate profile and sources deploy/staging/.env for secrets.",
+    "Both services are user LaunchAgents and will survive host restart.",
+    "Cloudflare tunnel ingress: ledger.gtcx.trade -> http://localhost:3400."
+  ]
+}

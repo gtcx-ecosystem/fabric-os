@@ -322,13 +322,13 @@ Staging sovereign pods use the same key alias but assume the staging IRSA role
 - [ ] Re-read `.baseline/memory/pitfalls.md`
 - [ ] Run `pnpm agent:next-work` to confirm next story
 
-## Session bootstrap (2026-06-25 05:35:18 UTC)
+## Session bootstrap (2026-06-27 10:19:47 UTC)
 
 - **Command:** `agent start` (baseline-os repo-session-core)
 - **Repo:** fabric-os
-- **Next work:** unknown
+- **Next work:** COMPOSITE-RESTORE-100 — Restore composite ≥100 (current 92) — SECAS-S4-supply-chain
 - **Blocked:** no
-- **Git:** 44 changed path(s)
+- **Git:** 84 changed path(s)
 
 
 ## Session — 2026-06-05 (continued)
@@ -476,3 +476,102 @@ Staging sovereign pods use the same key alias but assume the staging IRSA role
 - **Work register:** SECAS-S4-04 `structural done`; SEC-PTREM-01 `executionStatus: structural done`
 - **P22 state:** implement queue reconciled; external/vendor gates remain parallel
 - **validate-all:** 53/55 pass — pre-existing Docs Standard (27) + Ecosystem Integration Matrix failures
+
+
+---
+
+## Session update — 2026-06-27 (post background-task timeout)
+
+> **Last updated:** 2026-06-27T13:56+02:00  
+> **Agent:** platform-architect (development frame)  
+> **Current focus:** F-prod-06 / `api.griot.ai` HTTPS production ingress  
+> **Protocol compliance:** P22, P26, P27, P28 active
+
+### Background task status
+
+| Task ID | Description | Status | Reason |
+|---------|-------------|--------|--------|
+| `bash-stx0kxfe` | `cloudflared ledger-os-staging` tunnel | **timed out** (1h) | Long-running foreground tunnel hit tool timeout ceiling |
+| `bash-63iippfn` | `ledger-os` workbench with M2M token | **timed out** (1h, SIGTERM) | Long-running dev server hit tool timeout ceiling |
+
+### Impact
+
+- **FB-016 / `ledger.griot.ai` durable host** verification already passed before timeout (`routes:audit:http` PASS, `ops:institutional-check` PASS).
+- The local dev tunnel proved the configuration but is **not a durable service**.
+- Remaining: operator/ops must install `cloudflared` as a persistent service (launchd/systemd) for production-grade tunnel uptime.
+- This is a known parallel ops action and does **not** block F-prod-06.
+
+### Active blocker: F-prod-06 / `api.griot.ai` HTTPS
+
+| Item | State |
+|------|-------|
+| `griot.gtcx.trade` HTTPS | 🟢 green (`HTTP/2 200`) |
+| `api.griot.ai` HTTP | 🟢 green (`HTTP 200`) |
+| `api.griot.ai` HTTPS | 🔴 TLS `unrecognized name` |
+| ACM cert status | `PENDING_VALIDATION` — needs CNAME at Afternic/GoDaddy |
+| Required CNAME host | `_63e8eb3807cda8940404d774d406cbed.api` |
+| Required CNAME value | `_67777edb81ef1f05dd8cb9d3dd4fcc67.jkddzztszm.acm-validations.aws.` |
+
+### Blocked on (Class A — operator injection)
+
+- `GODADDY_API_KEY` / `GODADDY_API_SECRET` (or Afternic equivalent)
+- Production EKS `KUBECONFIG`
+
+### Operator inject file created
+
+`/Users/amanianai/Sites/gtcx-ecosystem/fabric-os/fprod06-unblock-operator-info.nanon`
+
+### Next priority
+
+- **Owner:** operator / fabric-os
+- **Action:** Inject GoDaddy/Afternic DNS API credentials and production kubeconfig, then run the verification ladder in `fabric-os/docs/operations/runbooks/griot-ai-https-production.md`.
+- **Because:** Engineering classification and witness pipeline are complete; only the DNS validation CNAME and HTTPS ingress application remain.
+
+### Approval needed
+
+- Class A operator action to add ACM validation CNAME at `griot.ai` registrar.
+- Class A operator action to run `kubectl apply -f griot-ai/deploy/infra/k8s/ingress-https.yaml` against production EKS.
+
+
+---
+
+## Session update — 2026-06-27 (FB-016 durable service hardening closed)
+
+> **Last updated:** 2026-06-27T14:25+02:00  
+> **Agent:** platform-architect (development frame)  
+> **Current focus:** F-prod-06 / `api.griot.ai` HTTPS production ingress (still awaiting operator Cloudflare credentials)
+
+### Done
+
+| ID | What | Evidence |
+|----|------|----------|
+| FB-016 | Installed durable launchd services for Ledger OS staging host | `fabric-os/audit/evidence/ledger-os-durable-host-service-2026-06-27.json` |
+| FB-016-E | Durable-host recheck + Cloudflare 525 root cause closed | `ledger-os/audit/evidence/route-audit-latest.json` PASS |
+| TICKET-RESPONSE | Filed fabric-os response to ledger-os handoff | `fabric-os/docs/operations/coordination/tickets/from-fabric-os-ledger-durable-host-service-2026-06-27.md` |
+| REGISTER | Updated fabric-os fleet unblock register | FB-016 / FB-016-E → `closed` |
+| HYGIENE | Moved operator inject file out of repo root | `.local/fprod06-unblock-operator-info.nanon` |
+| GATE | `pnpm operations:check` PASS | exit 0 |
+
+### Installed services
+
+| Service | LaunchAgent | Logs |
+|---------|-------------|------|
+| Ledger OS workbench | `com.gtcx.ledger-os-workbench` | `~/Library/Logs/gtcx/ledger-os/workbench.log` |
+| cloudflared ledger-os-staging | `com.gtcx.cloudflared-ledger-os-staging` | `~/Library/Logs/gtcx/ledger-os/cloudflared.log` |
+
+### Validation
+
+- Full unload/load restart performed.
+- `LEDGER_OS_BASE_URL=https://ledger.gtcx.trade pnpm routes:audit:http` → **PASS**.
+- `https://ledger.gtcx.trade/api/health` → HTTP 200, staging/gate/sis-inspections.
+
+### Next priority
+
+- **Owner:** operator / fabric-os
+- **Action:** Inject Cloudflare credentials for `griot.ai` and production kubeconfig to unblock F-prod-06.
+- **Because:** FB-016 closed; remaining active fabric-os blocker is `api.griot.ai` HTTPS (ACM validation CNAME).
+
+### Approval needed
+
+- Class A operator action to add ACM validation CNAME for `api.griot.ai` in Cloudflare (if authoritative) or update nameservers first.
+- Class A operator action to run `kubectl apply -f griot-ai/deploy/infra/k8s/ingress-https.yaml`.

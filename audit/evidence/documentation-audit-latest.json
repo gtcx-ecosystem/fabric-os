@@ -1,0 +1,73 @@
+{
+  "schema": "gtcx://audit/documentation-audit/v1",
+  "repo": "fabric-os",
+  "repoKind": "infra",
+  "date": "2026-06-29",
+  "auditType": "documentation-pillar",
+  "ok": true,
+  "composite100": 97,
+  "pillars": {
+    "compliance": {
+      "score100": 100,
+      "openP1": 0,
+      "source": "documentation-pack"
+    },
+    "technicalExcellence": {
+      "score100": 98,
+      "score100Raw": 98,
+      "packTe100": 100,
+      "capped": false,
+      "source": "pack+forensic-links"
+    },
+    "craft": {
+      "score100": 90,
+      "score100Raw": 90,
+      "capped": false,
+      "capReasons": [],
+      "craftFlags": {
+        "interchangeable": false,
+        "aiSlop": false
+      },
+      "source": "forensic-doc-standard"
+    },
+    "worldClass": {
+      "score100": 99,
+      "documentationQuality100": 94,
+      "worldClassBar100": 95,
+      "gap100": 1,
+      "gapLabel": "frontier",
+      "references": ["Stripe docs", "Kubernetes docs", "gtcx-docs hub"],
+      "source": "documentation-quality-vs-global-bar"
+    }
+  },
+  "forensic": {
+    "axes": {
+      "structural": 100,
+      "naming": 50,
+      "frontmatter": 98,
+      "links": 100,
+      "agentic": 85
+    },
+    "score100": 87,
+    "signals": {
+      "competingRoots": [],
+      "docsHub": "docs",
+      "markdownFileCount": 374,
+      "brokenLinks": 0,
+      "scaffoldFileCount": 0,
+      "aiSlopFileCount": 0
+    }
+  },
+  "pack": {
+    "score100": 100,
+    "openP1": 0,
+    "violations": [
+      {
+        "packId": "GTM-PACK",
+        "itemId": "gtm-dod",
+        "severity": "P2",
+        "detail": "missing demo-walkthrough or deployment-profile"
+      }
+    ]
+  }
+}

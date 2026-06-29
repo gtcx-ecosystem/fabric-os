@@ -2,7 +2,7 @@
   "schema": "gtcx://audit/fleet-diagnostic-snapshot/v2",
   "repo": "fabric-os",
   "tier": "platform",
-  "refreshedAt": "2026-06-26T00:28:47.452Z",
+  "refreshedAt": "2026-06-29T06:38:58.236Z",
   "sessionPhase": "close",
   "laneSeparation": {
     "policy": "GS-MATURITY-LANE-001",
@@ -24,18 +24,18 @@
       "compliance100": 100,
       "published": true,
       "witnessPath": "audit/evidence/mpr-repo-latest.json",
-      "evaluatedAt": "2026-06-26T00:17:52.354Z",
-      "ageHours": 0.17331928853352865,
+      "evaluatedAt": "2026-06-29T03:46:20.931Z",
+      "ageHours": 2.828044919433594,
       "stale": false,
       "refreshCommand": "pnpm audit:mpr:repo:run -- --repo <repo> --write"
     },
     "master": {
-      "score10": 7.5,
-      "score100": 75,
-      "productionReady": false,
-      "gaps": ["ops:check failed", "P35 strict"],
-      "witnessPath": "audit/evidence/master-audit-latest.json",
-      "ageHours": 19.703970709703235,
+      "score10": 10,
+      "score100": 100,
+      "productionReady": true,
+      "gaps": [],
+      "witnessPath": "audit/evidence/composite-audit-latest.json",
+      "ageHours": 2.828059507988824,
       "stale": false,
       "refreshCommand": "pnpm ecosystem:master:audit --repo <repo> --write"
     },
@@ -299,7 +299,11 @@
         "stageName": "Pilot Ready",
         "status": "not_ready",
         "score100": 50,
-        "gaps": ["S2:demoWalkthrough", "S2:syntheticFixtures", "S2:featureMatrix90"]
+        "gaps": [
+          "S2:demoWalkthrough",
+          "S2:syntheticFixtures",
+          "S2:featureMatrix90"
+        ]
       },
       "enterpriseProcurementGtm": {
         "lane": "enterpriseProcurementGtm",
@@ -363,7 +367,7 @@
     }
   },
   "rollup": {
-    "avgScore100": 78,
+    "avgScore100": 84,
     "anyStale": true,
     "pilotReady": false,
     "integratorPilotReady": false,

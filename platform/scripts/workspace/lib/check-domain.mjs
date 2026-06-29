@@ -104,6 +104,7 @@ function firstExistingPath(candidates) {
 
 export function checkProductManagement() {
   const errors = [];
+  const pmManifest = readJson('operations/machine/manifest.json');
   for (const rel of ['operations/machine/manifest.json', 'operations/machine/backlog.json']) {
     const { missing, parseError, data } = readJson(rel);
     if (missing) errors.push(missing);
@@ -112,14 +113,25 @@ export function checkProductManagement() {
       errors.push('operations/machine/backlog.json: stories must be array');
     }
   }
+  const manifestAgileDocs = pmManifest.data?.local?.agileDocs;
+  const manifestAgileCandidates = manifestAgileDocs
+    ? [
+        `${manifestAgileDocs}/roadmaps/roadmap.md`,
+        `${manifestAgileDocs}/roadmap.md`,
+        `${manifestAgileDocs}/README.md`,
+      ]
+    : [];
   const agileBridge =
     firstExistingPath([
+      ...manifestAgileCandidates,
+      'agile/roadmaps/roadmap.md',
+      'agile/README.md',
       'docs/agile/roadmap.md',
       'docs/roadmap/agile/planning/roadmaps/roadmap.md',
       'docs/roadmap/agile/README.md',
     ]) ?? (existsSync(join(repoRoot(), 'docs/agile')) ? 'docs/agile' : null);
   if (!agileBridge) {
-    errors.push('docs/agile (gtcx-agile bridge — create roadmap.md or run rollout)');
+    errors.push('agile/ (gtcx-agile bridge — create roadmap.md or run rollout)');
   }
   return errors;
 }

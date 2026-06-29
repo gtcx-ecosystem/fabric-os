@@ -1,5 +1,6 @@
 ---
 title: 'Inbound handoff — griot-ai F-prod-06 HTTPS closure (corrected)'
+owner: fabric-os
 from: griot-ai
 to: fabric-os
 date: 2026-06-27

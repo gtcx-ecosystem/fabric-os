@@ -1,7 +1,7 @@
 {
   "schema": "gtcx://canon-os/gtm-readiness-witness/v2",
   "repo": "fabric-os",
-  "assessedAt": "2026-06-26T00:28:47.451Z",
+  "assessedAt": "2026-06-29T06:38:58.234Z",
   "source": "machine-inference",
   "gtmStage": "S2",
   "gtmStageName": "Pilot Ready",
@@ -258,7 +258,11 @@
     "stageName": "Pilot Ready",
     "status": "not_ready",
     "score100": 50,
-    "gaps": ["S2:demoWalkthrough", "S2:syntheticFixtures", "S2:featureMatrix90"]
+    "gaps": [
+      "S2:demoWalkthrough",
+      "S2:syntheticFixtures",
+      "S2:featureMatrix90"
+    ]
   },
   "enterpriseProcurementGtm": {
     "lane": "enterpriseProcurementGtm",

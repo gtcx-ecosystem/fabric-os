@@ -1,3 +1,14 @@
+---
+title: 'AIOps as a Service substrate'
+status: current
+date: 2026-06-28
+owner: fabric-os
+document_type: runbook
+tier: operating
+tags: ['operations', 'aiops', 'substrate']
+review_cycle: on-change
+---
+
 # AIOps-as-a-Service (substrate) — operator runbook
 
 **Protocol:** P49-AIOPS-AS-A-SERVICE · **Lane:** AIOps · **Owner:** fabric-os

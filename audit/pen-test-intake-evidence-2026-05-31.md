@@ -17,13 +17,13 @@ human_signature: pending
 
 ## Repository state
 
-| Field               | Value                                      |
-| ------------------- | ------------------------------------------ |
-| HEAD                | `d2a944448388c813224de3e91c4b87616d4ad79f` |
-| Branch              | `docs/roadmap-update-2026-05-30`           |
-| Internal readiness  | 10/10                                      |
-| Certified composite | undefined/10                               |
-| validate-all        | 36/36 gates (agent closure session)        |
+| Field | Value |
+|-------|-------|
+| HEAD | `f9311731fabbabc080906b9549fe9775dd2c1aaf` |
+| Branch | `docs/roadmap-update-2026-05-30` |
+| Internal readiness | 10/10 |
+| Certified composite | undefined/10 |
+| validate-all | 36/36 gates (agent closure session) |
 
 ## Post-remediation scope anchors (attach to SOW)
 
@@ -35,11 +35,11 @@ human_signature: pending
 
 ## Vendor documents (existing)
 
-| Document       | Path                                        |
-| -------------- | ------------------------------------------- |
-| Scope          | `audit/pen-test-scope-2026.md`              |
-| RFP            | `audit/pen-test-rfp-2026.md`                |
-| Shortlist      | `audit/pen-test-vendor-shortlist.md`        |
+| Document | Path |
+|----------|------|
+| Scope | `audit/pen-test-scope-2026.md` |
+| RFP | `audit/pen-test-rfp-2026.md` |
+| Shortlist | `audit/pen-test-vendor-shortlist.md` |
 | Readiness pack | `audit/vendor-engagement-readiness-pack.md` |
 
 ## Human escalation (EXT-INF)

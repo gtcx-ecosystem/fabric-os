@@ -1,3 +1,14 @@
+---
+title: 'GTCX AIOps and Cost Intelligence Platform'
+status: current
+date: 2026-06-28
+owner: fabric-os
+document_type: strategy
+tier: operating
+tags: ['business', 'strategy', 'aiops', 'cost-intelligence']
+review_cycle: on-change
+---
+
 # GTCX AI‑Ops & Cost Intelligence Platform
 
 |                            |                                                                                                                                                                                   |

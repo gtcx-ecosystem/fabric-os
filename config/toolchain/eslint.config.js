@@ -43,9 +43,9 @@ module.exports = tseslint.config(
   // Prettier compatibility (must be last among rule configs)
   eslintConfigPrettier,
 
-  // JavaScript files (Node.js scripts) — allow CommonJS globals
+  // JavaScript files (Node.js scripts) — allow Node/CommonJS globals
   {
-    files: ['**/*.js'],
+    files: ['**/*.{js,mjs,cjs}'],
     languageOptions: {
       globals: {
         require: 'readonly',
@@ -56,8 +56,18 @@ module.exports = tseslint.config(
         console: 'readonly',
         process: 'readonly',
         Buffer: 'readonly',
+        global: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+        AbortController: 'readonly',
+        fetch: 'readonly',
+        TextEncoder: 'readonly',
+        TextDecoder: 'readonly',
+        crypto: 'readonly',
         setTimeout: 'readonly',
         clearTimeout: 'readonly',
+        setImmediate: 'readonly',
+        clearImmediate: 'readonly',
         setInterval: 'readonly',
         clearInterval: 'readonly',
       },

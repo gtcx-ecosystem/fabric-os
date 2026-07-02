@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { describe, it } from 'node:test';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,8 +58,43 @@ describe('QASC/DSLC/SHIP fleet parity', () => {
     });
   });
 
-  it('exposes gaps without failing advisory scans', () => {
-    const advisory = run('--repos', 'bridge-os', '--json');
+  it('exposes gaps without failing advisory scans', (t) => {
+    const fixture = mkdtempSync(join(tmpdir(), 'qasc-parity-'));
+    t.after(() => rmSync(fixture, { recursive: true, force: true }));
+
+    const repo = 'bridge-os';
+    const repoRoot = join(fixture, repo);
+    mkdirSync(repoRoot, { recursive: true });
+    writeFileSync(join(repoRoot, 'package.json'), `${JSON.stringify({ scripts: {} }, null, 2)}\n`);
+
+    const spec = {
+      version: 'test',
+      activeRepos: [repo],
+      providerRepos: {},
+      localCompleteRequirements: {
+        scripts: ['qasc:repo', 'dslc:release', 'ship:release'],
+        specs: ['machine/spec/qasc-contract.json', 'machine/spec/dslc-contract.json', 'machine/spec/ship-contract.json'],
+        witnesses: ['audit/evidence/qasc-repo-latest.json'],
+        anyShipWitness: ['audit/evidence/ship-release-latest.json'],
+      },
+      delegatedRequirements: {
+        pinFiles: ['machine/spec/aaas-audit-contract.pin.json'],
+        scriptsAny: {
+          qasc: ['qasc:repo'],
+          dslc: ['dslc:release'],
+          ship: ['ship:release'],
+        },
+        witnessesAny: {
+          qasc: ['audit/evidence/qasc-repo-latest.json'],
+          dslc: ['audit/evidence/dslc-release-latest.json'],
+          ship: ['audit/evidence/ship-release-latest.json'],
+        },
+      },
+    };
+    const specPath = join(fixture, 'parity-spec.json');
+    writeFileSync(specPath, `${JSON.stringify(spec, null, 2)}\n`);
+
+    const advisory = run('--fleet-root', fixture, '--spec', specPath, '--repos', repo, '--json');
     assert.equal(advisory.status, 0, advisory.stderr);
     const witness = JSON.parse(advisory.stdout);
 
@@ -67,7 +104,7 @@ describe('QASC/DSLC/SHIP fleet parity', () => {
     assert.equal(witness.results[0].classification, 'gap');
     assert.equal(witness.results[0].valid, false);
 
-    const strict = run('--repos', 'bridge-os', '--json', '--strict');
+    const strict = run('--fleet-root', fixture, '--spec', specPath, '--repos', repo, '--json', '--strict');
     assert.equal(strict.status, 1);
   });
 

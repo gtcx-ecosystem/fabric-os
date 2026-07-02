@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+function arg(name) {
+  return process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null;
+}
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const FLEET_ROOT = join(ROOT, '..');
+const FLEET_ROOT = arg('--fleet-root') ? resolve(process.cwd(), arg('--fleet-root')) : join(ROOT, '..');
 const SPEC_REL = 'machine/spec/qasc-dslc-ship-fleet-parity.json';
-const SPEC = join(ROOT, SPEC_REL);
+const SPEC = arg('--spec') ? resolve(process.cwd(), arg('--spec')) : join(ROOT, SPEC_REL);
 const OUT = join(ROOT, 'audit/evidence/qasc-dslc-ship-fleet-parity-latest.json');
 const OUT_REL = 'audit/evidence/qasc-dslc-ship-fleet-parity-latest.json';
 const DATE = new Intl.DateTimeFormat('en-CA', {
@@ -21,10 +25,6 @@ const OUTBOUND_DIR = join(ROOT, 'docs/operations/coordination/outbound');
 const WRITE = process.argv.includes('--write');
 const STRICT = process.argv.includes('--strict');
 const JSON_OUT = process.argv.includes('--json');
-
-function arg(name) {
-  return process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null;
-}
 
 function readJson(abs) {
   return JSON.parse(readFileSync(abs, 'utf8'));

@@ -70,3 +70,11 @@ watchdog that deletes the instance) — NEVER inline in an interactive agent tur
 Rationale: an inline trap does not fire if the turn is interrupted mid-execution,
 which orphaned a `gtcx-dr-drill-*` instance on 2026-07-03 (caught + deleted, no
 final snapshot). Teardown correctness must not depend on the caller staying alive.
+
+## Ephemeral teardown guard (mandatory)
+
+Tag the drill instance at creation with `gtcx:ttl-delete-after=<ISO timestamp>`.
+An independent sweep (`platform/scripts/ops/cost-orphan-sweep.sh`, run by
+cron/EventBridge) tears down anything past its TTL regardless of whether the
+launching process is still alive — this is the required backstop, not an inline
+trap. Reference: `docs/governance/regulatory/cost-efficiency-review.md`.

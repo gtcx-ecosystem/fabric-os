@@ -138,3 +138,22 @@ WORKAROUND (no CI): build + push the missing images directly —
 `docker buildx build --platform linux/amd64 --push -t <ecr>/<img>:staging <ctx>`
 per surface (compliance-gateway/via/vxa/caas + intelligence + markets), then
 rollout. Slower + manual, but bypasses the CI gate entirely.
+
+## CORRECTION (2026-07-03): CI is CodeBuild+ArgoCD (NOT GitHub Actions); compliance-os = ghcr pull failure
+
+The GitHub Actions startup_failure was a red herring — fabric-os CI/deploy is
+AWS CodeBuild + ArgoCD (module codebuild-deploy-executor). The compliance-os
+brokenness is NOT a CI-billing gate. Real cause, live-probed:
+
+- compliance-os pods pull from **ghcr.io/gtcx-ecosystem/{caas,compliance-api}:0.1.0**
+  (GitHub Container Registry) — corridor services correctly use ECR. The pull
+  fails ErrImagePull despite a pull secret `compliance-os-ghcr-pull` (29d old).
+- => Either the GHCR token in that secret EXPIRED, or the :0.1.0 tag was never
+  published to ghcr. Distinguishing needs ghcr access (founder/CI creds).
+  FIX (compliance-os owner): refresh `compliance-os-ghcr-pull` with a valid GHCR
+  token OR (re)publish the images; then the 15 ImagePull pods recover. This is a
+  compliance-os registry/credential issue, distinct from gtcx-os.
+  Net corrected picture of the ecosystem's brokenness: (1) capacity — FIXED;
+  (2) corridor CrashLoop — redis boot-timeout code fix + rebuild; (3) compliance-os
+  — ghcr token/image (not capacity, not CodeBuild); (4) securityContext crashes
+  (caas-postgres) — per-pod.

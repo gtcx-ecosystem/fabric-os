@@ -49,8 +49,8 @@ deploy — they gate CI/registries, not pods.
 
 1. **Capacity (do first):** scale staging node group to max.
    `aws eks update-nodegroup-config --cluster-name gtcx-staging \
-  --nodegroup-name gtcx-staging-nodes --scaling-config minSize=2,maxSize=6,desiredSize=4 \
-  --region af-south-1`
+--nodegroup-name gtcx-staging-nodes --scaling-config minSize=2,maxSize=6,desiredSize=4 \
+--region af-south-1`
    (t3.large: +2 nodes ~= +$120/mo. Raise max to 6 for headroom; enable Cluster
    Autoscaler/Karpenter so it flexes instead of pinning.) DECISION: Class A (cost).
 2. **CI/CD:** fix the repo-wide GitHub Actions `startup_failure` on the
@@ -101,3 +101,23 @@ gtcx-os code is at bar (MPR 100/100 engine-confirmed); the ecosystem's problem i
 INFRASTRUCTURE (capacity, CI, boot config), not code quality. The fix is mostly
 operational and the biggest unlock (capacity) is cheap and pre-authorized by the
 node group's own max.
+
+## Post-capacity result (2026-07-03, live) — capacity fixed scheduling; 3 problems remain
+
+Scaled staging 2 -> 4 nodes (Ready in <1min). Outcome, live-probed:
+
+- **Scheduling (capacity): FIXED.** The previously-Pending sovereign pod
+  scheduled onto a new node (Running). Capacity was the right first move.
+- BUT the remaining brokenness is NOT capacity — it splits into two classes the
+  scale-up exposed:
+  1. **Missing/mis-tagged images (15 pods):** compliance-os-staging = 14
+     ImagePullBackOff + 1 ErrImagePull. The images aren't in ECR (or wrong tag /
+     no pull) — this is the CI/build gap (Phase 0.2), not a runtime bug.
+  2. **App/config crashes (CrashLoop):** corridor sovereign/agx (redis boot hang,
+     Phase 1) + e.g. staging-caas-postgres-0 exits 1 on
+     `chmod /var/run/postgresql: Operation not permitted` (readOnlyRootFilesystem
+     / securityContext vs a postgres container that needs write) — per-service
+     config fixes.
+     Refined sequence: capacity DONE -> fix CI + build/push the missing images ->
+     per-service boot/securityContext fixes -> ArgoCD sync -> health-gated waves.
+     compliance-os's 27 broken pods are images + config, NOT nodes.

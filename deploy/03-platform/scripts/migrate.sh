@@ -35,8 +35,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
 INFRA_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
-# SQL migration files — applied in filename order
-MIGRATION_DIR="${INFRA_ROOT}/docker/init-03-platform/scripts/postgres"
+# SQL migration files — applied in filename order. The default is the current
+# workspace migration package; MIGRATION_DIR remains overrideable for local
+# throwaway fixtures.
+MIGRATION_DIR="${MIGRATION_DIR:-${REPO_ROOT}/deploy/migrations}"
 
 log_info()    { echo -e "${BLUE}[INFO]${NC} $1"; }
 log_success() { echo -e "${GREEN}[SUCCESS]${NC} $1"; }
@@ -130,7 +132,7 @@ preflight_checks() {
 
     # Must have at least one SQL file
     local sql_count
-    sql_count=$(find "${MIGRATION_DIR}" -name "*.sql" | wc -l | tr -d ' ')
+    sql_count=$(find "${MIGRATION_DIR}" -path "*/seeds/*" -prune -o -name "*.sql" -print | wc -l | tr -d ' ')
     if [[ "${sql_count}" == "0" ]]; then
         log_error "No SQL files found in ${MIGRATION_DIR}"
         exit 1
@@ -235,7 +237,7 @@ SQL
             exit 1
         fi
 
-    done < <(find "${MIGRATION_DIR}" -name "*.sql" | sort)
+    done < <(find "${MIGRATION_DIR}" -path "*/seeds/*" -prune -o -name "*.sql" -print | sort)
 
     if [[ "${DRY_RUN}" == "true" ]]; then
         log_info "DRY RUN complete — ${applied} pending, ${skipped} already applied"

@@ -25,7 +25,7 @@ log_warning() { echo -e "${YELLOW}[WARNING]${NC} $1"; }
 log_error() { echo -e "${RED}[ERROR]${NC} $1"; }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
 
 ENVIRONMENT="${1:-development}"
 
@@ -38,18 +38,37 @@ fi
 
 log_info "Seeding ${ENVIRONMENT} database..."
 
-cd "${PROJECT_ROOT}"
+cd "${REPO_ROOT}"
 export NODE_ENV="${ENVIRONMENT}"
 
 # Load seed SQL files
-SEED_DIR="${PROJECT_ROOT}/04-deploy/docker/init-03-platform/scripts/postgres"
-if [[ -d "${SEED_DIR}" ]]; then
-    for file in "${SEED_DIR}"/*.sql; do
-        if [[ -f "$file" ]]; then
-            log_info "Loading $(basename "$file")..."
-            psql "${DATABASE_URL}" -f "$file"
-        fi
-    done
+SEED_ROOT="${REPO_ROOT}/deploy/migrations/seeds"
+SEED_DIR="${SEED_ROOT}/${ENVIRONMENT}"
+COMMON_SEED_DIR="${SEED_ROOT}/common"
+
+load_seed_dir() {
+    local dir="$1"
+    if [[ -d "${dir}" ]]; then
+        for file in "${dir}"/*.sql; do
+            if [[ -f "$file" ]]; then
+                log_info "Loading $(basename "$file")..."
+                psql "${DATABASE_URL}" -v ON_ERROR_STOP=1 -f "$file"
+            fi
+        done
+        return 0
+    fi
+    return 1
+}
+
+loaded=false
+if load_seed_dir "${COMMON_SEED_DIR}"; then
+    loaded=true
+fi
+if load_seed_dir "${SEED_DIR}"; then
+    loaded=true
+fi
+
+if [[ "${loaded}" == "true" ]]; then
     log_success "Database seeded successfully"
 else
     log_warning "No seed directory found at ${SEED_DIR}"

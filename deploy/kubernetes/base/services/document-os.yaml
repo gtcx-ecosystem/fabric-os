@@ -1,0 +1,147 @@
+# =============================================================================
+# GTCX Document OS Service (Node engine — Playwright + qpdf document production)
+# =============================================================================
+# Hosted runtime for the Document OS production engine (compile → render → qa →
+# package → approve → protect). Container image built from the document-os repo
+# (platform/service/Dockerfile). Postgres (RDS via gtcx-document-os-secrets) and
+# object storage (S3) back persistence; artifacts are 256-bit protected + signed.
+# Principles: SECURE (11), RESILIENT (12), OBSERVABLE (15), SCALABLE (24)
+# =============================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gtcx-document-os
+  namespace: gtcx
+  labels:
+    app: gtcx-document-os
+    tier: platform
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: gtcx-document-os
+  template:
+    metadata:
+      labels:
+        app: gtcx-document-os
+        tier: platform
+    spec:
+      serviceAccountName: gtcx-platform
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: gtcx-document-os
+      containers:
+        - name: document-os
+          # ECR image built + pushed from document-os/platform/service/Dockerfile
+          image: gtcx/document-os:v0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: gtcx-document-os-config
+            - secretRef:
+                name: gtcx-document-os-secrets
+          resources:
+            # Chromium rendering is CPU/memory heavy — sized above a plain API.
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: '2'
+              memory: 2Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          lifecycle:
+            preStop:
+              exec:
+                command: ['/bin/sh', '-c', 'sleep 15']
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 3
+            failureThreshold: 20
+          volumeMounts:
+            # readOnlyRootFilesystem — the engine needs writable scratch for
+            # rendered PDFs, Playwright temp, and chromium shared memory.
+            - name: tmp
+              mountPath: /tmp
+            - name: work
+              mountPath: /app/work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        - name: work
+          emptyDir: {}
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 512Mi
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: gtcx-document-os
+                topologyKey: kubernetes.io/hostname
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gtcx-document-os
+  namespace: gtcx
+  labels:
+    app: gtcx-document-os
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+  selector:
+    app: gtcx-document-os

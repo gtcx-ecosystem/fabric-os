@@ -1,0 +1,17 @@
+# Non-secret runtime config for gtcx-document-os. Secrets (DATABASE_URL,
+# S3 creds, HOSTED_API_TOKEN) live in the gtcx-document-os-secrets Secret,
+# provisioned out-of-band (see the document-os deploy runbook).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gtcx-document-os-config
+  namespace: gtcx
+  labels:
+    app: gtcx-document-os
+data:
+  NODE_ENV: 'production'
+  PORT: '8080'
+  CONTRACT_VERSION: 'v1'
+  ACTIVE_CHANNEL: 'internal-beta'
+  STORAGE_LAYOUT: 'documents/{projectId}/{packageId}'
+  S3_BUCKET: 'gtcx-document-os-artifacts'

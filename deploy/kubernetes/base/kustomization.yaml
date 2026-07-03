@@ -23,6 +23,7 @@ resources:
   # CRDs are available (via Helm or direct install).
   - configmaps/base-config.yaml
   - configmaps/runtime-policies.yaml
+  - configmaps/document-os-config.yaml
   - rbac/anomaly-detector-rollback.yaml
   # NOTE: audit-flush removed — image is ARM64-only, cluster nodes are AMD64.
   # Re-add when AMD64 image is built and pushed to ECR.
@@ -34,6 +35,7 @@ resources:
   - services/api.yaml
   - services/protocols.yaml
   - services/platform.yaml
+  - services/document-os.yaml
   - services/anomaly-detector.yaml
   - services/sovereign/deployment.yaml
   - services/did-resolver/configmap.yaml
@@ -71,6 +73,14 @@ secretGenerator:
       - SECRET_KEY_BASE=PLACEHOLDER_OVERRIDE_IN_OVERLAY
       - COMPLIANCE_GATEWAY_AUTH_TOKENS_JSON=[]
       - ANTHROPIC_API_KEY=PLACEHOLDER_OVERRIDE_IN_OVERLAY
+  - name: gtcx-document-os-secrets
+    type: Opaque
+    literals:
+      - DATABASE_URL=PLACEHOLDER_OVERRIDE_IN_OVERLAY
+      - HOSTED_API_TOKEN=PLACEHOLDER_OVERRIDE_IN_OVERLAY
+      - R2_ACCESS_KEY_ID=PLACEHOLDER_OVERRIDE_IN_OVERLAY
+      - R2_SECRET_ACCESS_KEY=PLACEHOLDER_OVERRIDE_IN_OVERLAY
+      - SIGNING_PRIVATE_KEY=PLACEHOLDER_OVERRIDE_IN_OVERLAY
   # REMOVED: compliance-gateway-audit-key stub secret.
   # Overlays MUST provide their own audit-key secret with a `gtcx-` prefix
   # to avoid kustomize secretGenerator hash-suffix collision.
@@ -88,4 +98,6 @@ images:
   - name: gtcx/protocols
     newTag: v0.1.0
   - name: gtcx/sovereign
+    newTag: v0.1.0
+  - name: gtcx/document-os
     newTag: v0.1.0

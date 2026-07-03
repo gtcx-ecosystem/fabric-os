@@ -2,7 +2,7 @@
   "$schema": "gtcx://fabric-os/betsi-fleet-index/v1",
   "updated": "2026-07-03",
   "framework": "machine/spec/betsi-framework.json",
-  "note": "Fleet BETSI stage register. Repos not listed default to S0 (unprovisioned). Stage is design-adequacy (Type I) unless annotated; S2+ requires operating evidence.",
+  "note": "Fleet BETSI stage register. Repos not listed default to S0 (unprovisioned). Stage is design-adequacy (Type I) unless annotated; S2+ requires operating evidence. | 2026-07-03: full fleet at S1 design-adequacy.",
   "repos": {
     "fabric-os": {
       "stage": "S1",
@@ -27,19 +27,29 @@
       "domains": "T,S,E (B,I n/a)"
     },
     "baseline-os": {
-      "stage": "S0"
+      "stage": "S1",
+      "witness": "audit/evidence/betsi-latest.json",
+      "domains": "T,S,E (B,I n/a)"
     },
     "ecosystem-os": {
-      "stage": "S0"
+      "stage": "S1",
+      "witness": "audit/evidence/betsi-latest.json",
+      "domains": "T,S,E (B,I n/a)"
     },
     "markets-os": {
-      "stage": "S0"
+      "stage": "S1",
+      "witness": "audit/evidence/betsi-latest.json",
+      "domains": "T,S,E (B,I n/a)"
     },
     "terminal-os": {
-      "stage": "S0"
+      "stage": "S1",
+      "witness": "audit/evidence/betsi-latest.json",
+      "domains": "T,S,E (B,I n/a)"
     },
     "griot-ai": {
-      "stage": "S0"
+      "stage": "S1",
+      "witness": "audit/evidence/betsi-latest.json",
+      "domains": "T,S,E (B,I n/a)"
     }
   }
 }

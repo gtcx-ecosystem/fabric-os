@@ -1,0 +1,111 @@
+---
+title: 'Agent deploy credentials — AWS + Terraform onboarding'
+status: current
+date: 2026-07-03
+owner: fabric-os
+document_type: runbook
+tier: operating
+tags: [deploy, credentials, aws, terraform, agents, onboarding]
+review_cycle: on-change
+---
+
+# Agent deploy credentials — AWS + Terraform
+
+How an agent obtains and verifies AWS + Terraform credentials to deploy the GTCX
+fleet without issues. Ownership (Protocol 19): **bridge-os** Baseline vault is
+the credential system-of-record; **fabric-os** owns CI/automation secrets +
+policy. Account **348389439381**, region **af-south-1**.
+
+## 1. AWS credentials — the mechanism
+
+Agents authenticate via the standard AWS credential chain. In precedence:
+
+1. **Env vars** (preferred for CI / ephemeral):
+   `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN` (if STS),
+   `AWS_DEFAULT_REGION=af-south-1`.
+2. **Shared credentials file** `~/.aws/credentials` + `~/.aws/config` (region
+   af-south-1) — how a provisioned dev workstation is set up.
+3. **SSO / assume-role** (best practice): `aws sso login` or an IAM role via
+   `AWS_PROFILE`, assuming a least-privilege deploy role — no long-lived keys.
+
+**Where the keys come from:** the bridge-os vault, NOT hand-shared and NEVER in
+git. Populate/verify locally:
+
+```bash
+cd bridge-os
+pnpm agent:vault:verify            # confirm vault access
+pnpm agent:vault:populate          # inject provider creds into the local env
+```
+
+Staging vs production keys are separated — see `bridge-os docs/operators/
+vault-environments.md`. Never use a staging `.env` for production work.
+
+**Verify before doing anything (mandatory first step):**
+
+```bash
+aws sts get-caller-identity        # must return account 348389439381
+aws configure list                 # region should read af-south-1
+```
+
+If `get-caller-identity` fails → creds are not loaded; stop and fix (vault
+populate / SSO login) — do not proceed blind.
+
+## 2. Terraform — backend + flow
+
+State + locks are remote per environment (do NOT run terraform without them):
+| Env | State bucket (S3) | Lock table (DynamoDB) |
+| --- | ----------------- | --------------------- |
+| staging | `gtcx-terraform-state-staging` | `gtcx-terraform-locks-staging` |
+| production | `gtcx-terraform-state-production` | `gtcx-terraform-locks-production` |
+
+Region af-south-1. The backend is already declared in each
+`fabric-os/deploy/terraform/environments/<env>/main.tf`.
+
+```bash
+cd fabric-os/deploy/terraform/environments/staging
+terraform init                                   # connects to the S3 backend + lock table
+terraform plan  -var-file=terraform.tfvars       # ALWAYS plan first — review the diff
+terraform apply -var-file=terraform.tfvars        # apply only after reviewing plan
+```
+
+Terraform uses the same AWS credential chain as §1 — if `aws sts` works,
+terraform authenticates.
+
+## 3. Required IAM permissions (least-privilege deploy role)
+
+The deploy identity needs: S3 (state bucket) + DynamoDB (lock table) read/write,
+plus create/update on the resources it manages (RDS, EKS, VPC, KMS, ALB,
+Route53, IAM for IRSA, CloudWatch). Prefer a scoped `gtcx-deploy` role over an
+admin key. Confirm the identity's permissions before a prod apply.
+
+## 4. Non-negotiable rules
+
+- **No secrets in git** — vault or env only. Rotate any leaked key immediately.
+- **Verify-first** — `aws sts get-caller-identity` before every deploy session.
+- **Plan before apply** — never blind-apply; review the diff, especially prod.
+- **Env separation** — staging creds never touch production; distinct state buckets.
+- **Cost/teardown discipline** — tag ephemeral resources `gtcx:ttl-delete-after`
+  and use the teardown guard (`cost-orphan-sweep.sh`); never orphan billable
+  resources (see the DR-drill incident in `sop-backup-restore-test.md`).
+- **Production is release-gated** — a green assurance run (qasc/ship/BETSI)
+  before any prod cut; roll forward, never break-then-fix prod.
+
+## 5. Pre-deploy checklist (paste to any agent)
+
+```
+[ ] aws sts get-caller-identity  -> account 348389439381
+[ ] aws configure list           -> region af-south-1
+[ ] pnpm --dir bridge-os agent:vault:verify  (if using vault-sourced creds)
+[ ] terraform init  (state bucket + lock table reachable)
+[ ] terraform plan  reviewed
+[ ] target env confirmed (staging vs production state bucket)
+[ ] ephemeral resources carry gtcx:ttl-delete-after
+```
+
+Done = the agent can `terraform plan/apply` and run `aws`/`kubectl` against the
+intended environment with verified identity, correct region, remote state, and
+no secrets on disk.
+
+```
+
+```

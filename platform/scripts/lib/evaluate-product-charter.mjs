@@ -99,7 +99,28 @@ function exrAudit(repoRoot) {
     const fm = text.match(/^---\n([\s\S]*?)\n---/);
     if (fm && /personaId:/.test(fm[1]) && /jtbdId:/.test(fm[1])) complete += 1;
   }
-  return { count: files.length, complete };
+  if (files.length > 0) return { count: files.length, complete, source: 'docs/architecture/specs/experiences' };
+
+  const flowDir = join(repoRoot, 'machine/ux/user-flows');
+  const flowFiles = existsSync(flowDir)
+    ? readdirSync(flowDir).filter((f) => f.endsWith('.md'))
+    : [];
+  const exrIds = new Set();
+  let completeFlows = 0;
+  for (const f of flowFiles) {
+    const text = readFileSync(join(flowDir, f), 'utf8');
+    const fm = text.match(/^---\n([\s\S]*?)\n---/);
+    if (!fm) continue;
+    const frontmatter = fm[1];
+    const exr = frontmatter.match(/^exrId:\s*(.+)$/m)?.[1]?.trim();
+    if (exr) exrIds.add(exr);
+    if (exr && /personaId:/.test(frontmatter) && /jtbdId:/.test(frontmatter)) completeFlows += 1;
+  }
+  return {
+    count: exrIds.size,
+    complete: completeFlows >= exrIds.size ? exrIds.size : completeFlows,
+    source: 'machine/ux/user-flows',
+  };
 }
 
 function jtbdAudit(repoRoot) {

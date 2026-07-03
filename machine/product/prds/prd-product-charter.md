@@ -5,7 +5,7 @@ status: current
 date: 2026-06-18
 owner: principal-technical-pm
 productGoalsRef: machine/spec/product-goals.json
-milestones: [FLEET-SECOPS-COMPLIANCEOPS-CLEARANCE]
+milestones: [FLEET-SECOPS-COMPLIANCEOPS-CLEARANCE, FOAP-M1-OPERATIONAL]
 features:
   - secops-clearance
   - complianceops-harness
@@ -108,9 +108,10 @@ Explicit exclusions (prevents scope creep):
 
 ## Milestones
 
-| Milestone                            | Shippable outcome                                                                      | PRD status |
-| ------------------------------------ | -------------------------------------------------------------------------------------- | ---------- |
-| FLEET-SECOPS-COMPLIANCEOPS-CLEARANCE | SecOps internal Class R sealed; ComplianceOps harness PASS; vendor gates parallel only | current    |
+| Milestone                            | Shippable outcome                                                                              | PRD status |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- | ---------- |
+| FLEET-SECOPS-COMPLIANCEOPS-CLEARANCE | SecOps internal Class R sealed; ComplianceOps harness PASS; vendor gates parallel only         | current    |
+| FOAP-M1-OPERATIONAL                  | Fleet ops assurance owner routing, harnesses, and centralized operational witnesses are active | active     |
 
 ## Links
 

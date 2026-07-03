@@ -1,0 +1,31 @@
+{
+  "$schema": "gtcx://fabric-os/ux-jtbd-catalog/v1",
+  "repo": "fabric-os",
+  "updated": "2026-07-03",
+  "jobs": [
+    {
+      "id": "JTBD-staging-substrate-ready",
+      "path": "machine/ux/jtbd/jtbd-staging-substrate-ready.json",
+      "personaId": "sibling-integrator",
+      "linkedFlows": ["flow-staging-handoff"],
+      "linkedExrs": ["EXR-001"],
+      "linkedPrds": ["PRD-daass-operator-substrate"]
+    },
+    {
+      "id": "JTBD-fleet-health-witness",
+      "path": "machine/ux/jtbd/jtbd-fleet-health-witness.json",
+      "personaId": "platform-operator",
+      "linkedFlows": ["flow-fleet-health-witness"],
+      "linkedExrs": ["EXR-002"],
+      "linkedPrds": ["PRD-daass-operator-substrate"]
+    },
+    {
+      "id": "JTBD-security-evidence-path",
+      "path": "machine/ux/jtbd/jtbd-security-evidence-path.json",
+      "personaId": "security-operator",
+      "linkedFlows": ["flow-secas-pentest-evidence"],
+      "linkedExrs": ["EXR-003"],
+      "linkedPrds": ["PRD-secas-stack-security"]
+    }
+  ]
+}

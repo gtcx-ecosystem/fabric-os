@@ -34,8 +34,12 @@ function pathAliases(rel) {
   const variants = [rel];
   if (rel.startsWith('operations/')) variants.push(`ops/${rel.slice('operations/'.length)}`);
   if (rel.startsWith('ops/')) variants.push(`operations/${rel.slice('ops/'.length)}`);
+  if (rel.includes('/operations/')) variants.push(rel.replace('/operations/', '/ops/'));
+  if (rel.includes('/ops/')) variants.push(rel.replace('/ops/', '/operations/'));
   if (rel.startsWith('machine/')) variants.push(`pm/${rel.slice('machine/'.length)}`);
   if (rel.startsWith('pm/')) variants.push(`machine/${rel.slice('pm/'.length)}`);
+  if (rel.includes('/machine/')) variants.push(rel.replace('/machine/', '/pm/'));
+  if (rel.includes('/pm/')) variants.push(rel.replace('/pm/', '/machine/'));
   return [...new Set(variants)];
 }
 
@@ -55,6 +59,12 @@ function localContractCandidates(spec) {
     'operations/fabric-contract.json',
   ].filter(Boolean);
   return [...new Set(paths)];
+}
+
+function centralContractMatches(actual, spec) {
+  if (!actual) return false;
+  const allowed = [spec.contractPath, ...(spec.contractPathAliases ?? [])].flatMap(pathAliases);
+  return new Set(allowed).has(actual);
 }
 
 function resolveLocalContractRel(repoRoot, spec) {
@@ -133,7 +143,7 @@ function validateRepo(repo, spec) {
   });
   gates.push({
     id: 'central-policy-contract',
-    ok: contract.centralPolicyContract === spec.contractPath,
+    ok: centralContractMatches(contract.centralPolicyContract, spec),
     detail: contract.centralPolicyContract ?? 'missing',
   });
 
@@ -189,6 +199,7 @@ function main() {
     at: new Date().toISOString(),
     repo: 'fabric-os',
     contract: spec.contractPath,
+    contractAliases: [...new Set([spec.contractPath, ...(spec.contractPathAliases ?? [])].flatMap(pathAliases))],
     localContractPath: spec.localContractPath,
     localContractPathAliases: localContractCandidates(spec),
     checked: results.length,

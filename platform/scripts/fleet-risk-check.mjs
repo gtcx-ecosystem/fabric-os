@@ -21,6 +21,21 @@ function resolve(path) {
   return join(ECOSYSTEM, path);
 }
 
+function resolveCandidates(path) {
+  const variants = [path];
+  variants.push(path.replace('/pm/', '/machine/'));
+  variants.push(path.replace('/ops/', '/operations/'));
+  variants.push(path.replace('fabric-os/docs/operations/soc-operations.md', 'fabric-os/docs/operations/runbooks/soc-operations.md'));
+  if (path === 'bridge-os/pm/spec/fleet-threat-register.json') {
+    variants.push('bridge-os/machine/spec/fleet-threat-register.json');
+  }
+  return [...new Set(variants)].map((candidate) => resolve(candidate));
+}
+
+function firstExisting(path) {
+  return resolveCandidates(path).find((candidate) => existsSync(candidate)) ?? resolve(path);
+}
+
 function readJson(path) {
   if (!existsSync(path)) return null;
   try {
@@ -31,7 +46,7 @@ function readJson(path) {
 }
 
 function threatModelStatus(relPath) {
-  const abs = resolve(relPath);
+  const abs = firstExisting(relPath);
   if (!existsSync(abs)) return 'missing';
   const text = readFileSync(abs, 'utf8');
   if (/(?:^|\n)\s*Link stub\s*[-–]\s*doc integrity|\bTODO:\b|^\s*stub\s*$/i.test(text)) return 'stub';
@@ -49,7 +64,7 @@ const sources = reg?.sources ?? {};
 gates.sources = { ok: true, missing: [] };
 for (const [k, rel] of Object.entries(sources)) {
   if (k === 'humanGates') continue;
-  const abs = resolve(rel);
+  const abs = firstExisting(rel);
   if (!existsSync(abs)) {
     gates.sources.ok = false;
     gates.sources.missing.push(k);

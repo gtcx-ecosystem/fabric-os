@@ -301,6 +301,8 @@
     "docs:architecture:check:write": "node platform/scripts/docs-architecture-check.mjs --write",
     "docs:product:check": "node platform/scripts/docs-product-check.mjs",
     "docs:product:check:write": "node platform/scripts/docs-product-check.mjs --write",
+    "docs:ux:check": "node platform/scripts/docs-ux-check.mjs",
+    "docs:ux:check:write": "node platform/scripts/docs-ux-check.mjs --write",
     "docs:roadmap:check": "node platform/scripts/docs-roadmap-check.mjs",
     "product-roadmap:lane:check": "node platform/scripts/check-product-roadmap-lane-isolation.mjs",
     "product-roadmap:lane:check:write": "node platform/scripts/check-product-roadmap-lane-isolation.mjs --write",

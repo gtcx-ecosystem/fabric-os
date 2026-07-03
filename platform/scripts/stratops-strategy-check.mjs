@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveOpsDoc } from './lib/path-aliases.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const BRIDGE = join(ROOT, '..', 'bridge-os');
@@ -21,7 +22,7 @@ const PATHS = {
   liveProgrammes: join(BRIDGE, 'machine/spec/fleet-live-programmes.json'),
   executionEngine: join(BRIDGE, 'machine/spec/gtcx-execution-engine.json'),
   enterprisePilotDoD: join(BRIDGE, 'machine/spec/enterprise-pilot-dod.json'),
-  opsDoc: join(ROOT, 'docs/operations/stratops-as-a-service.md'),
+  opsDoc: join(ROOT, resolveOpsDoc(ROOT, 'stratops-as-a-service.md')),
 };
 
 function readJson(path) {

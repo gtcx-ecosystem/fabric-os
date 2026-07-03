@@ -10,7 +10,7 @@
       "path": "machine/product/prds/prd-product-charter.md",
       "title": "Fabric OS product charter",
       "status": "active",
-      "milestones": ["FLEET-SECOPS-COMPLIANCEOPS-CLEARANCE"],
+      "milestones": ["FLEET-SECOPS-COMPLIANCEOPS-CLEARANCE", "FOAP-M1-OPERATIONAL"],
       "features": [
         "secops-clearance",
         "complianceops-harness",

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const ROADMAP = join(ROOT, 'machine/secas-roadmap.json');
 const REGISTER = join(ROOT, 'machine/security-friction-register.json');
-const CARDS_DIR = join(ROOT, 'docs/operations/secas/cards');
+const CARDS_DIR = join(ROOT, 'docs/operations/secas');
 const INDEX = join(ROOT, 'docs/operations/secas/README.md');
 const OUT = join(ROOT, 'audit/evidence/secas-cards-check-latest.json');
 const WRITE = process.argv.includes('--write');
@@ -27,8 +27,8 @@ const REQUIRED = [
 const gates = { index: { ok: existsSync(INDEX) }, cards: {} };
 
 for (const repo of REQUIRED) {
-  const path = join(CARDS_DIR, `${repo}.md`);
-  gates.cards[repo] = { ok: existsSync(path), path: `docs/operations/secas/cards/${repo}.md` };
+  const path = join(CARDS_DIR, `cards-${repo}.md`);
+  gates.cards[repo] = { ok: existsSync(path), path: `docs/operations/secas/cards-${repo}.md` };
 }
 
 let s3Items = [];

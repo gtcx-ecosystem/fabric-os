@@ -8,28 +8,46 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { pathAliases, resolveBridgeSpec } from './lib/path-aliases.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const BRIDGE = join(ROOT, '..', 'bridge-os');
-const SPEC = join(BRIDGE, 'machine/spec/service-fabric.json');
+const SPEC = resolveBridgeSpec(BRIDGE, 'pm/spec/service-fabric.json');
 const OUT = join(ROOT, 'audit/evidence/service-fabric-compass-latest.json');
 const WRITE = process.argv.includes('--write');
 const JSON_OUT = process.argv.includes('--json');
 
 function resolveRegisterPath(registerSpec) {
+  let repoRoot = ROOT;
+  let rel = registerSpec;
   if (registerSpec.startsWith('bridge-os/')) {
-    return join(BRIDGE, registerSpec.slice('bridge-os/'.length));
+    repoRoot = BRIDGE;
+    rel = registerSpec.slice('bridge-os/'.length);
+  } else if (registerSpec.startsWith('fabric-os/')) {
+    rel = registerSpec.slice('fabric-os/'.length);
   }
-  if (registerSpec.startsWith('fabric-os/')) {
-    return join(ROOT, registerSpec.slice('fabric-os/'.length));
+  for (const variant of pathAliases(rel)) {
+    const path = join(repoRoot, variant);
+    if (existsSync(path)) return path;
   }
-  return join(ROOT, registerSpec);
+  return join(repoRoot, rel);
 }
 
 function fabricRegisterRel(registerSpec) {
-  if (registerSpec.startsWith('bridge-os/')) return registerSpec;
-  if (registerSpec.startsWith('fabric-os/')) return registerSpec.slice('fabric-os/'.length);
-  return registerSpec;
+  let prefix = '';
+  let rel = registerSpec;
+  let repoRoot = ROOT;
+  if (registerSpec.startsWith('bridge-os/')) {
+    prefix = 'bridge-os/';
+    repoRoot = BRIDGE;
+    rel = registerSpec.slice('bridge-os/'.length);
+  } else if (registerSpec.startsWith('fabric-os/')) {
+    rel = registerSpec.slice('fabric-os/'.length);
+  }
+  for (const variant of pathAliases(rel)) {
+    if (existsSync(join(repoRoot, variant))) return `${prefix}${variant}`;
+  }
+  return `${prefix}${rel}`;
 }
 
 function runNode(script, args = []) {
@@ -105,7 +123,7 @@ function main() {
     at: new Date().toISOString(),
     ok,
     gates,
-    serviceFabricSpec: 'bridge-os/pm/spec/service-fabric.json',
+    serviceFabricSpec: 'bridge-os/machine/spec/service-fabric.json',
   };
 
   if (WRITE) {

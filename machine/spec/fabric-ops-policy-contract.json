@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "updated": "2026-06-22",
   "ownerRepo": "fabric-os",
-  "contractPath": "fabric-os/pm/spec/fabric-ops-policy-contract.json",
+  "contractPath": "fabric-os/machine/spec/fabric-ops-policy-contract.json",
+  "contractPathAliases": ["fabric-os/pm/spec/fabric-ops-policy-contract.json"],
   "localContractPath": "ops/fabric-contract.json",
   "localContractPathAliases": ["operations/fabric-contract.json"],
   "witnessPath": "audit/evidence/fabric-ops-policy-contract-latest.json",
   "purpose": "Enforce local repo synchronization with centralized Fabric OS operational policies and ops functions.",
-  "pathAliasNote": "PHASE-TAXONOMY: migrated repos use operations/ + machine/; legacy repos may still use ops/ + pm/ via symlink. Central fabric-os centralRef stays fabric-os/ops/* until fabric-os renames.",
+  "pathAliasNote": "PHASE-TAXONOMY: migrated repos use operations/ + machine/; legacy repos may still use ops/ + pm/ via symlink.",
   "requiredDomains": [
     {
       "id": "compliance",
@@ -114,7 +115,7 @@
     "$schema": "gtcx://fabric-os/local-fabric-ops-contract/v1",
     "repo": "<repo>",
     "contractVersion": "1.0.0",
-    "centralPolicyContract": "fabric-os/pm/spec/fabric-ops-policy-contract.json",
+    "centralPolicyContract": "fabric-os/machine/spec/fabric-ops-policy-contract.json",
     "updated": "YYYY-MM-DD",
     "domains": [
       {

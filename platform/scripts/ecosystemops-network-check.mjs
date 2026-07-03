@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveOpsDoc } from './lib/path-aliases.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const BRIDGE = join(ROOT, '..', 'bridge-os');
@@ -20,7 +21,7 @@ const PATHS = {
   tradeLanes: join(BRIDGE, 'machine/spec/trade-ecosystem-lanes.json'),
   stratopsRegistry: join(BRIDGE, 'machine/spec/stratops-strategy-registry.json'),
   docServices: join(BRIDGE, 'machine/spec/documentation-services.json'),
-  opsDoc: join(ROOT, 'docs/operations/ecosystemops-as-a-service.md'),
+  opsDoc: join(ROOT, resolveOpsDoc(ROOT, 'ecosystemops-as-a-service.md')),
   ecosystemOsPresent: ECOSYSTEM_OS,
 };
 

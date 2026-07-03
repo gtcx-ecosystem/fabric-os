@@ -6,11 +6,12 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveOpsDoc } from './lib/path-aliases.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const REVOPS_REG = join(ROOT, 'machine/revops-friction-register.json');
 const GTM_REG = join(ROOT, 'machine/gtm-friction-register.json');
-const OPS = join(ROOT, 'docs/operations/revops-as-a-service.md');
+const OPS = join(ROOT, resolveOpsDoc(ROOT, 'revops-as-a-service.md'));
 const OUT = join(ROOT, 'audit/evidence/revops-friction-check-latest.json');
 const WRITE = process.argv.includes('--write');
 const JSON_OUT = process.argv.includes('--json');

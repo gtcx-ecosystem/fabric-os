@@ -59,14 +59,19 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
 - `deploy/codebuild/deploy-buildspec.yml`: installs pinned `tflint`, `trivy`,
   and `infracost` binaries so the Terraform static/cost lane runs scanner checks
   in the managed CodeBuild path.
+- `platform/scripts/codebuild-deploy-start.mjs`: adds
+  `--include-infracost-secret`, expanding to the canonical
+  `gtcx/<env>/infracost-api-key` Secrets Manager ref, and rejects non-`gtcx/*`
+  secret refs.
 
 ## Still open
 
 - Provision or confirm the `gtcx-deploy` least-privilege role and vault path.
 - Materialize A3 production secrets through bridge-os vault ceremony or scoped
   CodeBuild secret refs.
-- Configure the Infracost API key as a CodeBuild Secrets Manager override so
-  Infracost runs instead of recording an explicit credential skip.
+- Materialize `gtcx/<env>/infracost-api-key` in AWS Secrets Manager so the
+  existing CodeBuild `--include-infracost-secret` path can run Infracost instead
+  of recording an explicit credential skip.
 
 ## Definition of done
 
@@ -77,6 +82,8 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
   module test covering the override.
 - CodeBuild installs `tflint`, `trivy`, and `infracost`, and archives the
   Terraform static/cost witness.
+- CodeBuild start wrapper injects only `gtcx/*` Secrets Manager refs, including
+  the canonical Infracost key when requested.
 - App database URLs derive from RDS-managed truth or one rotation owner.
 - Terraform template/module checks catch region, engine-version, and subnet-count
   regressions before environment rollout.

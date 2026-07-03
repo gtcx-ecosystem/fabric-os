@@ -129,6 +129,38 @@ describe('deployment ops CLI guardrails', () => {
     );
   });
 
+  it('codebuild start wrapper injects the canonical Infracost secret ref', () => {
+    const result = runNode('platform/scripts/codebuild-deploy-start.mjs', [
+      '--environment=staging',
+      '--mode=plan',
+      '--include-infracost-secret',
+      '--json',
+    ]);
+
+    assert.equal(result.status, 0, result.stderr);
+    const witness = parseJson(result.stdout);
+    assert.ok(
+      witness.payload.environmentVariablesOverride.some(
+        (item) =>
+          item.name === 'INFRACOST_API_KEY' &&
+          item.value === 'gtcx/staging/infracost-api-key' &&
+          item.type === 'SECRETS_MANAGER'
+      )
+    );
+  });
+
+  it('codebuild start wrapper rejects non-gtcx secret references', () => {
+    const result = runNode('platform/scripts/codebuild-deploy-start.mjs', [
+      '--environment=staging',
+      '--mode=plan',
+      '--secret-env=INFRACOST_API_KEY=third-party/plain-ref',
+      '--json',
+    ]);
+
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /gtcx\/\*/);
+  });
+
   it('codebuild start wrapper rejects sensitive plaintext environment overrides', () => {
     const result = runNode('platform/scripts/codebuild-deploy-start.mjs', [
       '--environment=staging',

@@ -65,8 +65,13 @@ that secret, the Terraform lane still runs Terraform, `tflint`, and `trivy`, and
 records Infracost as an explicit skip.
 
 ```bash
-pnpm deployment:codebuild:start -- --environment=staging --mode=plan --secret-env=INFRACOST_API_KEY=gtcx/staging/infracost-api-key --write
+pnpm deployment:codebuild:start -- --environment=staging --mode=plan --include-infracost-secret --write
 ```
+
+The wrapper expands `--include-infracost-secret` to
+`INFRACOST_API_KEY=gtcx/<env>/infracost-api-key` as a CodeBuild
+`SECRETS_MANAGER` override. Custom `--secret-env` references are accepted only
+under the `gtcx/*` Secrets Manager namespace.
 
 ## Evidence
 

@@ -132,8 +132,10 @@ Immediate rules:
   deploy plans. It performs required Terraform fmt/init/validate checks and
   runs `tflint`, `trivy`, and Infracost when those tools/API keys are available.
 - The managed CodeBuild buildspec installs pinned `tflint`, `trivy`, and
-  `infracost` binaries. Infracost still requires `INFRACOST_API_KEY` via
-  `--secret-env=INFRACOST_API_KEY=<secrets-manager-ref>`.
+  `infracost` binaries. Use `--include-infracost-secret` to inject
+  `INFRACOST_API_KEY=gtcx/<env>/infracost-api-key` as a CodeBuild
+  `SECRETS_MANAGER` override. Custom `--secret-env` refs must stay under
+  `gtcx/*`.
 
 ## 7. Non-negotiable rules
 

@@ -167,6 +167,8 @@ gate(
 gate('codebuild-start:script', /codebuild[\s\S]*start-build/.test(codebuildStartScript) && /--execute/.test(codebuildStartScript), 'start-build wrapper');
 gate('codebuild-start:class-a-ref', /Class A reference required for terraform-apply and production argocd-sync/.test(codebuildStartScript), 'Class A guard');
 gate('codebuild-start:identity-pattern', /DEPLOY_IDENTITY_ROLE_PATTERN/.test(codebuildStartScript), 'deploy identity pattern');
+gate('codebuild-start:canonical-infracost-secret', /--include-infracost-secret/.test(codebuildStartScript) && /gtcx\/\$\{environment\}\/infracost-api-key/.test(codebuildStartScript), 'canonical Infracost secret ref');
+gate('codebuild-start:gtcx-secret-boundary', /gtcx\/\*/.test(codebuildStartScript) && /Secrets Manager secret/.test(codebuildStartScript), 'gtcx/* secret boundary');
 gate('codebuild-start:package-script', packageJson.scripts?.['deployment:codebuild:start'] === 'node platform/scripts/codebuild-deploy-start.mjs', packageJson.scripts?.['deployment:codebuild:start']);
 gate('deploy-identity:script', /deploy-identity-check\/v1/.test(deployIdentityCheckScript) && /account root is forbidden/.test(deployIdentityCheckScript), 'deploy identity guard');
 gate('deploy-identity:package-script', packageJson.scripts?.['deployment:identity:check'] === 'node platform/scripts/deploy-identity-check.mjs', packageJson.scripts?.['deployment:identity:check']);

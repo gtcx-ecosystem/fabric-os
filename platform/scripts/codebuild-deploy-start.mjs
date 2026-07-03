@@ -25,6 +25,7 @@ function parseArgs(argv) {
     json: false,
     env: {},
     secretEnv: {},
+    includeInfracostSecret: false,
   };
 
   for (const arg of argv) {
@@ -32,6 +33,7 @@ function parseArgs(argv) {
     if (arg === '--execute') args.execute = true;
     else if (arg === '--write') args.write = true;
     else if (arg === '--json') args.json = true;
+    else if (arg === '--include-infracost-secret') args.includeInfracostSecret = true;
     else if (arg === '--help' || arg === '-h') args.help = true;
     else if (arg.startsWith('--environment=')) args.environment = arg.slice('--environment='.length);
     else if (arg.startsWith('--mode=')) args.mode = arg.slice('--mode='.length);
@@ -71,6 +73,7 @@ Notes:
   - Default is dry-run; no AWS call is made without --execute.
   - Production terraform-apply and argocd-sync require --class-a-ref.
   - Use --secret-env=NAME=SECRET_ID for CodeBuild SECRETS_MANAGER variables.
+  - Use --include-infracost-secret to inject gtcx/<env>/infracost-api-key.
   - GitHub Actions is not used as the production deploy executor.`;
 }
 
@@ -100,6 +103,20 @@ function assertSafePlaintextEnv(env, secretEnv) {
   }
 }
 
+function assertSafeSecretEnv(secretEnv) {
+  const safeRef = /^gtcx\/[A-Za-z0-9/_+=.@-]+$/;
+
+  for (const [name, value] of Object.entries(secretEnv)) {
+    if (!safeRef.test(value)) {
+      throw new Error(`Secret env ${name} must reference a gtcx/* Secrets Manager secret`);
+    }
+  }
+}
+
+function defaultInfracostSecretRef(environment) {
+  return `gtcx/${environment}/infracost-api-key`;
+}
+
 function buildPayload(args, contract) {
   const environment = args.environment;
   const projectName = args.projectName ?? `gtcx-${environment}-deploy-executor`;
@@ -118,14 +135,20 @@ function buildPayload(args, contract) {
     ...args.env,
   };
 
-  assertSafePlaintextEnv(env, args.secretEnv);
+  const secretEnv = { ...args.secretEnv };
+  if (args.includeInfracostSecret && !secretEnv.INFRACOST_API_KEY) {
+    secretEnv.INFRACOST_API_KEY = defaultInfracostSecretRef(environment);
+  }
+
+  assertSafePlaintextEnv(env, secretEnv);
+  assertSafeSecretEnv(secretEnv);
 
   const payload = {
     projectName,
     region,
     environmentVariablesOverride: [
       ...Object.entries(env).map(([name, value]) => codebuildEnv(name, value)),
-      ...Object.entries(args.secretEnv).map(([name, value]) => codebuildEnv(name, value, 'SECRETS_MANAGER')),
+      ...Object.entries(secretEnv).map(([name, value]) => codebuildEnv(name, value, 'SECRETS_MANAGER')),
     ],
   };
 

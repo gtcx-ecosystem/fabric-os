@@ -1,0 +1,76 @@
+{
+  "$schema": "gtcx://fabric-os/betsi-contract/v1",
+  "repo": "fabric-os",
+  "frameworkSoR": "machine/spec/betsi-framework.json",
+  "targetStage": "S1",
+  "updated": "2026-07-03",
+  "note": "fabric-os is the BETSI reference repo. Stage 1 (design-adequate / Type I) — evidence is the SOC 2 / ISO 27001 package at docs/governance/regulatory (commit 94c7521e). Type II (operating) evidence accrues as the SOPs are run.",
+  "domains": {
+    "B": {
+      "stage": "S1",
+      "artifacts": [
+        { "family": "B2", "path": "deploy/terraform/modules/worm-audit" },
+        { "family": "B4", "path": "deploy/terraform/modules/kms-sovereign-signing" }
+      ]
+    },
+    "E": {
+      "stage": "S1",
+      "artifacts": [
+        {
+          "family": "E1",
+          "path": "docs/governance/regulatory/policies/business-continuity-dr-policy.md"
+        },
+        {
+          "family": "E2",
+          "path": "docs/governance/regulatory/policies/vendor-subprocessor-policy.md"
+        },
+        {
+          "family": "E3",
+          "path": "docs/governance/regulatory/policies/data-classification-policy.md"
+        }
+      ]
+    },
+    "T": {
+      "stage": "S1",
+      "artifacts": [
+        { "family": "T1", "path": "docs/governance/regulatory/policies/secure-sdlc-policy.md" },
+        {
+          "family": "T2",
+          "path": "docs/governance/regulatory/policies/change-management-policy.md"
+        }
+      ]
+    },
+    "S": {
+      "stage": "S1",
+      "artifacts": [
+        { "family": "S1", "path": "docs/governance/regulatory/policies/access-control-policy.md" },
+        {
+          "family": "S2",
+          "path": "docs/governance/regulatory/policies/encryption-key-management-policy.md"
+        },
+        {
+          "family": "S3",
+          "path": "docs/governance/regulatory/policies/logging-monitoring-policy.md"
+        },
+        {
+          "family": "S4",
+          "path": "docs/governance/regulatory/policies/incident-response-policy.md"
+        },
+        {
+          "family": "S5",
+          "path": "docs/governance/regulatory/policies/vulnerability-management-policy.md"
+        }
+      ]
+    },
+    "I": {
+      "stage": "S1",
+      "artifacts": [
+        { "family": "I1", "path": "deploy/terraform/modules/kms-sovereign-signing" },
+        { "family": "I2", "path": "docs/governance/regulatory/policies/data-retention-policy.md" }
+      ]
+    }
+  },
+  "controlMatrix": "docs/governance/regulatory/control-matrix.md",
+  "gapRegister": "docs/governance/regulatory/gap-register.md",
+  "systemDescription": "docs/governance/regulatory/system-description.md"
+}

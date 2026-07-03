@@ -1,0 +1,44 @@
+{
+  "repo": "fabric-os",
+  "targetStage": "S1",
+  "ok": true,
+  "achievedStage": "S1",
+  "domains": [
+    {
+      "domain": "B",
+      "declaredStage": "S1",
+      "satisfied": true,
+      "artifactCount": 2,
+      "gaps": []
+    },
+    {
+      "domain": "E",
+      "declaredStage": "S1",
+      "satisfied": true,
+      "artifactCount": 3,
+      "gaps": []
+    },
+    {
+      "domain": "T",
+      "declaredStage": "S1",
+      "satisfied": true,
+      "artifactCount": 2,
+      "gaps": []
+    },
+    {
+      "domain": "S",
+      "declaredStage": "S1",
+      "satisfied": true,
+      "artifactCount": 5,
+      "gaps": []
+    },
+    {
+      "domain": "I",
+      "declaredStage": "S1",
+      "satisfied": true,
+      "artifactCount": 2,
+      "gaps": []
+    }
+  ],
+  "generatedAt": "2026-07-03"
+}

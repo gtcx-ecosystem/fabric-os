@@ -377,7 +377,9 @@
     "repo:folder-file-spec:inventory": "node platform/scripts/repo-folder-file-spec-inventory.mjs",
     "repo:folder-file-spec:inventory:write": "node platform/scripts/repo-folder-file-spec-inventory.mjs --write",
     "ai-cost:check": "node platform/scripts/ai-cost-check.mjs",
-    "ai-cost:check:write": "node platform/scripts/ai-cost-check.mjs --write"
+    "ai-cost:check:write": "node platform/scripts/ai-cost-check.mjs --write",
+    "betsi:check": "node platform/scripts/checks/betsi-check.mjs --write",
+    "betsi:provision": "node platform/scripts/betsi-provision.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

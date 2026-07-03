@@ -1,0 +1,25 @@
+{
+  "$schema": "gtcx://fabric-os/betsi-fleet-index/v1",
+  "updated": "2026-07-03",
+  "framework": "machine/spec/betsi-framework.json",
+  "note": "Fleet BETSI stage register. Repos not listed default to S0 (unprovisioned). Stage is design-adequacy (Type I) unless annotated; S2+ requires operating evidence.",
+  "repos": {
+    "fabric-os": {
+      "stage": "S1",
+      "role": "framework-owner + reference",
+      "witness": "audit/evidence/betsi-latest.json"
+    },
+    "gtcx-os": {
+      "stage": "S1",
+      "role": "first adopter (sovereign corridor + apps)",
+      "witness": "audit/evidence/betsi-latest.json"
+    },
+    "bridge-os": { "stage": "S0", "role": "scoring engine (provision next)" },
+    "canon-os": { "stage": "S0", "role": "capability registry (provision next)" },
+    "baseline-os": { "stage": "S0" },
+    "ecosystem-os": { "stage": "S0" },
+    "markets-os": { "stage": "S0" },
+    "terminal-os": { "stage": "S0" },
+    "griot-ai": { "stage": "S0" }
+  }
+}

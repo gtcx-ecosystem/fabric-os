@@ -1,0 +1,237 @@
+{
+  "$schema": "gtcx://fabric-os/betsi-framework/v1",
+  "name": "BETSI",
+  "title": "Banking · Enterprise · Technical · Security · Institutional — GTCX audit-readiness framework",
+  "owner": "fabric-os",
+  "updated": "2026-07-03",
+  "description": "Fleet-wide, staged audit-readiness framework. Each of the five domains decomposes into control families mapped to the external standard(s) they satisfy and the evidence-artifact type that proves each. Maturity stages make 'prepare -> pass -> exceed' a continuous, auditable cadence. Design-adequacy (Type I) is never conflated with operating-effectiveness (Type II) or independent attestation (Type III).",
+  "honestyRule": "A control family is only 'satisfied' at a stage when every required evidence artifact exists and its cited path resolves. A family with no real evidence is 'gap', never fabricated. Type I (designed) != Type II (operating) != attested.",
+  "referenceCorpus": {
+    "repo": "fabric-os",
+    "path": "docs/governance/regulatory",
+    "note": "control-matrix.md + 12 ISMS policies + 4 SOPs + system-description + gap-register (commit 94c7521e) — the Security/Technical domain exemplar and Stage-1 reference."
+  },
+  "domains": [
+    {
+      "id": "B",
+      "name": "Banking",
+      "intent": "Financial-institution controls: settlement integrity, custody of sovereign funds, transaction auditability, AML/KYC posture.",
+      "standards": [
+        "SOC 2 (processing integrity)",
+        "PvP/DvP settlement",
+        "FATF AML/KYC",
+        "Basel operational-risk (posture)"
+      ],
+      "families": [
+        {
+          "id": "B1",
+          "name": "Settlement integrity",
+          "standardRefs": ["SOC2:PI1"],
+          "evidenceType": "atomic-settlement code + corridor-invariant tests",
+          "referenceEvidence": "gtcx-os agx trade-execution.service.ts + golden-corridor witness"
+        },
+        {
+          "id": "B2",
+          "name": "Transaction audit trail",
+          "standardRefs": ["SOC2:CC7", "ISO:A.8.15"],
+          "evidenceType": "immutable ledger / WORM",
+          "referenceEvidence": "fabric-os modules/worm-audit + gtcx-*-audit DB"
+        },
+        {
+          "id": "B3",
+          "name": "AML/KYC posture",
+          "standardRefs": ["FATF"],
+          "evidenceType": "screening + identity policy",
+          "referenceEvidence": "fabric-os modules/kyc-screening, kyc-documents; TradePass identity"
+        },
+        {
+          "id": "B4",
+          "name": "Sovereign fund custody",
+          "standardRefs": ["ISO:A.5.34"],
+          "evidenceType": "per-sovereign key + custody policy",
+          "referenceEvidence": "modules/kms-sovereign-signing (alias/gtcx-production-sovereign-gh-bog)"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Enterprise",
+      "intent": "Procurement / vendor-security-questionnaire controls (SIG/CAIQ-style): BCP, SLAs, data handling, subprocessors.",
+      "standards": ["SIG", "CAIQ", "SOC 2 (availability)"],
+      "families": [
+        {
+          "id": "E1",
+          "name": "Business continuity / DR",
+          "standardRefs": ["SOC2:A1", "ISO:A.5.29-5.30"],
+          "evidenceType": "BCP/DR policy + tested restore",
+          "referenceEvidence": "policies/business-continuity-dr-policy.md; multi-AZ+PITR (Type II: restore)"
+        },
+        {
+          "id": "E2",
+          "name": "Vendor / subprocessor management",
+          "standardRefs": ["SOC2:CC9.2", "ISO:A.5.19-5.23"],
+          "evidenceType": "subprocessor register + policy",
+          "referenceEvidence": "policies/vendor-subprocessor-policy.md"
+        },
+        {
+          "id": "E3",
+          "name": "Data handling + SLAs",
+          "standardRefs": ["SOC2:C1"],
+          "evidenceType": "data-classification + retention policy",
+          "referenceEvidence": "policies/data-classification-policy.md, data-retention-policy.md"
+        }
+      ]
+    },
+    {
+      "id": "T",
+      "name": "Technical",
+      "intent": "Engineering assurance: secure SDLC, change management, the gate chain, test/coverage, drift + execution-evidence controls.",
+      "standards": ["SOC 2 (CC5, CC8)", "ISO 27001 A.8.25-8.32"],
+      "families": [
+        {
+          "id": "T1",
+          "name": "Secure SDLC",
+          "standardRefs": ["SOC2:CC8.1", "ISO:A.8.25-8.28"],
+          "evidenceType": "SDLC policy + gate chain",
+          "referenceEvidence": "policies/secure-sdlc-policy.md; qasc + ship-gates"
+        },
+        {
+          "id": "T2",
+          "name": "Change management",
+          "standardRefs": ["SOC2:CC8.1", "ISO:A.8.32"],
+          "evidenceType": "change policy + CI + ADRs",
+          "referenceEvidence": "policies/change-management-policy.md"
+        },
+        {
+          "id": "T3",
+          "name": "Assurance gates + drift control",
+          "standardRefs": ["SOC2:CC5"],
+          "evidenceType": "self-tested gates + findings register",
+          "referenceEvidence": "gtcx-os check:defenses (retired-paths/schema-parity/execution-evidence/acceptance-trace) + findings-register"
+        },
+        {
+          "id": "T4",
+          "name": "Execution evidence (proof vs parse)",
+          "standardRefs": ["SOC2:CC7.1"],
+          "evidenceType": "execution-evidence ledger",
+          "referenceEvidence": "gtcx-os machine/ci/execution-evidence.json"
+        }
+      ]
+    },
+    {
+      "id": "S",
+      "name": "Security",
+      "intent": "Infosec core: access, encryption/KMS, monitoring, incident response, vulnerability management. The SOC 2 CC / ISO Annex A backbone.",
+      "standards": ["SOC 2 (CC6, CC7)", "ISO 27001 A.8"],
+      "families": [
+        {
+          "id": "S1",
+          "name": "Logical access control",
+          "standardRefs": ["SOC2:CC6.1", "ISO:A.8.2-8.3"],
+          "evidenceType": "access policy + guard chain + MFA",
+          "referenceEvidence": "policies/access-control-policy.md; tenant/signed-edge guards; root MFA"
+        },
+        {
+          "id": "S2",
+          "name": "Encryption + key management",
+          "standardRefs": ["SOC2:CC6.6-6.7", "ISO:A.8.24"],
+          "evidenceType": "encryption policy + KMS + TLS",
+          "referenceEvidence": "policies/encryption-key-management-policy.md; StorageEncrypted + rds.force_ssl"
+        },
+        {
+          "id": "S3",
+          "name": "Logging + monitoring",
+          "standardRefs": ["SOC2:CC4.1, CC7.1", "ISO:A.8.15-8.16"],
+          "evidenceType": "logging policy + CloudTrail/Config/Detective",
+          "referenceEvidence": "policies/logging-monitoring-policy.md; modules/{config-rules,detective,flow-logs}"
+        },
+        {
+          "id": "S4",
+          "name": "Incident response",
+          "standardRefs": ["SOC2:CC7.2-7.4", "ISO:A.5.24-5.28"],
+          "evidenceType": "IR policy + runbooks",
+          "referenceEvidence": "policies/incident-response-policy.md + IR runbooks"
+        },
+        {
+          "id": "S5",
+          "name": "Vulnerability management",
+          "standardRefs": ["SOC2:CC7.1", "ISO:A.8.8"],
+          "evidenceType": "vuln policy + scanning",
+          "referenceEvidence": "policies/vulnerability-management-policy.md; validate-all.mjs; WAF"
+        }
+      ]
+    },
+    {
+      "id": "I",
+      "name": "Institutional",
+      "intent": "Sovereignty + regulatory: data residency, per-country KMS, DPAs, EITI-grade transparency, government reporting.",
+      "standards": [
+        "ISO 27001 A.5.34 (privacy)",
+        "GDPR-equivalent",
+        "EITI",
+        "per-country regulatory regime"
+      ],
+      "families": [
+        {
+          "id": "I1",
+          "name": "Data residency / sovereignty",
+          "standardRefs": ["ISO:A.5.34"],
+          "evidenceType": "residency control + per-sovereign key",
+          "referenceEvidence": "af-south-1 region pin; modules/kms-sovereign-signing"
+        },
+        {
+          "id": "I2",
+          "name": "Data privacy (DPA/DSAR)",
+          "standardRefs": ["GDPR-equiv"],
+          "evidenceType": "DPA + DSAR process",
+          "referenceEvidence": "PLANNED — data-classification/retention policies define scope; DPA execution is Type II"
+        },
+        {
+          "id": "I3",
+          "name": "Public transparency (EITI-grade)",
+          "standardRefs": ["EITI"],
+          "evidenceType": "public verification endpoints",
+          "referenceEvidence": "gtcx-os CRX public permit verify; SGX public clearance verify"
+        }
+      ]
+    }
+  ],
+  "maturityStages": [
+    {
+      "id": "S0",
+      "name": "Unprovisioned",
+      "meaning": "No BETSI contract or artifacts. Fleet default until pinned.",
+      "requires": []
+    },
+    {
+      "id": "S1",
+      "name": "Design-adequate (Type I)",
+      "meaning": "Control matrix + policies/SOPs authored; every 'designed' family cites a resolving evidence path. Passes a preliminary/design-adequacy review.",
+      "requires": ["control-matrix", "domain-policies", "system-description", "gap-register"]
+    },
+    {
+      "id": "S2",
+      "name": "Operating (Type II accumulating)",
+      "meaning": "SOPs are being RUN on cadence and producing dated evidence records; findings + execution-evidence ledgers live.",
+      "requires": ["S1", "sop-execution-records", "cadence-witness"]
+    },
+    {
+      "id": "S3",
+      "name": "Attested (Type III)",
+      "meaning": "Independent auditor opinion (SOC 2 report / ISO cert / bank due-diligence pass) on file.",
+      "requires": ["S2", "independent-attestation"]
+    },
+    {
+      "id": "S4",
+      "name": "Exceeding",
+      "meaning": "Continuous-assurance: automated evidence, above-bar controls, real-time posture — the moat, not the checkbox.",
+      "requires": ["S3", "continuous-assurance"]
+    }
+  ],
+  "ownership": {
+    "lane": "fabric-os (framework SoR, contract, cadence, betsi:check)",
+    "engine": "bridge-os (MPR scoring where scored)",
+    "registry": "canon-os (capability denominator)",
+    "crossRepo": "Protocol 24 (link, never copy normative text)"
+  }
+}

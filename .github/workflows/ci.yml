@@ -596,3 +596,6 @@ jobs:
             --manifest="$MANIFEST" \
             --expected-mode=COMPLIANCE \
             --min-retention-days=2550
+
+  # BETSI audit-readiness gate (betsi:validate + betsi:check + self-tests)
+  # run: pnpm betsi:audit

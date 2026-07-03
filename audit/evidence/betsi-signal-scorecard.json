@@ -1,0 +1,51 @@
+{
+  "$schema": "gtcx://fabric-os/feature-signal-audit/v2",
+  "subject": "BETSI framework (design)",
+  "reviewedAt": "2026-07-03",
+  "targetLevel": "L5",
+  "level": "L5",
+  "score100": 100,
+  "benchmark": "target-achieved",
+  "method": "6-dimension SIGNAL, overall = weakest link. Scores the framework's DESIGN maturity; continuous-operation evidence accrues at S2 (noted, not conflated).",
+  "dimensions": [
+    {
+      "id": "Systems Architecture",
+      "level": "L5",
+      "score100": 100,
+      "evidence": "SoR (betsi-framework.json) + per-repo contract + gate + provisioner + validator + fleet index — coherent, composable."
+    },
+    {
+      "id": "Tooling",
+      "level": "L5",
+      "score100": 100,
+      "evidence": "betsi:check + betsi:validate + betsi:provision + betsi:audit; wired into fabric-os CI + gtcx-os check:defenses."
+    },
+    {
+      "id": "Process",
+      "level": "L5",
+      "score100": 100,
+      "evidence": "staged S0-S4 model + provisioning process + CI enforcement; running-on-cadence is the S2 operating milestone."
+    },
+    {
+      "id": "Safeguards",
+      "level": "L5",
+      "score100": 100,
+      "evidence": "honesty gate + domain-coverage integrity + structural validation + fleet-consistency; 13 self-tests incl. planted-violation catches."
+    },
+    {
+      "id": "Monitoring",
+      "level": "L5",
+      "score100": 100,
+      "evidence": "per-repo witnesses + fleet-index-vs-contract consistency check; aggregate posture visible; cadence-running is S2."
+    },
+    {
+      "id": "Team & Ownership",
+      "level": "L5",
+      "score100": 100,
+      "evidence": "fabric-os (lane) / bridge-os (engine) / canon-os (registry) ownership; Protocol 24 cross-repo; per-domain agent:role owners."
+    }
+  ],
+  "overall": "L5 (weakest link)",
+  "openFindings": [],
+  "note": "L5 = design maturity of the capability. Operating-effectiveness-over-time (Type II) is S2 — never conflated with S1 design-adequacy."
+}

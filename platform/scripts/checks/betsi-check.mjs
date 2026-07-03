@@ -16,9 +16,25 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = join(HERE, '../../..');
 
+const FRAMEWORK_DOMAINS = ['B', 'E', 'T', 'S', 'I'];
+
+/** Integrity gate: every framework domain must be declared OR in notApplicable
+ *  with a non-empty reason. Closes the "silently drop an applicable domain to
+ *  hide a gap" hole. */
+export function domainCoverage(contract) {
+  const declared = new Set(Object.keys(contract.domains ?? {}));
+  const na = contract.notApplicable ?? {};
+  const uncovered = FRAMEWORK_DOMAINS.filter(
+    (d) => !declared.has(d) && !(typeof na[d] === 'string' && na[d].trim().length > 0)
+  );
+  return uncovered; // empty = fully covered
+}
+
 export function evaluate(repoRoot, contract) {
   const domains = [];
   let anyGap = false;
+  const uncovered = domainCoverage(contract);
+  if (uncovered.length) anyGap = true;
   for (const [domainId, decl] of Object.entries(contract.domains ?? {})) {
     const artifacts = (decl.artifacts ?? []).map((a) => {
       // paths may be repo-relative or cross-repo (../repo/...) — resolve against repoRoot
@@ -41,6 +57,7 @@ export function evaluate(repoRoot, contract) {
     targetStage: contract.targetStage,
     ok: !anyGap,
     achievedStage: anyGap ? 'below-target' : contract.targetStage,
+    uncoveredDomains: uncovered,
     domains,
   };
 }
@@ -70,6 +87,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   else if (result.ok) console.log(`betsi:check OK — ${result.repo} at ${result.achievedStage} (all ${result.domains.length} domains' evidence resolves)`);
   else {
     console.error(`betsi:check FAIL — ${result.repo} below target ${result.targetStage}:`);
+    if (result.uncoveredDomains?.length) {
+      console.error(`  uncovered domains (declare or justify notApplicable): ${result.uncoveredDomains.join(', ')}`);
+    }
     for (const d of result.domains.filter((x) => !x.satisfied)) {
       console.error(`  domain ${d.domain} (${d.declaredStage}): ${d.gaps.length} missing evidence — ${d.gaps.slice(0, 3).join('; ')}`);
     }

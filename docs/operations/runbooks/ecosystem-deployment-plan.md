@@ -157,3 +157,22 @@ brokenness is NOT a CI-billing gate. Real cause, live-probed:
   (2) corridor CrashLoop — redis boot-timeout code fix + rebuild; (3) compliance-os
   — ghcr token/image (not capacity, not CodeBuild); (4) securityContext crashes
   (caas-postgres) — per-pod.
+
+## Ownership boundary (RACI) — fabric-os owns deployment, incl. PRODUCTION
+
+Confirmed 2026-07-03: **fabric-os owns the deployment lane across ALL environments
+(demo/staging/production) — production deployment is fabric-os's responsibility.**
+Clear split:
+
+- **fabric-os (R/A for deploy):** EKS/capacity, ArgoCD apps + sync, CodeBuild
+  image pipeline, namespaces/manifests/overlays, secrets/registry wiring,
+  environment promotion, and the **production cutover** (Class A gate matrix +
+  live golden transaction). All prod deploys go through fabric-os.
+- **App repos (R for app-readiness; C to fabric-os):** their own code/boot fixes
+  (e.g. gtcx-os redis-nonce-store timeout), image build inputs, DB migrations/
+  seeds, demo credentials, JTBD E2E, and passing their assurance chain (QASC/
+  DSLC/SHIP/BETSI/MPR/SIGNAL). App repos make a surface _ready_; fabric-os
+  _deploys_ it — app repos do not cut production themselves.
+  Implication for the handoffs: compliance-os / ledger-os / inspection-os tickets
+  cover app-readiness + build/publish; the actual staging→production deployment
+  (ArgoCD, namespaces, prod cutover) is executed by fabric-os per this plan.

@@ -121,3 +121,20 @@ Scaled staging 2 -> 4 nodes (Ready in <1min). Outcome, live-probed:
      Refined sequence: capacity DONE -> fix CI + build/push the missing images ->
      per-service boot/securityContext fixes -> ArgoCD sync -> health-gated waves.
      compliance-os's 27 broken pods are images + config, NOT nodes.
+
+## CI startup_failure — diagnosis (2026-07-03): likely org Actions billing gate
+
+Every Actions run on gtcx-ecosystem = startup_failure, 0 jobs, no logs, no check
+annotations. Ruled in/out: org permissions = all repos + all actions enabled;
+0 self-hosted runners (so it needs GitHub-hosted); no per-workflow YAML error
+(the valid ones fail identically). The signature (universal 0-job startup_failure)
+most commonly = an **org Actions spending/minutes limit** (free minutes exhausted +
+$0 limit). The billing API is admin-gated (410 "moved"), so this needs a FOUNDER/
+ADMIN check, not the CLI.
+UNBLOCK (founder): GitHub -> Organization settings -> Billing & plans -> check
+Actions minutes used + spending limit; raise the limit / confirm a payment method.
+WORKAROUND (no CI): build + push the missing images directly —
+`aws ecr get-login-password | docker login ...` then
+`docker buildx build --platform linux/amd64 --push -t <ecr>/<img>:staging <ctx>`
+per surface (compliance-gateway/via/vxa/caas + intelligence + markets), then
+rollout. Slower + manual, but bypasses the CI gate entirely.

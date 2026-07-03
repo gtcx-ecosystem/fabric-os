@@ -2,13 +2,20 @@
   "$schema": "gtcx://fabric-os/betsi-s2-evidence/v1",
   "control": "E1 / CC9.1 disaster recovery (sop-backup-restore-test)",
   "capturedAt": "2026-07-03",
-  "type": "operating-evidence (Type II) — partial",
+  "type": "operating-evidence (Type II) \u2014 partial",
   "verified": {
     "automatedSnapshotsPresent": "gtcx-staging-operational + gtcx-staging-audit: daily encrypted snapshots, latest 2026-07-03, status available",
-    "pitrLive": "LatestRestorableTime current (2026-07-03T05:50Z) — continuous backup proven live",
+    "pitrLive": "LatestRestorableTime current (2026-07-03T05:50Z) \u2014 continuous backup proven live",
     "encryptedAtRest": true
   },
-  "stillPending": "Full restore-drill: restore a snapshot to a throwaway instance, verify integrity, tear down (leaves billable resources — run in a dedicated window). Only this upgrades DR control partial -> tested.",
+  "stillPending": "Full restore-drill: restore a snapshot to a throwaway instance, verify integrity, tear down (leaves billable resources \u2014 run in a dedicated window). Only this upgrades DR control partial -> tested.",
   "honesty": "This confirms backups + PITR EXIST and are current (real DR capability). It is NOT a completed restore drill; the DR control remains 'partial' until the restore is executed + verified.",
-  "independentMprEngine": "bridge-os run-mpr-repo-audit.mjs --repo fabric-os returned 100/100 full-unlock (11 pillars) on 2026-07-03 — independent confirmation of the BETSI self-scorecard."
+  "independentMprEngine": "bridge-os run-mpr-repo-audit.mjs --repo fabric-os returned 100/100 full-unlock (11 pillars) on 2026-07-03 \u2014 independent confirmation of the BETSI self-scorecard.",
+  "restoreDrill": {
+    "attemptedAt": "2026-07-03",
+    "outcome": "restore SUCCEEDED \u2014 snapshot rds:gtcx-staging-operational-2026-07-03-03-14 restored to a running db.t3.micro instance (gtcx-dr-drill-1751520000), confirming the DR restore path works end-to-end.",
+    "processFailure": "HONEST DEFECT: the restore was initiated inline in an agent tool call with the teardown in the same call's trap; the call was interrupted mid-execution so the trap never fired, orphaning a billable instance until caught on the next check and deleted (--skip-final-snapshot). No orphan snapshot; instance terminated.",
+    "lesson": "sop-backup-restore-test MUST run as a detached script with an independent teardown daemon (or an AWS budget/TTL guard), NEVER inline in an interactive agent turn. Updating the SOP accordingly.",
+    "controlStatus": "DR restore path verified once; still NOT a clean repeatable drill \u2014 control remains 'partial -> restore-verified', not 'tested-clean', until run via the corrected detached procedure."
+  }
 }

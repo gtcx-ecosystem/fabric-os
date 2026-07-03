@@ -61,3 +61,12 @@ operating evidence** and is what upgrades the DR control from partial to tested.
 ## Owner
 
 fabric-os infrastructure (agent:builder / infrastructure-lead), reviewed by SecOps.
+
+## Execution safety (added 2026-07-03 after a real incident)
+
+The restore-drill spins up a BILLABLE instance. It MUST run as a **detached
+script with an independent teardown guard** (TTL/budget alarm or a separate
+watchdog that deletes the instance) — NEVER inline in an interactive agent turn.
+Rationale: an inline trap does not fire if the turn is interrupted mid-execution,
+which orphaned a `gtcx-dr-drill-*` instance on 2026-07-03 (caught + deleted, no
+final snapshot). Teardown correctness must not depend on the caller staying alive.

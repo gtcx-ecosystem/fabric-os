@@ -520,7 +520,7 @@
       "title": "Lead baseline-os production AWS deploy through fabric managed lane",
       "type": "story",
       "priority": "P0",
-      "status": "pending",
+      "status": "in_progress",
       "owner": "fabric-os",
       "sprint": "SPR-2026-07",
       "pipeline": "Product Backlog",
@@ -542,7 +542,7 @@
       "productGoalId": "PG3",
       "goalId": "GOAL-FABRICS-OPS",
       "epicId": "INIT-GTCX-PRODUCTION-DEPLOY",
-      "auditNotes": "baseline-os applied staging and reviewed production plan as 71 add, 17 change, 0 destroy. fabric-os owns Protocol 19 CI/automation deploy custody and must lead production through scoped CodeBuild deploy executor or controlled bootstrap of that executor, not a root workstation session."
+      "auditNotes": "baseline-os applied staging and reviewed production plan as 71 add, 17 change, 0 destroy. fabric-os owns Protocol 19 CI/automation deploy custody and must lead production through scoped CodeBuild deploy executor or controlled bootstrap of that executor, not a root workstation session. fabric-os re-plan on 2026-07-03 confirmed 71 add, 17 change, 0 destroy, 0 replace; apply remains blocked on Class A managed deploy-lane execution."
     },
     {
       "id": "P22-FAB-002",

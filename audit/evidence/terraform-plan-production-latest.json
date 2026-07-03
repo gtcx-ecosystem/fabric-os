@@ -1,0 +1,70 @@
+{
+  "schema": "gtcx://fabric-os/terraform-plan-witness/v1",
+  "env": "production",
+  "region": "af-south-1",
+  "account": "348389439381",
+  "generatedAt": "2026-07-03T14:21:51Z",
+  "stateBucket": "gtcx-terraform-state-production",
+  "terraformVersion": "1.9.8",
+  "workingDirectory": "deploy/terraform/environments/production",
+  "commands": [
+    "~/.local/bin/terraform init -reconfigure -input=false",
+    "~/.local/bin/terraform plan -input=false -no-color -var-file=terraform.tfvars -out=prod-replan-2026-07-03.tfplan",
+    "~/.local/bin/terraform show -json prod-replan-2026-07-03.tfplan"
+  ],
+  "result": {
+    "added": 71,
+    "changed": 17,
+    "destroyed": 0,
+    "replaced": 0,
+    "totalChangedResources": 97
+  },
+  "moduleSummary": [
+    {
+      "module": "module.secrets",
+      "created": 55,
+      "updated": 2
+    },
+    {
+      "module": "module.codebuild_deploy_executor",
+      "created": 9,
+      "updated": 0
+    },
+    {
+      "module": "module.eks",
+      "created": 4,
+      "updated": 3
+    },
+    {
+      "module": "module.alb",
+      "created": 2,
+      "updated": 0
+    },
+    {
+      "module": "module.vpc",
+      "created": 1,
+      "updated": 2
+    },
+    {
+      "module": "module.database",
+      "created": 0,
+      "updated": 4
+    },
+    {
+      "module": "module.waf",
+      "created": 0,
+      "updated": 1
+    }
+  ],
+  "warnings": [
+    "Terraform will stop managing module.flow_logs aws_iam_role and aws_iam_role_policy via removed blocks; this does not delete them.",
+    "Production apply was not run from this session.",
+    "Current session identity is arn:aws:iam::348389439381:root; production apply must use the managed deploy lane or a constrained executor bootstrap."
+  ],
+  "cfProvider": "gtcx/staging/cloudflare-dns-api-token (AWS Secrets Manager, loaded as process env only)",
+  "identity": "arn:aws:iam::348389439381:root",
+  "planStatus": "reviewed-non-destructive",
+  "applyStatus": "not-applied-class-a-required",
+  "handoffRef": "../baseline-os/workstream/coordination/HANDOFF-FABRIC-OS-PROD-DEPLOY-2026-07-03.md",
+  "backlogStory": "P22-FAB-001"
+}

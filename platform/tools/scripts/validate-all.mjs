@@ -30,12 +30,13 @@ let totalFailed = 0;
 function run(name, command, cwd, options = {}) {
   process.stdout.write(`[VALIDATE] ${name} ... `);
   const stdio = options.stdio ?? 'pipe';
+  const timeout = options.timeout ?? 120000;
   try {
     execSync(command, {
       cwd: cwd || REPO_ROOT,
       stdio,
       encoding: 'utf8',
-      timeout: 120000,
+      timeout,
       // Node's default 1MB stdout buffer overflows on packages with
       // hundreds of TAP-formatted node:test output lines (compliance-
       // gateway is currently 187 tests). Raise to 32MB so the script
@@ -102,15 +103,21 @@ section('Static Validators');
 
 run('SIGNAL Scorecard', 'node platform/tools/scripts/validate-signal.mjs');
 run('Score Ledger', 'node platform/tools/scripts/validate-score-ledger.mjs');
-run('Docs Standard', 'node platform/tools/scripts/docs-standard-validator.mjs --baseline=.docs-exceptions.json');
+run(
+  'Docs Standard',
+  'node platform/tools/scripts/docs-standard-validator.mjs --baseline=.docs-exceptions.json'
+);
 run(
   'Workspace Root Cleanliness',
-  'python3 platform/scripts/ops/check-workspace-root-cleanliness.py --strict',
+  'python3 platform/scripts/ops/check-workspace-root-cleanliness.py --strict'
 );
 run('Trace Correlation (SIGNAL)', 'node platform/tools/scripts/validate-trace-correlation.mjs');
 run('LLM Ops (SIGNAL)', 'node platform/tools/scripts/validate-llm-ops.mjs');
 run('Prompt Semver (SIGNAL)', 'node platform/tools/scripts/validate-prompt-semver.mjs');
-run('Injection Suite Witness (SIGNAL)', 'node platform/scripts/ops/run-injection-suite-witness.mjs');
+run(
+  'Injection Suite Witness (SIGNAL)',
+  'node platform/scripts/ops/run-injection-suite-witness.mjs'
+);
 run('Kyverno Policies', 'node platform/tools/scripts/kyverno-policy-validator.mjs');
 run('SHA-pinned Actions', 'node platform/tools/scripts/pin-actions-sha.mjs --check');
 run('Node Version Floor', 'node platform/tools/scripts/node-version-floor-check.mjs');
@@ -119,10 +126,7 @@ run('Empty Catch Blocks', 'node platform/tools/scripts/empty-catch-check.mjs');
 run('Runbook Commands Exist', 'node platform/tools/scripts/runbook-commands-check.mjs');
 run('Runbook Frontmatter', 'node platform/tools/scripts/runbook-frontmatter-check.mjs --check');
 run('Production Overlay Tags', 'node platform/tools/scripts/production-overlay-guard.mjs');
-run(
-  'Environment CI Preflight',
-  'node platform/tools/control-plane/validate-environment.mjs --ci',
-);
+run('Environment CI Preflight', 'node platform/tools/control-plane/validate-environment.mjs --ci');
 run('Environment Preflight (CI)', 'node platform/tools/control-plane/gtcx-ctl.mjs validate --ci');
 run('Alert Runbook Anchors', 'node platform/tools/scripts/alerts-add-runbook-url.mjs --check');
 run('Dependabot Policy', 'node platform/tools/scripts/dependabot-policy-check.mjs');
@@ -131,8 +135,14 @@ run('Soak Baseline', 'node platform/tools/scripts/soak-baseline-check.mjs --chec
 run('USSD Soak Baseline', 'node platform/tools/scripts/ussd-soak-baseline-check.mjs --check');
 run('DR Drill Evidence', 'node platform/tools/scripts/dr-fire-drill-evidence.mjs');
 run('Cloudflared API Gateway', 'node platform/tools/scripts/cloudflared-api-gateway-check.mjs');
-run('Jurisdiction Catalog Parity', 'node platform/tools/scripts/jurisdiction-catalog-parity-check.mjs');
-run('Terraform Registry Readiness', 'node platform/tools/scripts/terraform-registry-readiness-check.mjs');
+run(
+  'Jurisdiction Catalog Parity',
+  'node platform/tools/scripts/jurisdiction-catalog-parity-check.mjs'
+);
+run(
+  'Terraform Registry Readiness',
+  'node platform/tools/scripts/terraform-registry-readiness-check.mjs'
+);
 run('NPM Publish Readiness', 'node platform/tools/scripts/npm-publish-readiness-check.mjs');
 run('Dependabot Tier Merge', 'node platform/tools/scripts/dependabot-tier-merge-check.mjs');
 run('Dependabot Merge Plan', 'node platform/tools/scripts/dependabot-merge-plan.mjs');
@@ -143,11 +153,11 @@ run(
 );
 run(
   'Ecosystem Integration Matrix',
-  'node platform/tools/scripts/ecosystem-integration-matrix-check.mjs',
+  'node platform/tools/scripts/ecosystem-integration-matrix-check.mjs'
 );
 run(
   'Product Roadmap Lane Isolation',
-  'node platform/scripts/check-product-roadmap-lane-isolation.mjs --write',
+  'node platform/scripts/check-product-roadmap-lane-isolation.mjs --write'
 );
 
 // =============================================================================
@@ -155,14 +165,19 @@ run(
 // =============================================================================
 section('Security Validators');
 
-run('Secret Scan', 'node platform/tools/scripts/secret-scan-gate.mjs');
+run('Secret Scan', 'node platform/tools/scripts/secret-scan-gate.mjs', undefined, {
+  timeout: 300000,
+});
 run('FIPS 140-3 Mode', 'node platform/tools/scripts/fips-mode-gate.mjs');
 run('Audit Sink Guard', 'node platform/tools/scripts/audit-sink-gate.mjs');
 run('Disk Queue Durability', 'node platform/tools/scripts/disk-queue-gate.mjs');
 run('SLSA Build L3', 'node platform/tools/scripts/slsa-l3-gate.mjs');
 run('Live RDS Restore', 'node platform/tools/scripts/s3-07-rds-restore-gate.mjs');
 run('Publish Primitives', 'node platform/tools/scripts/s3-06-publish-primitives-gate.mjs');
-run('Mesh Injection (prod)', 'node platform/tools/scripts/verify-mesh-injection.mjs --namespace gtcx');
+run(
+  'Mesh Injection (prod)',
+  'node platform/tools/scripts/verify-mesh-injection.mjs --namespace gtcx'
+);
 run(
   'Mesh Injection (staging)',
   'node platform/tools/scripts/verify-mesh-injection.mjs --namespace gtcx-staging'

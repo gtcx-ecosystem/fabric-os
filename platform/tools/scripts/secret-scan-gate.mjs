@@ -14,6 +14,7 @@ const RED = '\x1b[31m';
 const GREEN = '\x1b[32m';
 const YELLOW = '\x1b[33m';
 const RESET = '\x1b[0m';
+const SCAN_TIMEOUT_MS = 300000;
 
 function hasCommand(cmd) {
   try {
@@ -28,7 +29,7 @@ function runGitleaks() {
   console.log('[secret-scan] Running gitleaks detect ...');
   execSync('gitleaks detect --source . --verbose --no-git', {
     stdio: 'inherit',
-    timeout: 120000,
+    timeout: SCAN_TIMEOUT_MS,
   });
 }
 
@@ -36,7 +37,7 @@ function runTrufflehog() {
   console.log('[secret-scan] Running trufflehog filesystem --only-verified ...');
   execSync('trufflehog filesystem . --only-verified', {
     stdio: 'inherit',
-    timeout: 120000,
+    timeout: SCAN_TIMEOUT_MS,
   });
 }
 
@@ -52,9 +53,7 @@ if (hasCommand('gitleaks')) {
   console.warn(
     `${YELLOW}[secret-scan] WARNING: Neither gitleaks nor trufflehog found in PATH.${RESET}`
   );
-  console.warn(
-    `${YELLOW}  Install one of them to enable local secret scanning:${RESET}`
-  );
+  console.warn(`${YELLOW}  Install one of them to enable local secret scanning:${RESET}`);
   console.warn(`${YELLOW}    brew install gitleaks${RESET}`);
   console.warn(`${YELLOW}    or see https://github.com/trufflesecurity/trufflehog${RESET}`);
   console.warn(`${YELLOW}  Skipping gate (CI will still run trufflehog).${RESET}`);

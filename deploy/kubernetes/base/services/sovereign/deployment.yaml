@@ -95,10 +95,12 @@ spec:
             httpGet:
               path: /api/health
               port: http
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
             timeoutSeconds: 3
-            failureThreshold: 10
+            # Boot window = 10 + 36*5 = 190s: NestJS + TypeORM connect/migrate can
+            # exceed the prior 55s window, causing exit-137 CrashLoopBackOff on staging.
+            failureThreshold: 36
           volumeMounts:
             - name: tmp
               mountPath: /tmp

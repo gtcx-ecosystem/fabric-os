@@ -126,6 +126,9 @@ module "database" {
   environment             = var.environment
   vpc_id                  = module.vpc.vpc_id
   subnet_ids              = module.vpc.database_subnet_ids
+  # Module default 16.6 was retired by AWS; af-south-1 offers 16.9-16.14
+  # (verified 2026-07-03). ADR-002 semantics unchanged across 16.x minors.
+  engine_version          = "16.14"
   instance_class          = var.db_instance_class
   allocated_storage       = var.db_allocated_storage
   multi_az                = var.enable_multi_az

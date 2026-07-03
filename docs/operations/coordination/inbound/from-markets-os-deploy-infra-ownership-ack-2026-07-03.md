@@ -63,10 +63,17 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
   `--include-infracost-secret`, expanding to the canonical
   `gtcx/<env>/infracost-api-key` Secrets Manager ref, and rejects non-`gtcx/*`
   secret refs.
+- `audit/evidence/deploy-custody-live-probe-latest.json`: records read-only AWS
+  custody state. Current local identity is account root; `gtcx-deploy` is
+  absent; staging CodeBuild deploy executor exists; production CodeBuild deploy
+  executor is absent; staging/production Infracost secret refs are absent.
 
 ## Still open
 
-- Provision or confirm the `gtcx-deploy` least-privilege role and vault path.
+- Provision `gtcx-deploy` least-privilege role and vault path, or formally retire
+  it in favor of environment-scoped CodeBuild executor roles.
+- Provision `gtcx-production-deploy-executor` through the approved production
+  deploy plan before production apply.
 - Materialize A3 production secrets through bridge-os vault ceremony or scoped
   CodeBuild secret refs.
 - Materialize `gtcx/<env>/infracost-api-key` in AWS Secrets Manager so the

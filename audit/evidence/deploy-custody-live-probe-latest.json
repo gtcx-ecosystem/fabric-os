@@ -1,0 +1,92 @@
+{
+  "$schema": "gtcx://fabric-os/deploy-custody-live-probe/v1",
+  "repo": "fabric-os",
+  "generatedAt": "2026-07-03T16:50:59Z",
+  "region": "af-south-1",
+  "accountId": "348389439381",
+  "authorityClass": "R",
+  "probes": [
+    {
+      "id": "aws-sts-caller-identity",
+      "command": "aws sts get-caller-identity --output json",
+      "status": 0,
+      "result": {
+        "account": "348389439381",
+        "arn": "arn:aws:iam::348389439381:root",
+        "isRoot": true
+      }
+    },
+    {
+      "id": "iam-role-gtcx-deploy",
+      "command": "aws iam get-role --role-name gtcx-deploy --output json",
+      "status": 254,
+      "result": {
+        "exists": false,
+        "error": "NoSuchEntity"
+      }
+    },
+    {
+      "id": "iam-role-staging-codebuild-executor",
+      "command": "aws iam get-role --role-name gtcx-staging-deploy-executor --output json",
+      "status": 0,
+      "result": {
+        "exists": true,
+        "arn": "arn:aws:iam::348389439381:role/gtcx-staging-deploy-executor",
+        "lastUsedRegion": "af-south-1"
+      }
+    },
+    {
+      "id": "iam-role-production-codebuild-executor",
+      "command": "aws iam get-role --role-name gtcx-production-deploy-executor --output json",
+      "status": 254,
+      "result": {
+        "exists": false,
+        "error": "NoSuchEntity"
+      }
+    },
+    {
+      "id": "secret-staging-infracost-api-key",
+      "command": "aws secretsmanager describe-secret --secret-id gtcx/staging/infracost-api-key --region af-south-1 --output json",
+      "status": 254,
+      "result": {
+        "exists": false,
+        "error": "ResourceNotFoundException"
+      }
+    },
+    {
+      "id": "secret-production-infracost-api-key",
+      "command": "aws secretsmanager describe-secret --secret-id gtcx/production/infracost-api-key --region af-south-1 --output json",
+      "status": 254,
+      "result": {
+        "exists": false,
+        "error": "ResourceNotFoundException"
+      }
+    },
+    {
+      "id": "codebuild-deploy-executor-projects",
+      "command": "aws codebuild batch-get-projects --names gtcx-staging-deploy-executor gtcx-production-deploy-executor --region af-south-1 --output json",
+      "status": 0,
+      "result": {
+        "projects": [
+          {
+            "name": "gtcx-staging-deploy-executor",
+            "exists": true,
+            "arn": "arn:aws:codebuild:af-south-1:348389439381:project/gtcx-staging-deploy-executor",
+            "serviceRole": "arn:aws:iam::348389439381:role/gtcx-staging-deploy-executor",
+            "sourceType": "GITHUB",
+            "buildspec": "deploy/codebuild/deploy-buildspec.yml",
+            "vpcAttached": true
+          }
+        ],
+        "projectsNotFound": ["gtcx-production-deploy-executor"]
+      }
+    }
+  ],
+  "summary": {
+    "localIdentityRoot": true,
+    "gtcxDeployRoleExists": false,
+    "stagingCodeBuildExecutorExists": true,
+    "productionCodeBuildExecutorExists": false,
+    "infracostSecretRefsExist": false
+  }
+}

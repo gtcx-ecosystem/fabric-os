@@ -4,6 +4,9 @@ status: accepted
 date: 2026-07-03
 owner: fabric-os
 document_type: architecture-decision-record
+tier: critical
+tags: ['documentation', 'architecture', 'data-platform']
+review_cycle: on-change
 ---
 
 # ADR-002 — Data platform: one-engine-first (Postgres + pgvector + partitioned time-series)

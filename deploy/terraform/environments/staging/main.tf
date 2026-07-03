@@ -117,7 +117,13 @@ variable "db_allocated_storage" {
 variable "db_engine_version" {
   description = "PostgreSQL engine version"
   type        = string
-  default     = "16.6"
+  default     = "16.14"
+}
+
+variable "db_cron_database_name" {
+  description = "Database targeted by pg_cron jobs. markets-os staging partition maintenance runs against gtxmarkets."
+  type        = string
+  default     = "gtxmarkets"
 }
 
 variable "eks_node_instance_types" {
@@ -295,6 +301,7 @@ module "database" {
   instance_class          = var.db_instance_class
   allocated_storage       = var.db_allocated_storage
   engine_version          = var.db_engine_version
+  cron_database_name      = var.db_cron_database_name
   allowed_security_groups = [module.eks.node_security_group_id]
 
   tags = merge(var.tags, {

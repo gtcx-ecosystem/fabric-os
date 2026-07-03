@@ -78,6 +78,12 @@ variable "db_engine_version" {
   default     = "16.14"
 }
 
+variable "db_cron_database_name" {
+  description = "Database targeted by pg_cron jobs. Null defaults to the operational database name."
+  type        = string
+  default     = null
+}
+
 variable "enable_multi_az" {
   description = "Enable Multi-AZ for high availability"
   type        = bool
@@ -133,6 +139,7 @@ module "database" {
   instance_class          = var.db_instance_class
   allocated_storage       = var.db_allocated_storage
   engine_version          = var.db_engine_version
+  cron_database_name      = var.db_cron_database_name
   multi_az                = var.enable_multi_az
   backup_retention_period = 30
   deletion_protection     = true

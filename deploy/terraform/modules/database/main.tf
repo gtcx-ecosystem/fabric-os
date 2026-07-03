@@ -46,6 +46,17 @@ variable "shared_preload_libraries" {
   default     = "pg_stat_statements,pg_cron"
 }
 
+variable "cron_database_name" {
+  description = "Database targeted by pg_cron jobs. Defaults to the operational database name; set explicitly for app-owned partition maintenance databases such as gtxmarkets."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.cron_database_name == null || can(regex("^[A-Za-z_][A-Za-z0-9_]*$", var.cron_database_name))
+    error_message = "cron_database_name must be a valid PostgreSQL database identifier."
+  }
+}
+
 variable "multi_az" {
   description = "Enable Multi-AZ deployment"
   type        = bool
@@ -81,6 +92,10 @@ variable "tags" {
 # -----------------------------------------------------------------------------
 
 locals {
+  operational_database_name = "gtcx_${replace(var.environment, "-", "_")}"
+  audit_database_name       = "${local.operational_database_name}_audit"
+  cron_database_name        = coalesce(var.cron_database_name, local.operational_database_name)
+
   common_tags = merge(var.tags, {
     Environment = var.environment
     ManagedBy   = "terraform"
@@ -172,7 +187,7 @@ resource "aws_db_parameter_group" "main" {
   # pg_cron target database (partition maintenance scheduling for time-series)
   parameter {
     name         = "cron.database_name"
-    value        = "gtcx_${replace(var.environment, "-", "_")}"
+    value        = local.cron_database_name
     apply_method = "pending-reboot"
   }
 
@@ -202,7 +217,7 @@ resource "aws_db_instance" "operational" {
   multi_az               = var.multi_az
 
   # Database
-  db_name                     = "gtcx_${replace(var.environment, "-", "_")}"
+  db_name                     = local.operational_database_name
   username                    = "gtcx_admin"
   manage_master_user_password = true # AWS Secrets Manager
 
@@ -256,7 +271,7 @@ resource "aws_db_instance" "audit" {
   multi_az               = var.multi_az
 
   # Database
-  db_name                     = "gtcx_${replace(var.environment, "-", "_")}_audit"
+  db_name                     = local.audit_database_name
   username                    = "gtcx_audit_admin"
   manage_master_user_password = true
 

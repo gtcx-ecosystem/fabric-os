@@ -51,12 +51,15 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
   `gtcx-<env>-deploy-executor`, or `gtcx-<env>-shared-deploy` roles.
 - `platform/scripts/codebuild-deploy-runner.mjs`: runs the deploy identity guard
   first so root credentials cannot silently execute the managed deploy lane.
+- `deploy/terraform/modules/database/main.tf`: made `cron.database_name`
+  explicitly configurable while preserving the operational DB default.
+- `deploy/terraform/environments/staging/main.tf`: set staging `pg_cron` target
+  to `gtxmarkets` for markets-os partition maintenance and updated the stale
+  staging PG16 default to `16.14`.
 
 ## Still open
 
 - Provision or confirm the `gtcx-deploy` least-privilege role and vault path.
-- Decide and apply the markets-staging `cron.database_name` posture for
-  `gtxmarkets` partition maintenance.
 - Materialize A3 production secrets through bridge-os vault ceremony or scoped
   CodeBuild secret refs.
 - Install/configure optional `tflint`, `trivy`, and Infracost tools/API key in
@@ -68,6 +71,8 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
 - markets-os A3 production cut can run through fabric-os managed deploy identity.
 - No root credentials are needed for steady-state deploys.
 - Managed deploy execution fails fast if account root is the active caller.
+- markets-staging `pg_cron` targets `gtxmarkets` by Terraform variable, with a
+  module test covering the override.
 - App database URLs derive from RDS-managed truth or one rotation owner.
 - Terraform template/module checks catch region, engine-version, and subnet-count
   regressions before environment rollout.

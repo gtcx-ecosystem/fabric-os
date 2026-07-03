@@ -97,3 +97,16 @@ run "ssl_enforcement_in_parameter_group" {
     error_message = "Parameter group must target PostgreSQL 16 family"
   }
 }
+
+run "cron_database_name_is_overridable" {
+  command = plan
+
+  variables {
+    cron_database_name = "gtxmarkets"
+  }
+
+  assert {
+    condition     = contains([for parameter in aws_db_parameter_group.main.parameter : "${parameter.name}=${parameter.value}"], "cron.database_name=gtxmarkets")
+    error_message = "pg_cron database target must be explicitly overridable for app-owned partition maintenance."
+  }
+}

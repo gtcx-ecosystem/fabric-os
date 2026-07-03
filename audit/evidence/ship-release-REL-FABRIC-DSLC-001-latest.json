@@ -1,10 +1,11 @@
 {
   "schema": "gtcx://fabric-os/ship-release-decision/v1",
-  "generatedAt": "2026-07-01T11:45:20.680Z",
-  "date": "2026-07-01",
+  "generatedAt": "2026-07-03T00:32:06.768Z",
+  "date": "2026-07-03",
   "protocolId": "GTCX-SHIP-001",
   "contractVersion": "1.0.0",
   "manifest": "machine/ship/releases/REL-FABRIC-DSLC-001/manifest.json",
+  "outputRoot": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os",
   "releaseId": "REL-FABRIC-DSLC-001",
   "repo": "fabric-os",
   "releaseClass": "internal",
@@ -67,7 +68,7 @@
           "status": "satisfied",
           "evidence": ["docs/operations/runbooks/ship-protocol.md"],
           "rationale": "Protocol-only owner-ring closeout. Release manager attestation is bounded to repo-local SHIP protocol scaffolding and rollback by revert.",
-          "approver": null,
+          "approver": "platform-architect",
           "atBenchmark": true
         }
       ]
@@ -114,7 +115,7 @@
             "audit/evidence/aaas-friction-check-latest.json"
           ],
           "rationale": null,
-          "approver": null,
+          "approver": "platform-architect",
           "atBenchmark": true
         }
       ]

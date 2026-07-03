@@ -1,10 +1,11 @@
 {
   "schema": "gtcx://fabric-os/dslc-release-decision/v1",
-  "generatedAt": "2026-07-01T07:58:40.503Z",
-  "date": "2026-07-01",
+  "generatedAt": "2026-07-03T00:32:06.722Z",
+  "date": "2026-07-03",
   "protocolId": "GTCX-DSLC-001",
   "contractVersion": "1.0.0",
   "manifest": "machine/dslc/releases/REL-FABRIC-DSLC-001/manifest.json",
+  "outputRoot": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os",
   "releaseId": "REL-FABRIC-DSLC-001",
   "repo": "fabric-os",
   "releaseClass": "internal",
@@ -87,7 +88,7 @@
             "docs/product/roadmap/features/FEAT-FABRIC-DSLC-PROTOCOL-ROLLOUT.md"
           ],
           "rationale": "The owner-ring protocol release is published on the feature branch; rollback is a conventional revert of the bounded DSLC commits.",
-          "approver": null,
+          "approver": "platform-architect",
           "atBenchmark": true
         },
         {

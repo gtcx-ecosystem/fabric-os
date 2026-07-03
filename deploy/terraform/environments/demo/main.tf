@@ -27,11 +27,11 @@ terraform {
   # Backend configuration — MUST be customized per environment.
   # terraform init will fail if CHANGE-ME values are not replaced.
   backend "s3" {
-    bucket         = "CHANGE-ME-gtcx-terraform-state" # Required: unique bucket name
-    key            = "CHANGE-ME/terraform.tfstate"    # Required: state file path
-    region         = "CHANGE-ME"                      # Required: AWS region
+    bucket         = "gtcx-terraform-state-demo"
+    key            = "environments/demo/terraform.tfstate"
+    region         = "us-east-1"
     encrypt        = true
-    dynamodb_table = "CHANGE-ME-terraform-locks" # Required: lock table name
+    dynamodb_table = "gtcx-terraform-locks-demo"
   }
 }
 
@@ -89,8 +89,10 @@ variable "tags" {
 # -----------------------------------------------------------------------------
 
 provider "aws" {
-  region            = var.region
-  use_fips_endpoint = true
+  region = var.region
+  # FIPS endpoints do not exist in af-south-1 (STS lookup fails NXDOMAIN);
+  # the template default (true) only works in US regions.
+  use_fips_endpoint = false
 
   default_tags {
     tags = merge(var.tags, {

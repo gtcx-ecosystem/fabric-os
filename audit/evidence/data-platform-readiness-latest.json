@@ -1,0 +1,78 @@
+{
+  "schema": "gtcx://fabric-os/data-platform-readiness/v1",
+  "repo": "fabric-os",
+  "generatedAt": "2026-07-03T03:42:16.995Z",
+  "ok": true,
+  "score100": 100,
+  "dataPlatformDecision": "docs/architecture/decisions/ADR-002-data-platform-postgres-pgvector-timeseries.md",
+  "migration": "deploy/migrations/audit/002_data_platform_extensions_and_replay_timeseries.sql",
+  "seed": "deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql",
+  "runbook": "docs/operations/deployment/data-platform-external-deploy-readiness.md",
+  "gates": [
+    {
+      "id": "adr:accepted",
+      "ok": true,
+      "detail": "docs/architecture/decisions/ADR-002-data-platform-postgres-pgvector-timeseries.md"
+    },
+    {
+      "id": "migration:present",
+      "ok": true,
+      "detail": "deploy/migrations/audit/002_data_platform_extensions_and_replay_timeseries.sql"
+    },
+    {
+      "id": "migration:guarded-vector",
+      "ok": true,
+      "detail": "deploy/migrations/audit/002_data_platform_extensions_and_replay_timeseries.sql"
+    },
+    {
+      "id": "migration:guarded-partman-cron",
+      "ok": true,
+      "detail": "deploy/migrations/audit/002_data_platform_extensions_and_replay_timeseries.sql"
+    },
+    {
+      "id": "migration:brin-replay",
+      "ok": true,
+      "detail": "deploy/migrations/audit/002_data_platform_extensions_and_replay_timeseries.sql"
+    },
+    {
+      "id": "migration:no-vector-column-without-consumer",
+      "ok": true,
+      "detail": "no fabric-owned vector consumer found"
+    },
+    {
+      "id": "migrate-script:current-dir",
+      "ok": true,
+      "detail": "deploy/03-platform/scripts/migrate.sh"
+    },
+    {
+      "id": "migrate-script:skips-seeds",
+      "ok": true,
+      "detail": "deploy/03-platform/scripts/migrate.sh"
+    },
+    {
+      "id": "seed:demo-present",
+      "ok": true,
+      "detail": "deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql"
+    },
+    {
+      "id": "seed:synthetic-and-idempotent",
+      "ok": true,
+      "detail": "deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql"
+    },
+    {
+      "id": "seed-script:refuses-production",
+      "ok": true,
+      "detail": "deploy/03-platform/scripts/seed.sh"
+    },
+    {
+      "id": "deploy-runbook:honest-boundary",
+      "ok": true,
+      "detail": "docs/operations/deployment/data-platform-external-deploy-readiness.md"
+    },
+    {
+      "id": "deploy-runbook:hosting-target",
+      "ok": true,
+      "detail": "docs/operations/deployment/data-platform-external-deploy-readiness.md"
+    }
+  ]
+}

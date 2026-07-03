@@ -1,0 +1,477 @@
+{
+  "schema": "gtcx://fabric-os/demo-pack-check/v1",
+  "repo": "fabric-os",
+  "generatedAt": "2026-07-03T03:42:16.946Z",
+  "ok": true,
+  "score100": 100,
+  "index": "docs/operations/platform-services/external-demo-index.md",
+  "runbooks": [
+    "docs/operations/runbooks/fabric-control-plane-demo-pack.md",
+    "docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md",
+    "docs/operations/runbooks/fabric-replay-guard-demo-pack.md",
+    "docs/operations/runbooks/fabric-ussd-handler-demo-pack.md"
+  ],
+  "seed": "deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql",
+  "gates": [
+    {
+      "id": "index:present",
+      "ok": true,
+      "detail": "docs/operations/platform-services/external-demo-index.md"
+    },
+    {
+      "id": "index:matrix",
+      "ok": true,
+      "detail": "docs/operations/platform-services/external-demo-index.md"
+    },
+    {
+      "id": "index:links:docs/operations/runbooks/fabric-control-plane-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-control-plane-demo-pack.md"
+    },
+    {
+      "id": "index:links:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md"
+    },
+    {
+      "id": "index:links:docs/operations/runbooks/fabric-replay-guard-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-replay-guard-demo-pack.md"
+    },
+    {
+      "id": "index:links:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-ussd-handler-demo-pack.md"
+    },
+    {
+      "id": "runbook:present:docs/operations/runbooks/fabric-control-plane-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-control-plane-demo-pack.md"
+    },
+    {
+      "id": "runbook:demo-count:docs/operations/runbooks/fabric-control-plane-demo-pack.md",
+      "ok": true,
+      "detail": "3 demos"
+    },
+    {
+      "id": "runbook:wow:docs/operations/runbooks/fabric-control-plane-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-control-plane-demo-pack.md"
+    },
+    {
+      "id": "runbook:seed:docs/operations/runbooks/fabric-control-plane-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-control-plane-demo-pack.md"
+    },
+    {
+      "id": "runbook:honest-prereq:docs/operations/runbooks/fabric-control-plane-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-control-plane-demo-pack.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:platform/tools/control-plane/gtcx-ctl.mjs",
+      "ok": true,
+      "detail": "platform/tools/control-plane/gtcx-ctl.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:package.json",
+      "ok": true,
+      "detail": "package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:machine/spec/workflows/e2e-catalog.json",
+      "ok": true,
+      "detail": "machine/spec/workflows/e2e-catalog.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:machine/ux/jtbd/jtbd-fleet-health-witness.json",
+      "ok": true,
+      "detail": "machine/ux/jtbd/jtbd-fleet-health-witness.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:machine/product/prds/PRD-daass-operator-substrate.md",
+      "ok": true,
+      "detail": "machine/product/prds/PRD-daass-operator-substrate.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:package.json",
+      "ok": true,
+      "detail": "package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:platform/scripts/qasc-repo.mjs",
+      "ok": true,
+      "detail": "platform/scripts/qasc-repo.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:package.json",
+      "ok": true,
+      "detail": "package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:platform/scripts/ship-release.mjs",
+      "ok": true,
+      "detail": "platform/scripts/ship-release.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:platform/tools/scripts/cross-repo-health-probe.mjs",
+      "ok": true,
+      "detail": "platform/tools/scripts/cross-repo-health-probe.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json",
+      "ok": true,
+      "detail": "audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:docs/operations/daas/README.md",
+      "ok": true,
+      "detail": "docs/operations/daas/README.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:package.json",
+      "ok": true,
+      "detail": "package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:platform/scripts/staging/verify-markets-os-staging-chain.mjs",
+      "ok": true,
+      "detail": "platform/scripts/staging/verify-markets-os-staging-chain.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:docs/operations/coordination/outbound/README.md",
+      "ok": true,
+      "detail": "docs/operations/coordination/outbound/README.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:package.json",
+      "ok": true,
+      "detail": "package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:platform/tools/control-plane/gtcx-ctl.mjs",
+      "ok": true,
+      "detail": "platform/tools/control-plane/gtcx-ctl.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:platform/tools/control-plane/generate-release-evidence.mjs",
+      "ok": true,
+      "detail": "platform/tools/control-plane/generate-release-evidence.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:package.json",
+      "ok": true,
+      "detail": "package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-control-plane-demo-pack.md:platform/scripts/fabric-cutover-check.mjs",
+      "ok": true,
+      "detail": "platform/scripts/fabric-cutover-check.mjs"
+    },
+    {
+      "id": "runbook:present:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md"
+    },
+    {
+      "id": "runbook:demo-count:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md",
+      "ok": true,
+      "detail": "3 demos"
+    },
+    {
+      "id": "runbook:wow:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md"
+    },
+    {
+      "id": "runbook:seed:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md"
+    },
+    {
+      "id": "runbook:honest-prereq:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway-mcp/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway-mcp/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway/package.json",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway/package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway-mcp/package.json",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway-mcp/package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:machine/ux/jtbd/jtbd-security-evidence-path.json",
+      "ok": true,
+      "detail": "machine/ux/jtbd/jtbd-security-evidence-path.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:machine/product/prds/PRD-secas-stack-security.md",
+      "ok": true,
+      "detail": "machine/product/prds/PRD-secas-stack-security.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway-mcp/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway-mcp/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway-mcp/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway-mcp/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway-mcp/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway-mcp/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway/src/providers.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway/src/providers.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-compliance-gateway-demo-pack.md:platform/tools/compliance-gateway/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/compliance-gateway/src/server.mjs"
+    },
+    {
+      "id": "runbook:present:docs/operations/runbooks/fabric-replay-guard-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-replay-guard-demo-pack.md"
+    },
+    {
+      "id": "runbook:demo-count:docs/operations/runbooks/fabric-replay-guard-demo-pack.md",
+      "ok": true,
+      "detail": "3 demos"
+    },
+    {
+      "id": "runbook:wow:docs/operations/runbooks/fabric-replay-guard-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-replay-guard-demo-pack.md"
+    },
+    {
+      "id": "runbook:seed:docs/operations/runbooks/fabric-replay-guard-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-replay-guard-demo-pack.md"
+    },
+    {
+      "id": "runbook:honest-prereq:docs/operations/runbooks/fabric-replay-guard-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-replay-guard-demo-pack.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/package.json",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:machine/ux/jtbd/jtbd-fleet-health-witness.json",
+      "ok": true,
+      "detail": "machine/ux/jtbd/jtbd-fleet-health-witness.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:machine/product/prds/PRD-daass-operator-substrate.md",
+      "ok": true,
+      "detail": "machine/product/prds/PRD-daass-operator-substrate.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql",
+      "ok": true,
+      "detail": "deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/src/verifier.mjs",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/src/verifier.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/src/store/memory-nonce-store.mjs",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/src/store/memory-nonce-store.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql",
+      "ok": true,
+      "detail": "deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/tests/production-fail-closed.test.mjs",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/tests/production-fail-closed.test.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/src/runtime-policy.mjs",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/src/runtime-policy.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-replay-guard-demo-pack.md:platform/tools/replay-protection/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/replay-protection/src/server.mjs"
+    },
+    {
+      "id": "runbook:present:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-ussd-handler-demo-pack.md"
+    },
+    {
+      "id": "runbook:demo-count:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md",
+      "ok": true,
+      "detail": "3 demos"
+    },
+    {
+      "id": "runbook:wow:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-ussd-handler-demo-pack.md"
+    },
+    {
+      "id": "runbook:seed:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-ussd-handler-demo-pack.md"
+    },
+    {
+      "id": "runbook:honest-prereq:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md",
+      "ok": true,
+      "detail": "docs/operations/runbooks/fabric-ussd-handler-demo-pack.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/src/handler.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/src/handler.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/package.json",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/package.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:machine/ux/jtbd/jtbd-staging-substrate-ready.json",
+      "ok": true,
+      "detail": "machine/ux/jtbd/jtbd-staging-substrate-ready.json"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:machine/product/prds/PRD-daass-operator-substrate.md",
+      "ok": true,
+      "detail": "machine/product/prds/PRD-daass-operator-substrate.md"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/src/handler.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/src/handler.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/tests/server.integration.test.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/tests/server.integration.test.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/src/server.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/src/server.mjs"
+    },
+    {
+      "id": "cite:docs/operations/runbooks/fabric-ussd-handler-demo-pack.md:platform/tools/ussd-handler/tests/server.integration.test.mjs",
+      "ok": true,
+      "detail": "platform/tools/ussd-handler/tests/server.integration.test.mjs"
+    },
+    {
+      "id": "seed:present",
+      "ok": true,
+      "detail": "deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql"
+    },
+    {
+      "id": "seed:demo-grade",
+      "ok": true,
+      "detail": "deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql"
+    },
+    {
+      "id": "seed:not-production-claim",
+      "ok": true,
+      "detail": "deploy/migrations/seeds/demo/001_fabric_external_demo_replay_events.sql"
+    }
+  ]
+}

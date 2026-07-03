@@ -1,0 +1,22 @@
+{
+  "schema": "gtcx://fabric-os/terraform-apply-witness/v1",
+  "env": "staging",
+  "region": "af-south-1",
+  "account": "348389439381",
+  "generatedAt": "2026-07-03",
+  "stateBucket": "gtcx-terraform-state-staging",
+  "terraformVersion": "1.9.8",
+  "result": {
+    "added": 0,
+    "changed": 3,
+    "destroyed": 0
+  },
+  "changed": [
+    "module.database.aws_db_parameter_group.main",
+    "module.eks.aws_eks_node_group.main (config-only, no node cycling)",
+    "module.secrets.aws_lambda_function.secret_rotation"
+  ],
+  "cfProvider": "gtcx/staging/cloudflare-dns-api-token (AWS Secrets Manager)",
+  "identity": "root (gtcx-deploy scoped role not yet provisioned \u2014 flagged)",
+  "appliedBy": "agent, plan-reviewed (0 destroys), reconciled drift to declared config"
+}

@@ -520,7 +520,7 @@
       "title": "Lead baseline-os production AWS deploy through fabric managed lane",
       "type": "story",
       "priority": "P0",
-      "status": "in_progress",
+      "status": "blocked",
       "owner": "fabric-os",
       "sprint": "SPR-2026-07",
       "pipeline": "Product Backlog",
@@ -539,6 +539,8 @@
       "handoffRef": "../baseline-os/workstream/coordination/HANDOFF-FABRIC-OS-PROD-DEPLOY-2026-07-03.md",
       "hubItem": "fabric-os-1783087865427",
       "intakeSource": "baseline-os/workstream/coordination",
+      "blockedBy": ["Class A production apply via managed deploy lane / scoped CodeBuild executor"],
+      "witness": "audit/evidence/terraform-plan-production-latest.json",
       "productGoalId": "PG3",
       "goalId": "GOAL-FABRICS-OPS",
       "epicId": "INIT-GTCX-PRODUCTION-DEPLOY",
@@ -549,7 +551,7 @@
       "title": "Own markets-os deployment infrastructure residual gates",
       "type": "story",
       "priority": "P1",
-      "status": "pending",
+      "status": "in_progress",
       "owner": "fabric-os",
       "sprint": "SPR-2026-07",
       "pipeline": "Product Backlog",
@@ -570,10 +572,11 @@
       "handoffRef": "../markets-os/docs/operations/coordination/to-fabric-os-deploy-infra-ownership-2026-07-03.md",
       "handoffCommit": "markets-os 5dcb66af",
       "intakeSource": "markets-os/docs/operations/coordination",
+      "witness": "docs/operations/coordination/inbound/from-markets-os-deploy-infra-ownership-ack-2026-07-03.md",
       "productGoalId": "PG3",
       "goalId": "GOAL-FABRICS-OPS",
       "epicId": "INIT-GTCX-PRODUCTION-DEPLOY",
-      "auditNotes": "markets-os demo and staging rollout exposed fabric-owned infra issues: root credential usage instead of scoped gtcx-deploy role, operator-held BASELINE_MASTER_KEY path for production secrets, Terraform template defects, markets-staging pg_cron posture, hand-written secret drift, and missing infra static/cost scanners. markets-os keeps app-layer deploys; fabric-os owns platform remediation."
+      "auditNotes": "markets-os demo and staging rollout exposed fabric-owned infra issues: root credential usage instead of scoped gtcx-deploy role, operator-held BASELINE_MASTER_KEY path for production secrets, Terraform template defects, markets-staging pg_cron posture, hand-written secret drift, and missing infra static/cost scanners. fabric-os accepted the handoff, fixed template FIPS posture, updated DB PG16 default, made VPC subnet layout AZ-count-aware, and documented deploy/vault/secrets rules. Remaining work: provision gtcx-deploy/vault path, decide pg_cron posture, materialize A3 production secrets through the approved path, and add terraform static/cost checks."
     }
   ],
   "crossRepoRefs": [
@@ -597,10 +600,10 @@
     "protocol": "P57-product-delivery-compile",
     "at": "2026-06-27T12:40:49.620Z"
   },
-  "active": "P22-FAB-001",
+  "active": "P22-FAB-002",
   "execution": {
     "backlogClear": false,
-    "active": "P22-FAB-001",
+    "active": "P22-FAB-002",
     "openCount": 2,
     "totalCount": 31,
     "doneCount": 29,

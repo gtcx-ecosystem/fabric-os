@@ -32,9 +32,8 @@ Agents authenticate via the standard AWS credential chain. In precedence:
 git. Populate/verify locally:
 
 ```bash
-cd bridge-os
-pnpm agent:vault:verify            # confirm vault access
-pnpm agent:vault:populate          # inject provider creds into the local env
+pnpm --dir ../bridge-os agent:vault:verify            # confirm vault access
+pnpm --dir ../bridge-os agent:vault:populate          # inject provider creds into the local env
 ```
 
 Staging vs production keys are separated — see `bridge-os docs/operators/
@@ -78,7 +77,57 @@ plus create/update on the resources it manages (RDS, EKS, VPC, KMS, ALB,
 Route53, IAM for IRSA, CloudWatch). Prefer a scoped `gtcx-deploy` role over an
 admin key. Confirm the identity's permissions before a prod apply.
 
-## 4. Non-negotiable rules
+## 4. `gtcx-deploy` target posture
+
+The target deploy identity is `gtcx-deploy`. Until that role or the CodeBuild
+deploy executor is active, root workstation credentials are evidence of a
+bootstrap gap, not an acceptable steady-state deploy path.
+
+Required custody:
+
+- Runtime owner: fabric-os owns the IAM role, trust policy, permission boundary,
+  and CodeBuild executor policy.
+- Credential SoR: bridge-os Baseline vault stores only scoped deploy material,
+  never root keys.
+- Local agents: retrieve via `pnpm --dir ../bridge-os agent:vault:populate`,
+  then verify with `aws sts get-caller-identity`.
+- Production: apply through the CodeBuild deploy executor or an assumed
+  `gtcx-deploy` role. If the executor itself must be bootstrapped, scope that
+  bootstrap to the executor resources and write a separate witness.
+
+## 5. Production vault unlock posture
+
+Production-tier material such as markets-os A3 secrets must not be reconstructed
+from chat or copied from staging. Use one of these approved paths:
+
+- Preferred: operator runs the bridge-os vault unlock ceremony locally and
+  injects scoped production secrets into AWS Secrets Manager through fabric-os
+  automation.
+- CI path: CodeBuild executor receives only the named secret env refs needed for
+  the run, using `--secret-env` style wiring.
+- Not allowed: raw `BASELINE_MASTER_KEY` in shell history, docs, commits,
+  process logs, or agent chat.
+
+## 6. markets-os residual gates
+
+markets-os handed off platform items from the 2026-07-03 demo/staging rollout.
+fabric-os owns the infrastructure side; markets-os keeps app-layer deploys.
+
+Immediate rules:
+
+- App `DATABASE_URL` secrets must derive from RDS-managed master secrets or from
+  one explicit rotation owner. Hand-written URLs are drift-prone and caused the
+  stale staging password incident.
+- For markets staging, `pg_cron` posture is a fabric-owned database decision:
+  align `cron.database_name` to the application database before enabling
+  partition maintenance in `gtxmarkets`.
+- Terraform templates must be portable across non-US regions and smaller AZ
+  lists. Template/provider FIPS and VPC subnet count bugs are not app-owner
+  responsibilities.
+- Add `tflint`, `trivy`, and Infracost to the Terraform lane where the tools are
+  available in CI; until then, track the gap in the handoff ack.
+
+## 7. Non-negotiable rules
 
 - **No secrets in git** — vault or env only. Rotate any leaked key immediately.
 - **Verify-first** — `aws sts get-caller-identity` before every deploy session.
@@ -90,12 +139,12 @@ admin key. Confirm the identity's permissions before a prod apply.
 - **Production is release-gated** — a green assurance run (qasc/ship/BETSI)
   before any prod cut; roll forward, never break-then-fix prod.
 
-## 5. Pre-deploy checklist (paste to any agent)
+## 8. Pre-deploy checklist (paste to any agent)
 
 ```
 [ ] aws sts get-caller-identity  -> account 348389439381
 [ ] aws configure list           -> region af-south-1
-[ ] pnpm --dir bridge-os agent:vault:verify  (if using vault-sourced creds)
+[ ] pnpm --dir ../bridge-os agent:vault:verify  (if using vault-sourced creds)
 [ ] terraform init  (state bucket + lock table reachable)
 [ ] terraform plan  reviewed
 [ ] target env confirmed (staging vs production state bucket)
@@ -105,7 +154,3 @@ admin key. Confirm the identity's permissions before a prod apply.
 Done = the agent can `terraform plan/apply` and run `aws`/`kubectl` against the
 intended environment with verified identity, correct region, remote state, and
 no secrets on disk.
-
-```
-
-```

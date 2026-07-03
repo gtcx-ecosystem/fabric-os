@@ -58,23 +58,19 @@ locals {
     Principle   = "SOVEREIGN"
   })
 
+  subnet_count = length(var.availability_zones)
+
   # Calculate subnet CIDRs
   public_subnet_cidrs = [
-    cidrsubnet(var.cidr_block, 4, 0),
-    cidrsubnet(var.cidr_block, 4, 1),
-    cidrsubnet(var.cidr_block, 4, 2),
+    for index in range(local.subnet_count) : cidrsubnet(var.cidr_block, 4, index)
   ]
 
   private_subnet_cidrs = [
-    cidrsubnet(var.cidr_block, 4, 4),
-    cidrsubnet(var.cidr_block, 4, 5),
-    cidrsubnet(var.cidr_block, 4, 6),
+    for index in range(local.subnet_count) : cidrsubnet(var.cidr_block, 4, index + 4)
   ]
 
   database_subnet_cidrs = [
-    cidrsubnet(var.cidr_block, 4, 8),
-    cidrsubnet(var.cidr_block, 4, 9),
-    cidrsubnet(var.cidr_block, 4, 10),
+    for index in range(local.subnet_count) : cidrsubnet(var.cidr_block, 4, index + 8)
   ]
 }
 

@@ -72,6 +72,12 @@ variable "db_allocated_storage" {
   default     = 100
 }
 
+variable "db_engine_version" {
+  description = "PostgreSQL engine version"
+  type        = string
+  default     = "16.14"
+}
+
 variable "enable_multi_az" {
   description = "Enable Multi-AZ for high availability"
   type        = bool
@@ -90,7 +96,7 @@ variable "tags" {
 
 provider "aws" {
   region            = var.region
-  use_fips_endpoint = true
+  use_fips_endpoint = contains(["us-east-1", "us-east-2", "us-west-1", "us-west-2", "us-gov-west-1", "us-gov-east-1"], var.region)
 
   default_tags {
     tags = merge(var.tags, {
@@ -126,6 +132,7 @@ module "database" {
   subnet_ids              = module.vpc.database_subnet_ids
   instance_class          = var.db_instance_class
   allocated_storage       = var.db_allocated_storage
+  engine_version          = var.db_engine_version
   multi_az                = var.enable_multi_az
   backup_retention_period = 30
   deletion_protection     = true

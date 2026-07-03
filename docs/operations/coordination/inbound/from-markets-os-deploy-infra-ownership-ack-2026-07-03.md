@@ -1,0 +1,60 @@
+---
+title: 'Inbound ack - markets-os deployment infra ownership'
+status: in_progress
+date: 2026-07-03
+from_repo: markets-os
+to_repo: fabric-os
+owner: fabric-os
+priority: P1
+document_type: inbound-ack
+tags: [coordination, deployment, infrastructure, markets-os, terraform, secrets]
+---
+
+# Inbound ack - markets-os deployment infra ownership
+
+fabric-os accepts the markets-os deployment infrastructure handoff.
+
+## Source
+
+- Handoff: `../markets-os/docs/operations/coordination/to-fabric-os-deploy-infra-ownership-2026-07-03.md`
+- Handoff commit: `markets-os 5dcb66af`
+- Backlog story: `P22-FAB-002`
+
+## Ownership split
+
+- markets-os keeps app-layer deployables, images, schema migrations, seeds, and
+  launch-gate witnesses.
+- fabric-os owns deploy identity, Terraform templates/modules, RDS parameter
+  posture, production secret materialization, and infra static/cost checks.
+
+## Actions landed in fabric-os
+
+- `deploy/terraform/environments/template/main.tf`: FIPS endpoint use is now
+  region-aware instead of always true.
+- `deploy/terraform/environments/template/main.tf`: new `db_engine_version`
+  variable passes the selected PG version into the database module.
+- `deploy/terraform/modules/database/main.tf`: default PostgreSQL engine version
+  moved from retired `16.6` to `16.14`.
+- `deploy/terraform/modules/vpc/main.tf`: public/private/database subnet CIDRs
+  now follow the supplied availability-zone count instead of assuming exactly
+  three AZs.
+- `docs/operations/runbooks/agent-deploy-credentials.md`: captured the
+  `gtcx-deploy` target posture, production vault unlock posture, markets-os
+  `DATABASE_URL` hygiene, and `pg_cron` ownership rule.
+
+## Still open
+
+- Provision or confirm the `gtcx-deploy` least-privilege role and vault path.
+- Decide and apply the markets-staging `cron.database_name` posture for
+  `gtxmarkets` partition maintenance.
+- Materialize A3 production secrets through bridge-os vault ceremony or scoped
+  CodeBuild secret refs.
+- Add `tflint`, `trivy`, and Infracost to the Terraform CI lane where practical.
+
+## Definition of done
+
+- markets-os A3 production cut can run through fabric-os managed deploy identity.
+- No root credentials are needed for steady-state deploys.
+- App database URLs derive from RDS-managed truth or one rotation owner.
+- Terraform template/module checks catch region, engine-version, and subnet-count
+  regressions before environment rollout.

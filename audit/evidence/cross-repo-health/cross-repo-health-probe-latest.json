@@ -3,7 +3,7 @@
   "testType": "cross-repo-health-probe",
   "storyId": "S1-13",
   "laneSeparation": "GS-MATURITY-LANE-001",
-  "timestamp": "2026-07-03T00:27:04.510Z",
+  "timestamp": "2026-07-03T00:43:00.873Z",
   "environment": "staging",
   "engineeringHealth": {
     "overall": "FAIL",
@@ -24,7 +24,7 @@
       "error": null,
       "body": "<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n</body>\r\n</html>\r\n",
       "transport": "curl",
-      "latencyMs": 2249,
+      "latencyMs": 2384,
       "required": true
     },
     {
@@ -35,7 +35,7 @@
       "error": null,
       "body": "<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n</body>\r\n</html>\r\n",
       "transport": "fetch",
-      "latencyMs": 2647,
+      "latencyMs": 2218,
       "required": true
     },
     {
@@ -46,7 +46,7 @@
       "error": null,
       "body": "<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n</body>\r\n</html>\r\n",
       "transport": "fetch",
-      "latencyMs": 2439,
+      "latencyMs": 2111,
       "required": true
     },
     {
@@ -57,7 +57,7 @@
       "error": "Command failed: kubectl exec -n gtcx-staging deploy/compliance-gateway-staging -- wget -qO- http://127.0.0.1:8500/health\nerror: timed out waiting for the condition\n",
       "body": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n\n<title>gtcx.trade | 525: SSL handshake failed</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compa",
       "transport": "fetch",
-      "latencyMs": 69281,
+      "latencyMs": 66596,
       "required": false
     },
     {
@@ -67,8 +67,8 @@
       "status": 200,
       "error": null,
       "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>GTCX SIR Verifier — ExplorationOS</title>\n    <style>\n      :root {\n        color-scheme: light dark;\n        --bg: #0f172a;\n        --card: #1e293b;\n        --text: #f8fafc;\n        --muted: #94a3b8;\n        --ok: #22c55e;\n        --bad: #ef4444;\n        --warn: #f59e0b;\n      }\n      * {\n        box-sizing: border-box;\n      }\n      body {",
-      "transport": "fetch",
-      "latencyMs": 1232,
+      "transport": "curl",
+      "latencyMs": 2254,
       "required": false
     }
   ],

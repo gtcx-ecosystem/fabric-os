@@ -36,6 +36,7 @@ describe('deployment ops CLI guardrails', () => {
     assert.equal(witness.githubActionsCriticalPath, false);
     assert.equal(witness.environment, 'staging');
     assert.equal(witness.mode, 'plan');
+    assert.ok(witness.commands.some((command) => command.step === 'deploy-identity-check'));
     assert.ok(witness.commands.some((command) => command.step === 'terraform-static-cost-check'));
     assert.ok(witness.commands.some((command) => command.step === 'codebuild-module-init'));
     assert.ok(witness.commands.some((command) => command.step === 'codebuild-module-test'));
@@ -74,6 +75,38 @@ describe('deployment ops CLI guardrails', () => {
         (item) => item.name === 'GITHUB_ACTIONS_CRITICAL_PATH' && item.value === 'false'
       )
     );
+    assert.ok(
+      witness.payload.environmentVariablesOverride.some(
+        (item) =>
+          item.name === 'DEPLOY_IDENTITY_ROLE_PATTERN' &&
+          item.value.includes('gtcx-(staging|production)-deploy-executor')
+      )
+    );
+  });
+
+  it('deploy identity check accepts scoped deploy executor role fixtures', () => {
+    const result = runNode('platform/scripts/deploy-identity-check.mjs', [
+      '--fixture-arn=arn:aws:sts::123456789012:assumed-role/gtcx-staging-deploy-executor/session',
+      '--json',
+    ]);
+
+    assert.equal(result.status, 0, result.stderr);
+    const witness = parseJson(result.stdout);
+    assert.equal(witness.ok, true);
+    assert.equal(witness.identity.roleName, 'gtcx-staging-deploy-executor');
+  });
+
+  it('deploy identity check rejects account root fixtures', () => {
+    const result = runNode('platform/scripts/deploy-identity-check.mjs', [
+      '--fixture-arn=arn:aws:iam::123456789012:root',
+      '--json',
+    ]);
+
+    assert.notEqual(result.status, 0);
+    const witness = parseJson(result.stdout);
+    assert.equal(witness.ok, false);
+    assert.equal(witness.identity.isRoot, true);
+    assert.match(witness.identity.reason, /root is forbidden/);
   });
 
   it('codebuild start wrapper supports Secrets Manager environment overrides', () => {

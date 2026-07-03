@@ -14,6 +14,7 @@ executor while the billing lock is unresolved.
 
 ```bash
 pnpm deployment:ops:test
+pnpm deployment:identity:check -- --json
 pnpm terraform:lane:check -- --environment=staging --json
 pnpm deployment:codebuild:runner -- --environment=staging --mode=plan --write
 pnpm deployment:codebuild:start -- --environment=staging --mode=plan --write
@@ -32,6 +33,11 @@ declared by the root `packageManager` field.
 
 Use `--execute` only in a credentialed session. `terraform-apply`, and
 production `argocd-sync`, require `--class-a-ref=<artifact>`.
+
+The runner executes `deployment:identity:check` first. Account root is rejected;
+accepted callers are the scoped `gtcx-deploy`, `gtcx-<env>-deploy-executor`, or
+`gtcx-<env>-shared-deploy` roles unless `DEPLOY_IDENTITY_ROLE_PATTERN` is
+overridden by a reviewed deploy artifact.
 
 ### Secret environment variables
 
@@ -53,6 +59,7 @@ The runner writes redacted evidence to:
 
 - `audit/evidence/codebuild-deploy-runner-latest.json`
 - `audit/evidence/codebuild-deploy-start-latest.json`
+- `audit/evidence/deploy-identity-check-latest.json`
 - `audit/evidence/terraform-static-cost-check-latest.json`
 
 WORM evidence writes require the CodeBuild role permissions declared in

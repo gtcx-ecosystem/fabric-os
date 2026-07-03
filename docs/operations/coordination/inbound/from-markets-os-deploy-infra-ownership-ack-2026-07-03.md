@@ -46,6 +46,11 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
   and Infracost checks when the tools are present.
 - `platform/scripts/codebuild-deploy-runner.mjs`: wired the Terraform static/cost
   lane into CodeBuild plan/apply execution before Terraform plan.
+- `platform/scripts/deploy-identity-check.mjs`: added a deploy identity guard
+  that rejects account root and accepts scoped `gtcx-deploy`,
+  `gtcx-<env>-deploy-executor`, or `gtcx-<env>-shared-deploy` roles.
+- `platform/scripts/codebuild-deploy-runner.mjs`: runs the deploy identity guard
+  first so root credentials cannot silently execute the managed deploy lane.
 
 ## Still open
 
@@ -62,6 +67,7 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
 
 - markets-os A3 production cut can run through fabric-os managed deploy identity.
 - No root credentials are needed for steady-state deploys.
+- Managed deploy execution fails fast if account root is the active caller.
 - App database URLs derive from RDS-managed truth or one rotation owner.
 - Terraform template/module checks catch region, engine-version, and subnet-count
   regressions before environment rollout.

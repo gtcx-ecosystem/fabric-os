@@ -153,6 +153,10 @@ function buildCommands({ environment, mode, region, clusterName, appName, planPa
   const argocdCommand = process.env.ARGOCD_BINARY ?? 'argocd';
   const commands = [];
 
+  add(commands, 'deploy-identity-check', 'node', [
+    'platform/scripts/deploy-identity-check.mjs',
+    '--write',
+  ]);
   add(commands, 'operations-check', 'pnpm', ['operations:check']);
   add(commands, 'github-actions-cost-controls', 'pnpm', ['gha:cost-controls:check']);
   add(commands, 'deployment-contract', 'pnpm', ['deployment:ops:contract:check']);

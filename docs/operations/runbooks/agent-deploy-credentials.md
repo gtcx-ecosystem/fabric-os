@@ -94,6 +94,10 @@ Required custody:
 - Production: apply through the CodeBuild deploy executor or an assumed
   `gtcx-deploy` role. If the executor itself must be bootstrapped, scope that
   bootstrap to the executor resources and write a separate witness.
+- Deploy guard: `pnpm deployment:identity:check -- --json` must pass before
+  live deploy execution. Account root fails; scoped `gtcx-deploy`,
+  `gtcx-<env>-deploy-executor`, and `gtcx-<env>-shared-deploy` roles pass by
+  default.
 
 ## 5. Production vault unlock posture
 
@@ -144,6 +148,7 @@ Immediate rules:
 
 ```
 [ ] aws sts get-caller-identity  -> account 348389439381
+[ ] pnpm deployment:identity:check -- --json
 [ ] aws configure list           -> region af-south-1
 [ ] pnpm --dir ../bridge-os agent:vault:verify  (if using vault-sourced creds)
 [ ] pnpm terraform:lane:check -- --environment=<env>

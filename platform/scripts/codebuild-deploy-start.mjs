@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const CONTRACT_PATH = 'machine/spec/deployment-ops-contract.json';
 const OUT = join(ROOT, 'audit/evidence/codebuild-deploy-start-latest.json');
+const DEFAULT_ROLE_PATTERN =
+  '^(gtcx-deploy|gtcx-(staging|production)-deploy-executor|gtcx-(staging|production)-shared-deploy)$';
 
 function parseArgs(argv) {
   const args = {
@@ -108,6 +110,7 @@ function buildPayload(args, contract) {
     DEPLOY_MODE: mode,
     DEPLOY_ENVIRONMENT: environment,
     DEPLOYMENT_OPS_CONTRACT: CONTRACT_PATH,
+    DEPLOY_IDENTITY_ROLE_PATTERN: process.env.DEPLOY_IDENTITY_ROLE_PATTERN ?? DEFAULT_ROLE_PATTERN,
     GITHUB_ACTIONS_CRITICAL_PATH: 'false',
     CLASS_A_REF: args.classARef ?? '',
     GIT_COMMIT: args.commit ?? '',

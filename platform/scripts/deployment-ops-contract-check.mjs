@@ -57,6 +57,7 @@ const requiredFiles = [
   'deploy/terraform/modules/argocd/outputs.tf',
   'deploy/terraform/modules/argocd/argocd.tftest.hcl',
   'deploy/codebuild/deploy-buildspec.yml',
+  'platform/scripts/deploy-identity-check.mjs',
   'platform/scripts/codebuild-deploy-start.mjs',
   'platform/scripts/codebuild-deploy-runner.mjs',
   'platform/scripts/deployment-fleet-matrix.mjs',
@@ -81,6 +82,7 @@ const devopsDoc = readText('docs/operations/platform-services/devops-as-a-servic
 const finopsDoc = readText('docs/operations/runbooks/finops-as-a-service.md');
 const awsOptimizationExportScript = readText('platform/scripts/cost/aws-cost-optimization-export.mjs');
 const codebuildReadme = readText('deploy/codebuild/README.md');
+const deployIdentityCheckScript = readText('platform/scripts/deploy-identity-check.mjs');
 const codebuildModule = readText('deploy/terraform/modules/codebuild-deploy-executor/main.tf');
 const argocdModule = readText('deploy/terraform/modules/argocd/main.tf');
 const stagingTerraform = readText('deploy/terraform/environments/staging/main.tf');
@@ -164,9 +166,13 @@ gate(
 );
 gate('codebuild-start:script', /codebuild[\s\S]*start-build/.test(codebuildStartScript) && /--execute/.test(codebuildStartScript), 'start-build wrapper');
 gate('codebuild-start:class-a-ref', /Class A reference required for terraform-apply and production argocd-sync/.test(codebuildStartScript), 'Class A guard');
+gate('codebuild-start:identity-pattern', /DEPLOY_IDENTITY_ROLE_PATTERN/.test(codebuildStartScript), 'deploy identity pattern');
 gate('codebuild-start:package-script', packageJson.scripts?.['deployment:codebuild:start'] === 'node platform/scripts/codebuild-deploy-start.mjs', packageJson.scripts?.['deployment:codebuild:start']);
+gate('deploy-identity:script', /deploy-identity-check\/v1/.test(deployIdentityCheckScript) && /account root is forbidden/.test(deployIdentityCheckScript), 'deploy identity guard');
+gate('deploy-identity:package-script', packageJson.scripts?.['deployment:identity:check'] === 'node platform/scripts/deploy-identity-check.mjs', packageJson.scripts?.['deployment:identity:check']);
 gate('codebuild-runner:script', /DEPLOY_MODE/.test(codebuildRunnerScript) && /codebuild-deploy-runner\/v1/.test(codebuildRunnerScript), 'runner evidence');
 gate('codebuild-runner:class-a-ref', /Class A reference required for terraform-apply and production argocd-sync/.test(codebuildRunnerScript), 'runner Class A guard');
+gate('codebuild-runner:deploy-identity-check', /deploy-identity-check/.test(codebuildRunnerScript), 'runner deploy identity check');
 gate('codebuild-runner:plan-show', /terraform-plan-show[\s\S]*show[\s\S]*-no-color/.test(codebuildRunnerScript), 'saved-plan evidence');
 gate('codebuild-runner:plan-summary', /terraform-plan-summary[\s\S]*show[\s\S]*-json/.test(codebuildRunnerScript) && /resource_changes/.test(codebuildRunnerScript) && /changeCount/.test(codebuildRunnerScript) && /changedPaths/.test(codebuildRunnerScript), 'value-free resource action evidence');
 gate('codebuild-runner:plan-summary-buffer', /maxBuffer:\s*64\s*\*\s*1024\s*\*\s*1024/.test(codebuildRunnerScript), 'Terraform plan JSON buffer');

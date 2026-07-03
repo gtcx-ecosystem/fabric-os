@@ -64,6 +64,8 @@
     "deployment:codebuild:start:write": "node platform/scripts/codebuild-deploy-start.mjs --write",
     "deployment:codebuild:runner": "node platform/scripts/codebuild-deploy-runner.mjs",
     "deployment:codebuild:runner:write": "node platform/scripts/codebuild-deploy-runner.mjs --write",
+    "deployment:identity:check": "node platform/scripts/deploy-identity-check.mjs",
+    "deployment:identity:check:write": "node platform/scripts/deploy-identity-check.mjs --write",
     "terraform:lane:check": "node platform/scripts/terraform-static-cost-check.mjs",
     "terraform:lane:check:write": "node platform/scripts/terraform-static-cost-check.mjs --write",
     "ci:npm-token:readiness": "node platform/scripts/ci-npm-token-readiness.mjs",

@@ -1,7 +1,7 @@
 {
   "$schema": "gtcx://fabric-os/deployment-ops-contract-check/v1",
   "version": "1.0.0",
-  "updated": "2026-06-30T04:43:26.947Z",
+  "updated": "2026-07-03T15:17:13.566Z",
   "repo": "fabric-os",
   "ok": true,
   "gates": [
@@ -9,6 +9,11 @@
       "id": "file:machine/spec/deployment-ops-contract.json",
       "ok": true,
       "detail": "machine/spec/deployment-ops-contract.json"
+    },
+    {
+      "id": "file:machine/spec/deployment-fleet-matrix.json",
+      "ok": true,
+      "detail": "machine/spec/deployment-fleet-matrix.json"
     },
     {
       "id": "file:operations/deployment-profile.json",
@@ -24,6 +29,11 @@
       "id": "file:machine/spec/mlops-bridge-contract.json",
       "ok": true,
       "detail": "machine/spec/mlops-bridge-contract.json"
+    },
+    {
+      "id": "file:machine/spec/retained-resource-identifiers.json",
+      "ok": true,
+      "detail": "machine/spec/retained-resource-identifiers.json"
     },
     {
       "id": "file:machine/spec/finops-as-a-service.json",
@@ -54,6 +64,11 @@
       "id": "file:docs/operations/deployment/github-billing-independent-deploy-handoff-2026-06-30.md",
       "ok": true,
       "detail": "docs/operations/deployment/github-billing-independent-deploy-handoff-2026-06-30.md"
+    },
+    {
+      "id": "file:docs/operations/deployment/fleet-deployment-matrix-2026-06-30.md",
+      "ok": true,
+      "detail": "docs/operations/deployment/fleet-deployment-matrix-2026-06-30.md"
     },
     {
       "id": "file:docs/operations/platform-services/devops-as-a-service.md",
@@ -91,9 +106,9 @@
       "detail": "deploy/terraform/modules/codebuild-deploy-executor/outputs.tf"
     },
     {
-      "id": "file:deploy/terraform/modules/codebuild-deploy-executor/codebuild-deploy-executor.tftest.hcl",
+      "id": "file:deploy/terraform/modules/codebuild-deploy-executor/tests/codebuild-deploy-executor.tftest.hcl",
       "ok": true,
-      "detail": "deploy/terraform/modules/codebuild-deploy-executor/codebuild-deploy-executor.tftest.hcl"
+      "detail": "deploy/terraform/modules/codebuild-deploy-executor/tests/codebuild-deploy-executor.tftest.hcl"
     },
     {
       "id": "file:deploy/terraform/modules/argocd/main.tf",
@@ -121,6 +136,11 @@
       "detail": "deploy/codebuild/deploy-buildspec.yml"
     },
     {
+      "id": "file:platform/scripts/deploy-identity-check.mjs",
+      "ok": true,
+      "detail": "platform/scripts/deploy-identity-check.mjs"
+    },
+    {
       "id": "file:platform/scripts/codebuild-deploy-start.mjs",
       "ok": true,
       "detail": "platform/scripts/codebuild-deploy-start.mjs"
@@ -131,9 +151,19 @@
       "detail": "platform/scripts/codebuild-deploy-runner.mjs"
     },
     {
+      "id": "file:platform/scripts/deployment-fleet-matrix.mjs",
+      "ok": true,
+      "detail": "platform/scripts/deployment-fleet-matrix.mjs"
+    },
+    {
       "id": "file:platform/scripts/tests/deployment-ops-cli.test.mjs",
       "ok": true,
       "detail": "platform/scripts/tests/deployment-ops-cli.test.mjs"
+    },
+    {
+      "id": "file:platform/scripts/tests/deployment-fleet-matrix.test.mjs",
+      "ok": true,
+      "detail": "platform/scripts/tests/deployment-fleet-matrix.test.mjs"
     },
     {
       "id": "contract:status-current",
@@ -214,6 +244,31 @@
       "id": "contract:ai-readiness-rule",
       "ok": true,
       "detail": "Do not claim AI cost-router readiness until the live pod can import baselineos/cost-router."
+    },
+    {
+      "id": "contract:retained-identifiers-ref",
+      "ok": true,
+      "detail": "machine/spec/retained-resource-identifiers.json"
+    },
+    {
+      "id": "retained-identifiers:source-owners",
+      "ok": true,
+      "detail": "{\"intelligenceBridge\":\"bridge-os\",\"infrastructure\":\"fabric-os\"}"
+    },
+    {
+      "id": "retained-identifiers:gtcx-intelligence-rule",
+      "ok": true,
+      "detail": "[{\"pattern\":\"gtcx-intelligence-*\",\"meaning\":\"Retained ECR/Kubernetes/Terraform/Grafana resource identifier for intelligence bridge runtime artifacts.\",\"notMeaning\":\"Do not checkout, route work to, or assign ownership to a standalone gtcx-intelligence repo.\",\"sourceOwner\":\"bridge-os\",\"runtimeOwner\":\"fabric-os deploy substrate\"},{\"pattern\":\"gtcx-infrastructure\",\"meaning\":\"Legacy fabric-os alias allowed only in immutable historical evidence and cutover validation.\",\"notMeaning\":\"Do not use as an active repo, owner, checkout path, or new documentation target.\",\"sourceOwner\":\"fabric-os\",\"runtimeOwner\":\"fabric-os\"}]"
+    },
+    {
+      "id": "retained-identifiers:gtcx-infrastructure-rule",
+      "ok": true,
+      "detail": "[{\"pattern\":\"gtcx-intelligence-*\",\"meaning\":\"Retained ECR/Kubernetes/Terraform/Grafana resource identifier for intelligence bridge runtime artifacts.\",\"notMeaning\":\"Do not checkout, route work to, or assign ownership to a standalone gtcx-intelligence repo.\",\"sourceOwner\":\"bridge-os\",\"runtimeOwner\":\"fabric-os deploy substrate\"},{\"pattern\":\"gtcx-infrastructure\",\"meaning\":\"Legacy fabric-os alias allowed only in immutable historical evidence and cutover validation.\",\"notMeaning\":\"Do not use as an active repo, owner, checkout path, or new documentation target.\",\"sourceOwner\":\"fabric-os\",\"runtimeOwner\":\"fabric-os\"}]"
+    },
+    {
+      "id": "retained-identifiers:forbidden-active-surfaces",
+      "ok": true,
+      "detail": "[\"source repository checkout\",\"agent owner routing\",\"new roadmap ownership\",\"new runbook cwd paths\",\"new handoff target repo\"]"
     },
     {
       "id": "contract:agent-docs",
@@ -341,6 +396,11 @@
       "detail": "evidence KMS writes"
     },
     {
+      "id": "terraform:codebuild-scoped-mutations",
+      "ok": true,
+      "detail": "Terraform mutation actions"
+    },
+    {
       "id": "codebuild-start:script",
       "ok": true,
       "detail": "start-build wrapper"
@@ -351,9 +411,24 @@
       "detail": "Class A guard"
     },
     {
+      "id": "codebuild-start:identity-pattern",
+      "ok": true,
+      "detail": "deploy identity pattern"
+    },
+    {
       "id": "codebuild-start:package-script",
       "ok": true,
       "detail": "node platform/scripts/codebuild-deploy-start.mjs"
+    },
+    {
+      "id": "deploy-identity:script",
+      "ok": true,
+      "detail": "deploy identity guard"
+    },
+    {
+      "id": "deploy-identity:package-script",
+      "ok": true,
+      "detail": "node platform/scripts/deploy-identity-check.mjs"
     },
     {
       "id": "codebuild-runner:script",
@@ -364,6 +439,36 @@
       "id": "codebuild-runner:class-a-ref",
       "ok": true,
       "detail": "runner Class A guard"
+    },
+    {
+      "id": "codebuild-runner:deploy-identity-check",
+      "ok": true,
+      "detail": "runner deploy identity check"
+    },
+    {
+      "id": "codebuild-runner:plan-show",
+      "ok": true,
+      "detail": "saved-plan evidence"
+    },
+    {
+      "id": "codebuild-runner:plan-summary",
+      "ok": true,
+      "detail": "value-free resource action evidence"
+    },
+    {
+      "id": "codebuild-runner:plan-summary-buffer",
+      "ok": true,
+      "detail": "Terraform plan JSON buffer"
+    },
+    {
+      "id": "codebuild-runner:head-tail-truncation",
+      "ok": true,
+      "detail": "preserve command summary"
+    },
+    {
+      "id": "codebuild-runner:module-test",
+      "ok": true,
+      "detail": "CodeBuild module Terraform test"
     },
     {
       "id": "codebuild-runner:package-script",
@@ -381,6 +486,21 @@
       "detail": "buildspec evidence artifact"
     },
     {
+      "id": "codebuild-buildspec:node-runtime",
+      "ok": true,
+      "detail": "Node.js 22"
+    },
+    {
+      "id": "codebuild-buildspec:package-manager",
+      "ok": true,
+      "detail": "pnpm@9.15.0"
+    },
+    {
+      "id": "codebuild-buildspec:terraform-version",
+      "ok": true,
+      "detail": "Terraform 1.15.7"
+    },
+    {
       "id": "codebuild-readme:github-not-executor",
       "ok": true,
       "detail": "CodeBuild README"
@@ -393,7 +513,22 @@
     {
       "id": "deployment-ops:test-script",
       "ok": true,
-      "detail": "node --test platform/scripts/tests/deployment-ops-cli.test.mjs"
+      "detail": "node --test platform/scripts/tests/deployment-ops-cli.test.mjs platform/scripts/tests/deployment-fleet-matrix.test.mjs"
+    },
+    {
+      "id": "deployment-fleet:script",
+      "ok": true,
+      "detail": "node platform/scripts/deployment-fleet-matrix.mjs"
+    },
+    {
+      "id": "deployment-fleet:write-script",
+      "ok": true,
+      "detail": "node platform/scripts/deployment-fleet-matrix.mjs --write"
+    },
+    {
+      "id": "deployment-fleet:strict-script",
+      "ok": true,
+      "detail": "node platform/scripts/deployment-fleet-matrix.mjs --strict"
     },
     {
       "id": "deployment-ops:test-coverage",
@@ -468,7 +603,7 @@
     {
       "id": "mlops:forbidden-owners",
       "ok": true,
-      "detail": "[\"bridge-os\",\"gtcx-os\",\"gtcx-intelligence\",\"gtcx-os/platform/intelligence\"]"
+      "detail": "[\"bridge-os\",\"gtcx-os\",\"archived-intelligence-repo\",\"fabric-os\"]"
     },
     {
       "id": "fabric-contract:deployment-domain",

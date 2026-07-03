@@ -37,7 +37,9 @@ variable "allocated_storage" {
 variable "engine_version" {
   description = "PostgreSQL engine version"
   type        = string
-  default     = "16.6"
+  # 16.6 was retired by AWS; prod/template inherit this default. 16.14 is
+  # available in af-south-1 (prod region) and validated by the demo env.
+  default = "16.14"
 }
 
 variable "shared_preload_libraries" {

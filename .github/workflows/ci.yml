@@ -303,7 +303,7 @@ jobs:
         run: |
           for module in deploy/terraform/modules/*/; do
             echo "Linting $module..."
-            tflint --chdir="$module" --minimum-failure-severity=error || true
+            tflint --chdir="$module" --minimum-failure-severity=error
           done
 
       - name: IaC security scan (Trivy config)
@@ -312,8 +312,21 @@ jobs:
           scan-type: 'config'
           scan-ref: 'deploy/terraform/'
           severity: 'CRITICAL,HIGH'
-          exit-code: '0'
+          exit-code: '1'
           format: 'table'
+
+      # Cost visibility per PR (replaces hand-written cost comments). Informational.
+      - name: Infracost setup
+        uses: infracost/actions/setup@v3
+        with:
+          api-key: ${{ secrets.INFRACOST_API_KEY }}
+      - name: Infracost breakdown (production)
+        run: |
+          if [ -n "${{ secrets.INFRACOST_API_KEY }}" ]; then
+            infracost breakdown --path deploy/terraform/environments/production --format table
+          else
+            echo "INFRACOST_API_KEY not set — skipping cost estimate"
+          fi
 
       - name: Terraform validate — VPC module
         run: |

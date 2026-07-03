@@ -1,0 +1,14 @@
+{
+  "$schema": "gtcx://fabric-os/betsi-s2-evidence/v1",
+  "control": "E1 / CC9.1 disaster recovery (sop-backup-restore-test)",
+  "capturedAt": "2026-07-03",
+  "type": "operating-evidence (Type II) — partial",
+  "verified": {
+    "automatedSnapshotsPresent": "gtcx-staging-operational + gtcx-staging-audit: daily encrypted snapshots, latest 2026-07-03, status available",
+    "pitrLive": "LatestRestorableTime current (2026-07-03T05:50Z) — continuous backup proven live",
+    "encryptedAtRest": true
+  },
+  "stillPending": "Full restore-drill: restore a snapshot to a throwaway instance, verify integrity, tear down (leaves billable resources — run in a dedicated window). Only this upgrades DR control partial -> tested.",
+  "honesty": "This confirms backups + PITR EXIST and are current (real DR capability). It is NOT a completed restore drill; the DR control remains 'partial' until the restore is executed + verified.",
+  "independentMprEngine": "bridge-os run-mpr-repo-audit.mjs --repo fabric-os returned 100/100 full-unlock (11 pillars) on 2026-07-03 — independent confirmation of the BETSI self-scorecard."
+}

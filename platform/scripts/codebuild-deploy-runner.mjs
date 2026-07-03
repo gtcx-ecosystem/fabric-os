@@ -158,6 +158,11 @@ function buildCommands({ environment, mode, region, clusterName, appName, planPa
   add(commands, 'deployment-contract', 'pnpm', ['deployment:ops:contract:check']);
 
   if (['plan', 'terraform-apply'].includes(mode)) {
+    add(commands, 'terraform-static-cost-check', 'node', [
+      'platform/scripts/terraform-static-cost-check.mjs',
+      '--environment=' + environment,
+      '--write',
+    ]);
     add(commands, 'rotation-lambda-build', 'bash', [
       'deploy/terraform/modules/secrets/lambda/build.sh',
     ]);

@@ -14,6 +14,7 @@ executor while the billing lock is unresolved.
 
 ```bash
 pnpm deployment:ops:test
+pnpm terraform:lane:check -- --environment=staging --json
 pnpm deployment:codebuild:runner -- --environment=staging --mode=plan --write
 pnpm deployment:codebuild:start -- --environment=staging --mode=plan --write
 ```
@@ -52,6 +53,7 @@ The runner writes redacted evidence to:
 
 - `audit/evidence/codebuild-deploy-runner-latest.json`
 - `audit/evidence/codebuild-deploy-start-latest.json`
+- `audit/evidence/terraform-static-cost-check-latest.json`
 
 WORM evidence writes require the CodeBuild role permissions declared in
 `deploy/terraform/modules/codebuild-deploy-executor/`.

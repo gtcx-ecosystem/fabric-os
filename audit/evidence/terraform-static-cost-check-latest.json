@@ -1,0 +1,85 @@
+{
+  "$schema": "gtcx://fabric-os/terraform-static-cost-check/v1",
+  "repo": "fabric-os",
+  "generatedAt": "2026-07-03T14:34:32.661Z",
+  "environment": "staging",
+  "ok": true,
+  "requiredSteps": ["terraform-fmt-check", "terraform-init-backend-false", "terraform-validate"],
+  "optionalSteps": ["tflint", "trivy-config", "infracost-breakdown"],
+  "steps": [
+    {
+      "id": "terraform-fmt-check",
+      "command": ["/Users/amanianai/.local/bin/terraform", "fmt", "-check", "-recursive", "."],
+      "cwd": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os/deploy/terraform/environments/staging",
+      "optional": false,
+      "skipped": false,
+      "skipReason": null,
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "signal": null
+    },
+    {
+      "id": "terraform-init-backend-false",
+      "command": [
+        "/Users/amanianai/.local/bin/terraform",
+        "init",
+        "-backend=false",
+        "-input=false"
+      ],
+      "cwd": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os/deploy/terraform/environments/staging",
+      "optional": false,
+      "skipped": false,
+      "skipReason": null,
+      "status": 0,
+      "stdout": "\u001b[0m\u001b[1mInitializing modules...\u001b[0m\n\u001b[0m\u001b[1mInitializing provider plugins...\u001b[0m\n- Reusing previous version of gavinbunney/kubectl from the dependency lock file\n- Reusing previous version of cloudflare/cloudflare from the dependency lock file\n- Reusing previous version of hashicorp/aws from the dependency lock file\n- Reusing previous version of hashicorp/helm from the dependency lock file\n- Reusing previous version of hashicorp/kubernetes from the dependency lock file\n- Reusing previous version of hashicorp/vault from the dependency lock file\n- Reusing previous version of hashicorp/tls from the dependency lock file\n- Using previously-installed hashicorp/aws v5.100.0\n- Using previously-installed hashicorp/helm v2.17.0\n- Using previously-installed hashicorp/kubernetes v2.38.0\n- Using previously-installed hashicorp/vault v4.8.0\n- Using previously-installed hashicorp/tls v4.3.0\n- Using previously-installed gavinbunney/kubectl v1.19.0\n- Using previously-installed cloudflare/cloudflare v4.52.8\n\n\u001b[0m\u001b[1m\u001b[32mTerraform has been successfully initialized!\u001b[0m\u001b[32m\u001b[0m\n\u001b[0m\u001b[32m\nYou may now begin working with Terraform. Try running \"terraform plan\" to see\nany changes that are required for your infrastructure. All Terraform commands\nshould now work.\n\nIf you ever set or change modules or backend configuration for Terraform,\nrerun this command to reinitialize your working directory. If you forget, other\ncommands will detect it and remind you to do so if necessary.\u001b[0m\n",
+      "stderr": "",
+      "signal": null
+    },
+    {
+      "id": "terraform-validate",
+      "command": ["/Users/amanianai/.local/bin/terraform", "validate"],
+      "cwd": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os/deploy/terraform/environments/staging",
+      "optional": false,
+      "skipped": false,
+      "skipReason": null,
+      "status": 0,
+      "stdout": "\u001b[32m\u001b[1mSuccess!\u001b[0m The configuration is valid.\n\u001b[0m\n",
+      "stderr": "",
+      "signal": null
+    },
+    {
+      "id": "tflint",
+      "command": [],
+      "cwd": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os",
+      "optional": true,
+      "skipped": true,
+      "skipReason": "tflint not installed",
+      "status": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "trivy-config",
+      "command": [],
+      "cwd": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os",
+      "optional": true,
+      "skipped": true,
+      "skipReason": "trivy not installed",
+      "status": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "id": "infracost-breakdown",
+      "command": [],
+      "cwd": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os",
+      "optional": true,
+      "skipped": true,
+      "skipReason": "infracost not installed",
+      "status": null,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

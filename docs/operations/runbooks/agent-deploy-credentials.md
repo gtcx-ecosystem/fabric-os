@@ -124,8 +124,9 @@ Immediate rules:
 - Terraform templates must be portable across non-US regions and smaller AZ
   lists. Template/provider FIPS and VPC subnet count bugs are not app-owner
   responsibilities.
-- Add `tflint`, `trivy`, and Infracost to the Terraform lane where the tools are
-  available in CI; until then, track the gap in the handoff ack.
+- Run `pnpm terraform:lane:check -- --environment=<env>` before CodeBuild
+  deploy plans. It performs required Terraform fmt/init/validate checks and
+  runs `tflint`, `trivy`, and Infracost when those tools/API keys are available.
 
 ## 7. Non-negotiable rules
 
@@ -145,6 +146,7 @@ Immediate rules:
 [ ] aws sts get-caller-identity  -> account 348389439381
 [ ] aws configure list           -> region af-south-1
 [ ] pnpm --dir ../bridge-os agent:vault:verify  (if using vault-sourced creds)
+[ ] pnpm terraform:lane:check -- --environment=<env>
 [ ] terraform init  (state bucket + lock table reachable)
 [ ] terraform plan  reviewed
 [ ] target env confirmed (staging vs production state bucket)

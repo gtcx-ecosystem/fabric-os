@@ -41,6 +41,11 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
 - `docs/operations/runbooks/agent-deploy-credentials.md`: captured the
   `gtcx-deploy` target posture, production vault unlock posture, markets-os
   `DATABASE_URL` hygiene, and `pg_cron` ownership rule.
+- `platform/scripts/terraform-static-cost-check.mjs`: added a Terraform lane
+  witness that runs required fmt/init/validate and optional `tflint`, `trivy`,
+  and Infracost checks when the tools are present.
+- `platform/scripts/codebuild-deploy-runner.mjs`: wired the Terraform static/cost
+  lane into CodeBuild plan/apply execution before Terraform plan.
 
 ## Still open
 
@@ -49,7 +54,9 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
   `gtxmarkets` partition maintenance.
 - Materialize A3 production secrets through bridge-os vault ceremony or scoped
   CodeBuild secret refs.
-- Add `tflint`, `trivy`, and Infracost to the Terraform CI lane where practical.
+- Install/configure optional `tflint`, `trivy`, and Infracost tools/API key in
+  CodeBuild so the newly wired Terraform lane runs them instead of recording
+  explicit skips.
 
 ## Definition of done
 

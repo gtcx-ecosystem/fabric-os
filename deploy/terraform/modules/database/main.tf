@@ -40,6 +40,12 @@ variable "engine_version" {
   default     = "16.6"
 }
 
+variable "shared_preload_libraries" {
+  description = "Comma-separated shared_preload_libraries (pg_cron enables pg_partman scheduling for time-series partition maintenance; pgvector needs no preload)"
+  type        = string
+  default     = "pg_stat_statements,pg_cron"
+}
+
 variable "multi_az" {
   description = "Enable Multi-AZ deployment"
   type        = bool
@@ -159,7 +165,14 @@ resource "aws_db_parameter_group" "main" {
   # Performance parameters — static, requires DB reboot to take effect
   parameter {
     name         = "shared_preload_libraries"
-    value        = "pg_stat_statements"
+    value        = var.shared_preload_libraries
+    apply_method = "pending-reboot"
+  }
+
+  # pg_cron target database (partition maintenance scheduling for time-series)
+  parameter {
+    name         = "cron.database_name"
+    value        = "gtcx_${replace(var.environment, "-", "_")}"
     apply_method = "pending-reboot"
   }
 

@@ -5,6 +5,12 @@ env:
     DEPLOY_MODE: plan
     DEPLOY_ENVIRONMENT: staging
     DEPLOY_EVIDENCE_PATH: audit/evidence/codebuild-deploy-runner-latest.json
+    TFLINT_VERSION: 0.55.1
+    TRIVY_VERSION: 0.58.2
+    INFRACOST_VERSION: 0.10.41
+    TFLINT_BINARY: /usr/local/bin/tflint
+    TRIVY_BINARY: /usr/local/bin/trivy
+    INFRACOST_BINARY: /usr/local/bin/infracost
 
   # Keep build environment explicit and deterministic enough for long-lived workflows.
   # Terraform and kubectl checks run in the same session, so we avoid relying on
@@ -31,6 +37,20 @@ phases:
       - chmod +x /usr/local/bin/argocd
       - ln -sf /usr/local/bin/argocd /usr/bin/argocd
       - command -v argocd
+      - curl -fsSL -o /tmp/tflint.zip https://github.com/terraform-linters/tflint/releases/download/v${TFLINT_VERSION}/tflint_linux_amd64.zip
+      - unzip -q /tmp/tflint.zip -d /tmp/tflint
+      - install -m 0755 /tmp/tflint/tflint /usr/local/bin/tflint
+      - tflint --version
+      - curl -fsSL -o /tmp/trivy.tar.gz https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz
+      - mkdir -p /tmp/trivy
+      - tar -xzf /tmp/trivy.tar.gz -C /tmp/trivy trivy
+      - install -m 0755 /tmp/trivy/trivy /usr/local/bin/trivy
+      - trivy --version
+      - curl -fsSL -o /tmp/infracost.tar.gz https://github.com/infracost/infracost/releases/download/v${INFRACOST_VERSION}/infracost-linux-amd64.tar.gz
+      - mkdir -p /tmp/infracost
+      - tar -xzf /tmp/infracost.tar.gz -C /tmp/infracost
+      - install -m 0755 /tmp/infracost/infracost-linux-amd64 /usr/local/bin/infracost
+      - infracost --version
   pre_build:
     commands:
       - pnpm install --frozen-lockfile
@@ -42,4 +62,6 @@ artifacts:
   files:
     - audit/evidence/codebuild-deploy-runner-latest.json
     - audit/evidence/codebuild-deploy-start-latest.json
+    - audit/evidence/deploy-identity-check-latest.json
+    - audit/evidence/terraform-static-cost-check-latest.json
   discard-paths: no

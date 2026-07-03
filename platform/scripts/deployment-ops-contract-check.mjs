@@ -184,6 +184,10 @@ gate('codebuild-buildspec:evidence-artifact', /audit\/evidence\/codebuild-deploy
 gate('codebuild-buildspec:node-runtime', /runtime-versions:\s*\n\s+nodejs:\s+22/.test(codebuildBuildspec), 'Node.js 22');
 gate('codebuild-buildspec:package-manager', new RegExp(`corepack prepare ${packageJson.packageManager.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} --activate`).test(codebuildBuildspec), packageJson.packageManager);
 gate('codebuild-buildspec:terraform-version', /terraform\/1\.15\.7\/terraform_1\.15\.7_linux_amd64\.zip/.test(codebuildBuildspec), 'Terraform 1.15.7');
+gate('codebuild-buildspec:tflint-install', /TFLINT_VERSION/.test(codebuildBuildspec) && /terraform-linters\/tflint/.test(codebuildBuildspec) && /TFLINT_BINARY/.test(codebuildBuildspec), 'tflint install');
+gate('codebuild-buildspec:trivy-install', /TRIVY_VERSION/.test(codebuildBuildspec) && /aquasecurity\/trivy/.test(codebuildBuildspec) && /TRIVY_BINARY/.test(codebuildBuildspec), 'trivy install');
+gate('codebuild-buildspec:infracost-install', /INFRACOST_VERSION/.test(codebuildBuildspec) && /infracost\/infracost/.test(codebuildBuildspec) && /INFRACOST_BINARY/.test(codebuildBuildspec), 'Infracost install');
+gate('codebuild-buildspec:scanner-evidence-artifact', /audit\/evidence\/terraform-static-cost-check-latest\.json/.test(codebuildBuildspec) && /audit\/evidence\/deploy-identity-check-latest\.json/.test(codebuildBuildspec), 'scanner and identity evidence artifacts');
 gate('codebuild-readme:github-not-executor', /GitHub Actions is not the production deploy\s+executor/i.test(codebuildReadme), 'CodeBuild README');
 gate('codebuild-readme:class-a', /--class-a-ref=<artifact>/.test(codebuildReadme), 'CodeBuild README Class A');
 gate(

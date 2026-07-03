@@ -196,5 +196,13 @@ describe('deployment ops CLI guardrails', () => {
         `corepack prepare ${packageJson.packageManager.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} --activate`
       )
     );
+    assert.match(buildspec, /TFLINT_VERSION:\s+0\.55\.1/);
+    assert.match(buildspec, /TRIVY_VERSION:\s+0\.58\.2/);
+    assert.match(buildspec, /INFRACOST_VERSION:\s+0\.10\.41/);
+    assert.match(buildspec, /terraform-linters\/tflint/);
+    assert.match(buildspec, /aquasecurity\/trivy/);
+    assert.match(buildspec, /infracost\/infracost/);
+    assert.match(buildspec, /audit\/evidence\/terraform-static-cost-check-latest\.json/);
+    assert.match(buildspec, /audit\/evidence\/deploy-identity-check-latest\.json/);
   });
 });

@@ -31,6 +31,13 @@ The buildspec pins Node.js 22 because the workspace includes packages with a
 Node.js `>=22.12.0` engine requirement. It also activates the exact pnpm version
 declared by the root `packageManager` field.
 
+The buildspec also installs the Terraform lane scanners before the deploy
+runner:
+
+- `tflint` `0.55.1`
+- `trivy` `0.58.2`
+- `infracost` `0.10.41`
+
 Use `--execute` only in a credentialed session. `terraform-apply`, and
 production `argocd-sync`, require `--class-a-ref=<artifact>`.
 
@@ -51,6 +58,14 @@ the deploy executor IAM boundary (`gtcx/*`), then start a staging plan with:
 
 ```bash
 pnpm deployment:codebuild:start -- --environment=staging --mode=plan --secret-env=CLOUDFLARE_API_TOKEN=gtcx/staging/cloudflare-dns-api-token --write
+```
+
+For Infracost execution, pass the API key as a Secrets Manager override. Without
+that secret, the Terraform lane still runs Terraform, `tflint`, and `trivy`, and
+records Infracost as an explicit skip.
+
+```bash
+pnpm deployment:codebuild:start -- --environment=staging --mode=plan --secret-env=INFRACOST_API_KEY=gtcx/staging/infracost-api-key --write
 ```
 
 ## Evidence

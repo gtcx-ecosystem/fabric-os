@@ -1,7 +1,7 @@
 {
   "$schema": "gtcx://fabric-os/deployment-ops-contract-check/v1",
   "version": "1.0.0",
-  "updated": "2026-07-03T15:17:13.566Z",
+  "updated": "2026-07-03T16:40:22.767Z",
   "repo": "fabric-os",
   "ok": true,
   "gates": [
@@ -499,6 +499,26 @@
       "id": "codebuild-buildspec:terraform-version",
       "ok": true,
       "detail": "Terraform 1.15.7"
+    },
+    {
+      "id": "codebuild-buildspec:tflint-install",
+      "ok": true,
+      "detail": "tflint install"
+    },
+    {
+      "id": "codebuild-buildspec:trivy-install",
+      "ok": true,
+      "detail": "trivy install"
+    },
+    {
+      "id": "codebuild-buildspec:infracost-install",
+      "ok": true,
+      "detail": "Infracost install"
+    },
+    {
+      "id": "codebuild-buildspec:scanner-evidence-artifact",
+      "ok": true,
+      "detail": "scanner and identity evidence artifacts"
     },
     {
       "id": "codebuild-readme:github-not-executor",

@@ -131,6 +131,9 @@ Immediate rules:
 - Run `pnpm terraform:lane:check -- --environment=<env>` before CodeBuild
   deploy plans. It performs required Terraform fmt/init/validate checks and
   runs `tflint`, `trivy`, and Infracost when those tools/API keys are available.
+- The managed CodeBuild buildspec installs pinned `tflint`, `trivy`, and
+  `infracost` binaries. Infracost still requires `INFRACOST_API_KEY` via
+  `--secret-env=INFRACOST_API_KEY=<secrets-manager-ref>`.
 
 ## 7. Non-negotiable rules
 

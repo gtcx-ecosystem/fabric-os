@@ -56,15 +56,17 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
 - `deploy/terraform/environments/staging/main.tf`: set staging `pg_cron` target
   to `gtxmarkets` for markets-os partition maintenance and updated the stale
   staging PG16 default to `16.14`.
+- `deploy/codebuild/deploy-buildspec.yml`: installs pinned `tflint`, `trivy`,
+  and `infracost` binaries so the Terraform static/cost lane runs scanner checks
+  in the managed CodeBuild path.
 
 ## Still open
 
 - Provision or confirm the `gtcx-deploy` least-privilege role and vault path.
 - Materialize A3 production secrets through bridge-os vault ceremony or scoped
   CodeBuild secret refs.
-- Install/configure optional `tflint`, `trivy`, and Infracost tools/API key in
-  CodeBuild so the newly wired Terraform lane runs them instead of recording
-  explicit skips.
+- Configure the Infracost API key as a CodeBuild Secrets Manager override so
+  Infracost runs instead of recording an explicit credential skip.
 
 ## Definition of done
 
@@ -73,6 +75,8 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
 - Managed deploy execution fails fast if account root is the active caller.
 - markets-staging `pg_cron` targets `gtxmarkets` by Terraform variable, with a
   module test covering the override.
+- CodeBuild installs `tflint`, `trivy`, and `infracost`, and archives the
+  Terraform static/cost witness.
 - App database URLs derive from RDS-managed truth or one rotation owner.
 - Terraform template/module checks catch region, engine-version, and subnet-count
   regressions before environment rollout.

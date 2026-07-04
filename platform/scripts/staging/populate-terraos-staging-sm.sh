@@ -36,16 +36,40 @@ DOCKER_CFG="$(jq -nc --arg auth "${AUTH}" '{"auths":{"ghcr.io":{"auth":$auth}}}'
 GHCR_JSON="$(jq -nc --argjson cfg "${DOCKER_CFG}" '{dockerconfigjson: $cfg}')"
 put_json "${PREFIX}/ghcr-pull-token" "${GHCR_JSON}"
 
-RDS_HOST="${TERRAOS_RDS_HOST:-gtcx-staging-operational.c9q6m82euzii.af-south-1.rds.amazonaws.com}"
-RDS_USER="${TERRAOS_RDS_USER:-gtcx_admin}"
+DB_ID="${TERRAOS_DB_ID:-gtcx-staging-operational}"
 RDS_DB="${TERRAOS_RDS_DB:-terraos}"
-RDS_PASS="${TERRAOS_RDS_PASSWORD:-staging-change-me}"
 REDIS_HOST="${TERRAOS_REDIS_HOST:-redis-staging.gtcx-staging.svc.cluster.local}"
 REDIS_PASS="${TERRAOS_REDIS_PASSWORD:-}"
 
-echo "==> RDS bundle (override via TERRAOS_RDS_HOST / TERRAOS_RDS_USER / TERRAOS_RDS_DB / TERRAOS_RDS_PASSWORD)"
+RDS_JSON="$(aws rds describe-db-instances \
+  --db-instance-identifier "${DB_ID}" \
+  --region "${AWS_REGION}" \
+  --query 'DBInstances[0].{host:Endpoint.Address,port:Endpoint.Port,secret:MasterUserSecret.SecretArn}' \
+  --output json)"
+RDS_HOST="$(echo "${RDS_JSON}" | jq -r '.host')"
+RDS_PORT="$(echo "${RDS_JSON}" | jq -r '.port')"
+SM_ARN="$(echo "${RDS_JSON}" | jq -r '.secret')"
+CREDS="$(aws secretsmanager get-secret-value \
+  --secret-id "${SM_ARN}" \
+  --region "${AWS_REGION}" \
+  --query SecretString \
+  --output text)"
+RDS_USER="$(echo "${CREDS}" | jq -r '.username')"
+RDS_PASS="$(echo "${CREDS}" | jq -r '.password')"
+DATABASE_URL="$(RDS_USER="${RDS_USER}" RDS_PASS="${RDS_PASS}" RDS_HOST="${RDS_HOST}" RDS_PORT="${RDS_PORT}" RDS_DB="${RDS_DB}" python3 - <<'PY'
+import os, urllib.parse
+user = os.environ["RDS_USER"]
+password = urllib.parse.quote(os.environ["RDS_PASS"], safe="")
+host = os.environ["RDS_HOST"]
+port = os.environ["RDS_PORT"]
+db = os.environ["RDS_DB"]
+print(f"postgresql://{user}:{password}@{host}:{port}/{db}?sslmode=require")
+PY
+)"
+
+echo "==> RDS bundle (source: ${DB_ID}; override DB via TERRAOS_RDS_DB)"
 put_json "${PREFIX}/rds" "$(jq -nc \
-  --arg url "postgresql://${RDS_USER}:${RDS_PASS}@${RDS_HOST}:5432/${RDS_DB}" \
+  --arg url "${DATABASE_URL}" \
   --arg password "${RDS_PASS}" \
   '{url: $url, password: $password}')"
 

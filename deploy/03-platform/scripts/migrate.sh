@@ -33,7 +33,6 @@ NC='\033[0m'
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
-INFRA_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 
 # SQL migration files — applied in filename order. The default is the current
 # workspace migration package; MIGRATION_DIR remains overrideable for local

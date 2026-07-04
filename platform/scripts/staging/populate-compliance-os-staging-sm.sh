@@ -38,14 +38,29 @@ GHCR_JSON="$(jq -nc --argjson cfg "${DOCKER_CFG}" '{dockerconfigjson: $cfg}')"
 put_json "${PREFIX}/ghcr-pull-token" "${GHCR_JSON}"
 
 echo "==> App secret bundles (staging placeholders)"
-put_json "${PREFIX}/compliance-api" "$(jq -nc '{
+KEY_TMP="$(mktemp -d)"
+trap 'rm -rf "${KEY_TMP}"' EXIT
+CREDENTIAL_PRIVATE_KEY_PATH="${KEY_TMP}/credential-private.pem"
+CREDENTIAL_PUBLIC_KEY_PATH="${KEY_TMP}/credential-public.pem"
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "${CREDENTIAL_PRIVATE_KEY_PATH}" >/dev/null 2>&1
+openssl rsa -pubout -in "${CREDENTIAL_PRIVATE_KEY_PATH}" -out "${CREDENTIAL_PUBLIC_KEY_PATH}" >/dev/null 2>&1
+
+put_json "${PREFIX}/compliance-api" "$(jq -nc \
+  --rawfile credential_private_key "${CREDENTIAL_PRIVATE_KEY_PATH}" \
+  --rawfile credential_public_key "${CREDENTIAL_PUBLIC_KEY_PATH}" \
+  '{
   POSTGRES_PASSWORD: "staging-change-me",
   DATABASE_URL: "postgresql://gateway:staging-change-me@staging-compliance-api-postgres:5432/gateway",
   REDIS_URL: "redis://staging-compliance-api-redis:6379",
   INTERNAL_SERVICE_TOKEN: "staging-change-me",
   CORE12_SERVICE_TOKEN: "staging-change-me",
-  CREDENTIAL_PRIVATE_KEY: "__STAGING_PLACEHOLDER_PRIVATE_KEY__",
-  CREDENTIAL_PUBLIC_KEY: "__STAGING_PLACEHOLDER_PUBLIC_KEY__"
+  CREDENTIAL_PRIVATE_KEY: $credential_private_key,
+  CREDENTIAL_PUBLIC_KEY: $credential_public_key,
+  AUDIT_WORM_BUCKET: "compliance-os-staging-audit-worm",
+  AWS_REGION: "af-south-1",
+  S3_ENDPOINT: "http://staging-minio:9000",
+  S3_ACCESS_KEY: "staging-change-me",
+  S3_SECRET_KEY: "staging-change-me-32chars-min"
 }')"
 
 put_json "${PREFIX}/caas" "$(jq -nc '{

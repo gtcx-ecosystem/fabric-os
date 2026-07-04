@@ -2,7 +2,7 @@
 # DAAS-S1-03 — sync sovereign staging DATABASE_URL from AGX RDS sync (same operational DB).
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 NAMESPACE="${NAMESPACE:-gtcx-staging}"
 AGX_SECRET="${AGX_SECRET:-gtcx-agx-database-staging}"
 SOVEREIGN_SECRET="${SOVEREIGN_SECRET:-gtcx-sovereign-secrets-staging}"

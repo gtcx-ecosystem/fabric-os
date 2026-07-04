@@ -1,3 +1,9 @@
+---
+status: active
+date: 2026-07-04
+owner: fabric-os
+---
+
 # Fleet deployment-strategy rollout (per-repo self-heal)
 
 **Goal:** every GTCX repo auto-loads the deployment strategy into its agent surfaces, so an agent working in any repo cannot forget the infra/deployment doctrine. Coverage is measured by `pnpm deployment:fleet:surface-sync` and floored (no-regression) in fabric-os CI at `--min 20`.

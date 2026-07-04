@@ -39,16 +39,16 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
   now follow the supplied availability-zone count instead of assuming exactly
   three AZs.
 - `docs/operations/runbooks/agent-deploy-credentials.md`: captured the
-  `gtcx-deploy` target posture, production vault unlock posture, markets-os
-  `DATABASE_URL` hygiene, and `pg_cron` ownership rule.
+  environment-scoped CodeBuild deploy identity posture, production vault unlock
+  posture, markets-os `DATABASE_URL` hygiene, and `pg_cron` ownership rule.
 - `platform/scripts/terraform-static-cost-check.mjs`: added a Terraform lane
   witness that runs required fmt/init/validate and optional `tflint`, `trivy`,
   and Infracost checks when the tools are present.
 - `platform/scripts/codebuild-deploy-runner.mjs`: wired the Terraform static/cost
   lane into CodeBuild plan/apply execution before Terraform plan.
 - `platform/scripts/deploy-identity-check.mjs`: added a deploy identity guard
-  that rejects account root and accepts scoped `gtcx-deploy`,
-  `gtcx-<env>-deploy-executor`, or `gtcx-<env>-shared-deploy` roles.
+  that rejects account root and accepts environment-scoped
+  `gtcx-<env>-deploy-executor` or `gtcx-<env>-shared-deploy` roles by default.
 - `platform/scripts/codebuild-deploy-runner.mjs`: runs the deploy identity guard
   first so root credentials cannot silently execute the managed deploy lane.
 - `deploy/terraform/modules/database/main.tf`: made `cron.database_name`
@@ -70,8 +70,9 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
 
 ## Still open
 
-- Provision `gtcx-deploy` least-privilege role and vault path, or formally retire
-  it in favor of environment-scoped CodeBuild executor roles.
+- Provision the missing environment-scoped production CodeBuild executor role;
+  the standalone `gtcx-deploy` role is formally retired from the default
+  steady-state allowlist.
 - Provision `gtcx-production-deploy-executor` through the approved production
   deploy plan before production apply.
 - Materialize A3 production secrets through bridge-os vault ceremony or scoped

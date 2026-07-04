@@ -53,4 +53,4 @@ created first, constrain any bootstrap to the executor path and record that boot
 
 - Write `terraform-apply-production-*.json` only after an actual production apply.
 - Record the non-prod nights/weekends scheduler follow-up for staging/testnet cost reduction.
-- Keep the root identity finding visible until `gtcx-deploy` or the executor path is active.
+- Keep the root identity finding visible until the environment-scoped executor path is active.

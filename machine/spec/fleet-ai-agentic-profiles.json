@@ -1,0 +1,188 @@
+{
+  "$schema": "gtcx://fabric-os/fleet-ai-agentic-profiles/v1",
+  "version": "0.1.0",
+  "updated": "2026-07-04",
+  "status": "scaffold",
+  "title": "Fleet AI/agentic repo profile contract",
+  "principle": "Every GTCX repo with AI behavior must carry a repo-specific AI/agentic profile; generic fleet AI strategy is not sufficient for routing, provisioning, budget, or monitoring.",
+  "profileSchema": "machine/spec/ai-agentic-profile.schema.json",
+  "operatingPacks": "machine/spec/ai-agentic-operating-packs.json",
+  "repoProfilePath": "machine/spec/ai-agentic-profile.json",
+  "ownerSplit": {
+    "baselineOs": [
+      "model routing",
+      "cost-router policy",
+      "Inference Spine",
+      "CostGuard",
+      "model governance",
+      "per-call usage ledger"
+    ],
+    "fabricOs": [
+      "profile schema",
+      "AWS/Bedrock/SageMaker/vLLM provisioning substrate",
+      "AI cost and AIOps witness checks",
+      "dashboards and infra evidence"
+    ],
+    "bridgeOs": [
+      "vault",
+      "fleet AI profile rollup",
+      "credentialed provider smoke",
+      "fleet AI cost manifest"
+    ],
+    "agileOs": [
+      "roadmap work items",
+      "sprint budget governance",
+      "retro-to-backlog cost remediation"
+    ],
+    "ownerRepos": [
+      "business-specific AI workflows",
+      "task classes",
+      "prompts/templates",
+      "app-level smoke and acceptance"
+    ]
+  },
+  "requiredProfileFields": [
+    "repo",
+    "owner",
+    "aiCriticality",
+    "operatingPacks",
+    "baselineRouting",
+    "workloads",
+    "budgets",
+    "provisioning",
+    "observability",
+    "governance"
+  ],
+  "repos": [
+    {
+      "repo": "baseline-os",
+      "classification": "mlops-owner",
+      "aiCriticality": "critical",
+      "expectedProfile": "../baseline-os/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "router, Inference Spine, judged episodic ledger, model governance, CostGuard"
+    },
+    {
+      "repo": "bridge-os",
+      "classification": "fleet-office",
+      "aiCriticality": "high",
+      "expectedProfile": "../bridge-os/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "vault-backed provider checks, fleet profile rollup, AI cost manifest, coordination agents"
+    },
+    {
+      "repo": "fabric-os",
+      "classification": "substrate-owner",
+      "aiCriticality": "high",
+      "expectedProfile": "machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "AIOps, FinOps, deployment diagnosis, AWS AI substrate provisioning"
+    },
+    {
+      "repo": "agile-os",
+      "classification": "work-management",
+      "aiCriticality": "medium",
+      "expectedProfile": "../agile-os/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "feature packs, sprint synthesis, budget remediation planning"
+    },
+    {
+      "repo": "compliance-os",
+      "classification": "regulated-product",
+      "aiCriticality": "critical",
+      "expectedProfile": "../compliance-os/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "regulatory reasoning, evidence review, audit workflow assistance"
+    },
+    {
+      "repo": "markets-os",
+      "classification": "market-product",
+      "aiCriticality": "critical",
+      "expectedProfile": "../markets-os/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "market signal triage, trade analysis, buyer/seller workflow routing"
+    },
+    {
+      "repo": "terminal-os",
+      "classification": "operator-surface",
+      "aiCriticality": "high",
+      "expectedProfile": "../terminal-os/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "operator copilot, command safety, workflow routing"
+    },
+    {
+      "repo": "griot-ai",
+      "classification": "ai-product",
+      "aiCriticality": "high",
+      "expectedProfile": "../griot-ai/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "narrative generation, content safety, campaign/story workflows"
+    },
+    {
+      "repo": "nyota-ai",
+      "classification": "ai-product",
+      "aiCriticality": "high",
+      "expectedProfile": "../nyota-ai/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "assistant workflows, RAG, user task execution"
+    },
+    {
+      "repo": "terra-os",
+      "classification": "field-product",
+      "aiCriticality": "high",
+      "expectedProfile": "../terra-os/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "field operations, site verification, geospatial extraction"
+    },
+    {
+      "repo": "veritas-ai",
+      "classification": "assurance-product",
+      "aiCriticality": "critical",
+      "expectedProfile": "../veritas-ai/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "judge models, assurance scoring, verification workflows"
+    },
+    {
+      "repo": "sensei-os",
+      "classification": "agent-platform",
+      "aiCriticality": "critical",
+      "expectedProfile": "../sensei-os/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "agent orchestration, tool-use policies, skill routing"
+    },
+    {
+      "repo": "canon-os",
+      "classification": "governance-platform",
+      "aiCriticality": "medium",
+      "expectedProfile": "../canon-os/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "governance/document intelligence, protocol consistency, long-context review"
+    },
+    {
+      "repo": "ledger-ui",
+      "classification": "experience-product",
+      "aiCriticality": "medium",
+      "expectedProfile": "../ledger-ui/machine/spec/ai-agentic-profile.json",
+      "firstPassFocus": "ledger explanations, audit trail UX, enterprise demo assistance"
+    }
+  ],
+  "activationGates": [
+    {
+      "id": "profile-present",
+      "owner": "owner-repo",
+      "rule": "Repo has machine/spec/ai-agentic-profile.json"
+    },
+    {
+      "id": "profile-valid",
+      "owner": "fabric-os",
+      "rule": "Profile validates against machine/spec/ai-agentic-profile.schema.json"
+    },
+    {
+      "id": "route-through-baseline",
+      "owner": "baseline-os",
+      "rule": "AI calls route through baseline-os cost-router / Inference Spine"
+    },
+    {
+      "id": "budget-bound",
+      "owner": "bridge-os",
+      "rule": "Profile budget appears in fleet AI cost manifest"
+    },
+    {
+      "id": "provisioning-bound",
+      "owner": "fabric-os",
+      "rule": "Profile provisioning needs map to AWS/Bedrock/SageMaker/vLLM substrate or explicit none"
+    },
+    {
+      "id": "roadmap-bound",
+      "owner": "agile-os",
+      "rule": "Profile gaps produce actionable sprint/backlog items"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "gtcx://fabric-os/ai-agentic-profile/v1",
+  "version": "0.1.0",
+  "updated": "2026-07-04",
+  "repo": "fabric-os",
+  "owner": "fabric-os",
+  "aiCriticality": "high",
+  "operatingPacks": [
+    "AI_AGENTIC_PROFILE",
+    "CI_CD_INFRA_DEVOPS",
+    "FLEET_COORDINATION",
+    "MODEL_FRESHNESS",
+    "ENTERPRISE_PERFORMANCE_DEPLOYMENT"
+  ],
+  "baselineRouting": {
+    "routeThroughBaselineOs": true,
+    "defaultStrategy": "balanced",
+    "costGuardRequired": true,
+    "allowedProviders": [
+      "baseline-router",
+      "aws-bedrock",
+      "aws-sagemaker",
+      "aws-vllm",
+      "anthropic",
+      "openai",
+      "gemini"
+    ],
+    "forbiddenProviders": []
+  },
+  "workloads": [
+    {
+      "id": "deployment-diagnosis",
+      "description": "Summarize deploy failures, Kubernetes events, ingress status, and remediation evidence.",
+      "type": "reasoning",
+      "taskClass": "fabric.deployment.diagnosis",
+      "latencyClass": "standard",
+      "riskClass": "high",
+      "expectedMonthlyCalls": 1500,
+      "expectedInputTokens": 5000,
+      "expectedOutputTokens": 1200,
+      "preferredModels": ["claude-haiku", "qwen-coder", "gpt-mini"],
+      "fallbackModels": ["claude-sonnet"],
+      "requiresRag": true,
+      "requiresTools": true,
+      "requiresVectorStore": false,
+      "requiresQueue": false,
+      "requiresGpuEndpoint": false,
+      "requiresAuditLedger": true
+    },
+    {
+      "id": "finops-cost-explanation",
+      "description": "Explain AWS and AI cost witnesses by repo, service, environment, and cost driver.",
+      "type": "summarization",
+      "taskClass": "fabric.finops.cost-explanation",
+      "latencyClass": "standard",
+      "riskClass": "medium",
+      "expectedMonthlyCalls": 600,
+      "expectedInputTokens": 3500,
+      "expectedOutputTokens": 1000,
+      "preferredModels": ["qwen-small", "claude-haiku", "gemini-flash"],
+      "fallbackModels": ["claude-sonnet"],
+      "requiresRag": true,
+      "requiresTools": false,
+      "requiresVectorStore": false,
+      "requiresQueue": false,
+      "requiresGpuEndpoint": false,
+      "requiresAuditLedger": true
+    },
+    {
+      "id": "aiops-anomaly-triage",
+      "description": "Classify fleet AIOps signals and route remediation to owning repos.",
+      "type": "classification",
+      "taskClass": "fabric.aiops.anomaly-triage",
+      "latencyClass": "fast",
+      "riskClass": "medium",
+      "expectedMonthlyCalls": 3000,
+      "expectedInputTokens": 1500,
+      "expectedOutputTokens": 300,
+      "preferredModels": ["qwen-small", "gemini-flash", "claude-haiku"],
+      "fallbackModels": ["claude-sonnet"],
+      "requiresRag": false,
+      "requiresTools": false,
+      "requiresVectorStore": false,
+      "requiresQueue": true,
+      "requiresGpuEndpoint": false,
+      "requiresAuditLedger": true
+    }
+  ],
+  "budgets": {
+    "monthlyUsd": 350,
+    "perRequestSoftCapUsd": 0.05,
+    "perRequestHardCapUsd": 0.25
+  },
+  "provisioning": {
+    "needsVectorStore": false,
+    "needsQueue": true,
+    "needsGpuEndpoint": false,
+    "needsBedrock": true,
+    "needsSageMaker": false,
+    "needsVllmEndpoint": false,
+    "runtimeEnvironment": "aws"
+  },
+  "observability": {
+    "trackBy": ["repo", "service", "environment", "tenant", "model", "provider", "taskClass"],
+    "requiredMetrics": [
+      "inputTokens",
+      "outputTokens",
+      "estimatedCostUsd",
+      "latencyMs",
+      "success",
+      "errorRate",
+      "qualityScore",
+      "cacheHitRate",
+      "routeDistribution"
+    ]
+  },
+  "governance": {
+    "authorityClass": "A",
+    "reviewCycle": "monthly",
+    "dataSensitivity": "confidential",
+    "humanApprovalRequiredFor": [
+      "production GPU endpoint activation",
+      "monthly budget increase",
+      "new provider carrying regulated data"
+    ]
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "$schema": "gtcx://fabric-os/deployment-fleet-surface-sync/v1",
+  "version": "1.0.0",
+  "updated": "2026-07-04T05:40:01.929Z",
+  "repo": "fabric-os",
+  "coveragePct": 5,
+  "reposLoadingStrategy": 1,
+  "reposPresent": 20,
+  "gaps": [
+    "bridge-os",
+    "canon-os",
+    "baseline-os",
+    "agile-os",
+    "ecosystem-os",
+    "gtcx-os",
+    "markets-os",
+    "terra-os",
+    "sensei-os",
+    "griot-ai",
+    "nyota-ai",
+    "veritas-ai",
+    "venture-os",
+    "ledger-os",
+    "ledger-ui",
+    "inspection-os",
+    "terminal-os",
+    "exploration-os",
+    "compliance-os"
+  ],
+  "repos": [
+    {
+      "repo": "fabric-os",
+      "role": "fabric-control-plane",
+      "repoExists": true,
+      "hasPartial": true,
+      "loadedSurfaces": [".claude/CLAUDE.md", "AGENTS.md"],
+      "loadsStrategy": true
+    },
+    {
+      "repo": "bridge-os",
+      "role": "runtime-consumer",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "canon-os",
+      "role": "governance-no-runtime",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "baseline-os",
+      "role": "governance-no-runtime",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "agile-os",
+      "role": "governance-no-runtime",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "ecosystem-os",
+      "role": "governance-no-runtime",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "gtcx-os",
+      "role": "static-artifact",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "markets-os",
+      "role": "runtime-service",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "terra-os",
+      "role": "runtime-service",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "sensei-os",
+      "role": "runtime-service",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "griot-ai",
+      "role": "runtime-service",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "nyota-ai",
+      "role": "runtime-service",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "veritas-ai",
+      "role": "static-artifact",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "venture-os",
+      "role": "runtime-service",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "ledger-os",
+      "role": "profile-managed-runtime",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "ledger-ui",
+      "role": "static-artifact",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "inspection-os",
+      "role": "profile-managed-runtime",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "terminal-os",
+      "role": "runtime-service",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "exploration-os",
+      "role": "static-artifact",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    },
+    {
+      "repo": "compliance-os",
+      "role": "runtime-service",
+      "repoExists": true,
+      "hasPartial": false,
+      "loadedSurfaces": [],
+      "loadsStrategy": false
+    }
+  ],
+  "ok": true
+}

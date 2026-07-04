@@ -1,6 +1,6 @@
 {
   "schema": "gtcx://fabric-os/deployment-fleet-matrix-score/v1",
-  "generatedAt": "2026-07-01T02:59:36.369Z",
+  "generatedAt": "2026-07-04T05:40:02.015Z",
   "repo": "fabric-os",
   "benchmarkScore100": 100,
   "score100": 100,
@@ -14,8 +14,8 @@
     "region": "af-south-1",
     "gcpScope": "GTCX Intelligence / Bridge Phase 3 ML artifact bridge only"
   },
-  "controlsAtBenchmark": 203,
-  "controlCount": 203,
+  "controlsAtBenchmark": 221,
+  "controlCount": 221,
   "globalControls": [
     {
       "id": "deployment-contract",
@@ -132,6 +132,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=fabric-control-plane matrix=fabric-control-plane",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "smoke-or-readiness-signal",
           "score100": 100,
           "weight": 1,
@@ -227,6 +234,13 @@
           "weight": 1,
           "evidence": "owner=bridge-os",
           "remediation": "Set deployment profile owner to the repo id."
+        },
+        {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=runtime-consumer",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
         },
         {
           "id": "source-build-signal",
@@ -330,6 +344,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=governance-no-runtime",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "github-actions-not-prod-executor",
           "score100": 100,
           "weight": 1,
@@ -401,6 +422,13 @@
           "weight": 1,
           "evidence": "owner=baseline-os",
           "remediation": "Set deployment profile owner to the repo id."
+        },
+        {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=governance-no-runtime",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
         },
         {
           "id": "github-actions-not-prod-executor",
@@ -481,7 +509,7 @@
       "atBenchmark": true,
       "evidence": {
         "repoPath": "../ecosystem-os",
-        "deploymentProfile": "docs/operations/deployment/deployment-profile.json",
+        "deploymentProfile": "docs/operations/deployment-profile.json",
         "fabricManifests": []
       },
       "controls": [
@@ -510,7 +538,7 @@
           "id": "deployment-profile-optional",
           "score100": 100,
           "weight": 1,
-          "evidence": "docs/operations/deployment/deployment-profile.json",
+          "evidence": "docs/operations/deployment-profile.json",
           "remediation": "Fix malformed deployment profile JSON."
         },
         {
@@ -526,6 +554,13 @@
           "weight": 1,
           "evidence": "owner=ecosystem-os",
           "remediation": "Set deployment profile owner to the repo id."
+        },
+        {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=governance-no-runtime",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
         },
         {
           "id": "github-actions-not-prod-executor",
@@ -599,6 +634,13 @@
           "weight": 1,
           "evidence": "owner=gtcx-os",
           "remediation": "Set deployment profile owner to the repo id."
+        },
+        {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=static-artifact",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
         },
         {
           "id": "source-build-signal",
@@ -679,6 +721,13 @@
           "weight": 1,
           "evidence": "owner=markets-os",
           "remediation": "Set deployment profile owner to the repo id."
+        },
+        {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=runtime-service",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
         },
         {
           "id": "source-build-signal",
@@ -775,6 +824,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=runtime-service",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "source-build-signal",
           "score100": 100,
           "weight": 1,
@@ -869,6 +925,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=runtime-service",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "source-build-signal",
           "score100": 100,
           "weight": 1,
@@ -916,7 +979,7 @@
       "atBenchmark": true,
       "evidence": {
         "repoPath": "../griot-ai",
-        "deploymentProfile": "docs/operations/deployment/deployment-profile.json",
+        "deploymentProfile": "docs/operations/deployment-profile.json",
         "fabricManifests": ["deploy/kubernetes/overlays/staging/griot-ai"]
       },
       "controls": [
@@ -945,7 +1008,7 @@
           "id": "deployment-profile-optional",
           "score100": 100,
           "weight": 1,
-          "evidence": "docs/operations/deployment/deployment-profile.json",
+          "evidence": "docs/operations/deployment-profile.json",
           "remediation": "Fix malformed deployment profile JSON."
         },
         {
@@ -963,6 +1026,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=runtime-service",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "source-build-signal",
           "score100": 100,
           "weight": 1,
@@ -973,7 +1043,7 @@
           "id": "smoke-or-readiness-signal",
           "score100": 100,
           "weight": 1,
-          "evidence": "pnpm deployment:smoke (script missing)",
+          "evidence": "pnpm live:readiness:check",
           "remediation": "Add a repo-local smoke/readiness command that Fabric can cite after deploy."
         },
         {
@@ -1064,6 +1134,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=runtime-service",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "source-build-signal",
           "score100": 100,
           "weight": 1,
@@ -1074,7 +1151,7 @@
           "id": "smoke-or-readiness-signal",
           "score100": 100,
           "weight": 1,
-          "evidence": "pnpm deployment:smoke (script missing)",
+          "evidence": "pnpm deployment:smoke",
           "remediation": "Add a repo-local smoke/readiness command that Fabric can cite after deploy."
         },
         {
@@ -1158,6 +1235,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=static-artifact",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "source-build-signal",
           "score100": 100,
           "weight": 1,
@@ -1236,6 +1320,13 @@
           "weight": 1,
           "evidence": "owner=venture-os",
           "remediation": "Set deployment profile owner to the repo id."
+        },
+        {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=runtime-service",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
         },
         {
           "id": "source-build-signal",
@@ -1332,6 +1423,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=profile-managed-runtime",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "source-build-signal",
           "score100": 100,
           "weight": 1,
@@ -1412,6 +1510,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=static-artifact",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "source-build-signal",
           "score100": 100,
           "weight": 1,
@@ -1422,7 +1527,7 @@
           "id": "smoke-or-readiness-signal",
           "score100": 100,
           "weight": 1,
-          "evidence": "pnpm deployment:smoke (script missing)",
+          "evidence": "pnpm deployment:smoke",
           "remediation": "Add a repo-local smoke/readiness command that Fabric can cite after deploy."
         },
         {
@@ -1445,7 +1550,7 @@
       "atBenchmark": true,
       "evidence": {
         "repoPath": "../inspection-os",
-        "deploymentProfile": "docs/operations/deployment/deployment-profile.json",
+        "deploymentProfile": "docs/operations/deployment-profile.json",
         "fabricManifests": []
       },
       "controls": [
@@ -1474,7 +1579,7 @@
           "id": "deployment-profile",
           "score100": 100,
           "weight": 1,
-          "evidence": "docs/operations/deployment/deployment-profile.json",
+          "evidence": "docs/operations/deployment-profile.json",
           "remediation": "Add a repo-local deployment profile or a relocation pointer to the canonical profile."
         },
         {
@@ -1492,6 +1597,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=profile-managed-runtime",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "source-build-signal",
           "score100": 100,
           "weight": 1,
@@ -1502,7 +1614,7 @@
           "id": "smoke-or-readiness-signal",
           "score100": 100,
           "weight": 1,
-          "evidence": "api:smoke, operations:check",
+          "evidence": "api:smoke, operations:check, ops:check",
           "remediation": "Add a repo-local smoke/readiness command that Fabric can cite after deploy."
         },
         {
@@ -1564,7 +1676,7 @@
           "id": "smoke-or-readiness-signal",
           "score100": 100,
           "weight": 1,
-          "evidence": "test:e2e:smoke, gtm:readiness:check, gtm:readiness:check:write, deploy:smoke:staging, deploy:smoke:production, workflow:staging-receiver-smoke, docs:operations:check, docs:operations:check:write, operations:check, machine:gtm-readiness:publish",
+          "evidence": "test:e2e:smoke, gtm:readiness:check, gtm:readiness:check:write, deploy:smoke:staging, deploy:smoke:production, workflow:staging-receiver-smoke, pm:gtm-readiness:publish, ops:check, docs:operations:check, docs:operations:check:write, operations:check",
           "remediation": "Add a repo-local smoke/readiness command that Fabric can cite after deploy."
         },
         {
@@ -1655,6 +1767,13 @@
           "remediation": "Set deployment profile owner to the repo id."
         },
         {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=static-artifact",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
+        },
+        {
           "id": "source-build-signal",
           "score100": 100,
           "weight": 1,
@@ -1736,6 +1855,13 @@
           "weight": 1,
           "evidence": "owner=compliance-os",
           "remediation": "Set deployment profile owner to the repo id."
+        },
+        {
+          "id": "profile-role-matches-matrix",
+          "score100": 100,
+          "weight": 1,
+          "evidence": "profile=not declared matrix=runtime-service",
+          "remediation": "Align the deployment profile role with the fleet matrix role (matrix is SoR)."
         },
         {
           "id": "source-build-signal",

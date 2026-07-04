@@ -211,6 +211,14 @@ function evaluateRepo(entry, role, spec, fleetRepos) {
         'Set deployment profile owner to the repo id.'
       )
     );
+    controls.push(
+      scoreControl(
+        'profile-role-matches-matrix',
+        !profile.role || profile.role === entry.role,
+        `profile=${profile.role ?? 'not declared'} matrix=${entry.role}`,
+        'Align the deployment profile role with the fleet matrix role (matrix is SoR).'
+      )
+    );
   }
 
   if (role?.requiresBuildScript) {

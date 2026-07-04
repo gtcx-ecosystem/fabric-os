@@ -10,6 +10,7 @@
       "partials": [
         "base.md",
         "audit-pointer.md",
+        "deployment-strategy-pointer.md",
         "credentials-pointer.md",
         "execute-roadmap-pointer.md",
         "coordination-pointer.md",
@@ -28,6 +29,7 @@
       "partials": [
         "base.md",
         "audit-pointer.md",
+        "deployment-strategy-pointer.md",
         "claude.partial.md",
         "credentials-pointer.md",
         "execute-roadmap-pointer.md",
@@ -47,6 +49,7 @@
       "partials": [
         "base.md",
         "audit-pointer.md",
+        "deployment-strategy-pointer.md",
         "credentials-pointer.md",
         "execute-roadmap-pointer.md",
         "coordination-pointer.md",
@@ -66,6 +69,7 @@
       "partials": [
         "base.md",
         "audit-pointer.md",
+        "deployment-strategy-pointer.md",
         "credentials-pointer.md",
         "execute-roadmap-pointer.md",
         "coordination-pointer.md",
@@ -85,6 +89,7 @@
       "partials": [
         "base.md",
         "audit-pointer.md",
+        "deployment-strategy-pointer.md",
         "credentials-pointer.md",
         "execute-roadmap-pointer.md",
         "coordination-pointer.md",
@@ -104,6 +109,7 @@
       "partials": [
         "base.md",
         "audit-pointer.md",
+        "deployment-strategy-pointer.md",
         "credentials-pointer.md",
         "execute-roadmap-pointer.md",
         "coordination-pointer.md",

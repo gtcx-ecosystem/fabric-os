@@ -1,6 +1,6 @@
 {
   "schema": "gtcx://baseline-os/session-open-items/v1",
-  "at": "2026-06-26T00:27:30.460Z",
+  "at": "2026-07-04T12:20:26.822Z",
   "repo": "fabric-os",
   "repoPath": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os",
   "synthesis": {
@@ -8,16 +8,16 @@
     "notHandoff": true,
     "protocol": "51-session-forensic-synthesis",
     "handoffProtocol": "49-session-handoff-archive",
-    "snapshotPath": "workstream/sessions/ci/snapshots/session-open-items-c457e6f2-f920-4693-b04b-744036e12e44-2026-06-26T00-27-30-460Z.json"
+    "snapshotPath": "workstream/sessions/ci/snapshots/session-open-items-52e15c7a-967a-448e-a3fd-e53e067289f1-2026-07-04T12-20-26-822Z.json"
   },
   "session": {
-    "startedAt": "2026-06-25T05:35:18.021Z",
-    "agentTrace": "gtcx-agent-c457e6f2-f920-4693-b04b-744036e12e44"
+    "startedAt": "2026-07-04T04:15:29.817Z",
+    "agentTrace": "gtcx-agent-52e15c7a-967a-448e-a3fd-e53e067289f1"
   },
   "ledger": {
-    "sessionId": "c457e6f2-f920-4693-b04b-744036e12e44",
-    "eventCount": 2,
-    "path": "workstream/sessions/ledger/c457e6f2-f920-4693-b04b-744036e12e44.json",
+    "sessionId": "52e15c7a-967a-448e-a3fd-e53e067289f1",
+    "eventCount": 3,
+    "path": "workstream/sessions/ledger/52e15c7a-967a-448e-a3fd-e53e067289f1.json",
     "protocol": "51-session-forensic-synthesis"
   },
   "transcript": {
@@ -28,130 +28,106 @@
     "mentionedIds": []
   },
   "p22": {
-    "backlogClear": true
+    "backlogClear": false,
+    "next": {
+      "storyId": "P22-FAB-002",
+      "title": "Own markets-os deployment infrastructure residual gates",
+      "status": "in_progress",
+      "tier": "in_progress",
+      "priority": "P1",
+      "owner": "fabric-os"
+    },
+    "selection": {
+      "storyId": "P22-FAB-002",
+      "tier": "in_progress",
+      "reason": "Resuming in-flight active work from machine/backlog.json#active"
+    }
   },
   "git": {
-    "dirtyCount": 19,
-    "commitsSinceSession": 20,
+    "dirtyCount": 58,
+    "commitsSinceSession": 11,
     "artifacts": {
-      "commitCount": 29,
-      "pathsCreated": 45,
-      "pathsModified": 77,
+      "commitCount": 11,
+      "pathsCreated": 30,
+      "pathsModified": 47,
       "pathsDeleted": 0,
-      "uncommittedPaths": 15
+      "uncommittedPaths": 55
     }
   },
   "productionWeek": null,
   "intake": null,
   "actionable": [
     {
-      "task": "Git-clean fabric-os (19 uncommitted path(s) in working tree)",
+      "task": "Own markets-os deployment infrastructure residual gates",
+      "owner": "fabric-os",
+      "command": "baseline next · execute in fabric-os",
+      "doneWhen": "P22 story done + auditNotes",
+      "authority": "R",
+      "n": 1
+    },
+    {
+      "task": "Git-clean fabric-os (58 uncommitted path(s) in working tree)",
       "owner": "fabric-os",
       "command": "micro-commit conventional + push when GATE-PUSH green",
       "doneWhen": "working tree clean; ahead=0",
       "authority": "R",
-      "n": 1
+      "n": 2
     }
   ],
   "completed": [
     {
       "kind": "commit",
-      "detail": "99dbc599 chore(ops): refresh fleet evidence witnesses and blocker register",
+      "detail": "a30ea275 chore(agent): add constitution:read-witness pnpm alias",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "764a62f3 chore(evidence): refresh fabric-ops policy contract witness",
+      "detail": "6d4e667a chore(deployment): rollout baseline-os + ratchet coverage floor to 30%",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "8b89e971 chore(coordination): sync fleet unblock register with JSON state",
+      "detail": "8c5e3a4f chore(deployment): rollout markets-os + ratchet coverage floor to 25%",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "ec739507 docs(coordination): P24 correction — fabric-os open items already done",
+      "detail": "68ec2832 feat(deployment): make fleet rollout safe-by-construction + tested",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "269a4391 chore(evidence): refresh MPR witnesses after F-prod-06 documentation",
+      "detail": "8885d0e6 feat(deployment): no-regression fleet strategy-coverage gate + rollout doc",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "424fbf8e feat(coordination): add F-prod-06 production HTTPS blocker state and runbook",
+      "detail": "709c30aa fix(deployment): rollout skips fabric-os (owns richer hand-authored partial)",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "3d5c58e4 chore(evidence): refresh MPR + validation witnesses after FB-002 delivery",
+      "detail": "28566ec0 feat(deployment): fleet rollout tool for strategy auto-load",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "d2a94444 ci(security): pin actions/checkout SHA in markets-os staging verify workflow",
+      "detail": "22e6b764 feat(deployment): fleet role-drift guard + strategy-load coverage audit",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "8017ccc1 feat(coordination): cross-repo blocker discovery state machine",
+      "detail": "e7af289f feat(deployment): gate infra-strategy drift in loaded agent surfaces",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "85078d7f feat(ops): FB-002 griot-ai HTTPS runbook + verification probe",
+      "detail": "bf25e0da docs(agents): auto-load deployment strategy into all agent surfaces",
       "source": "git log"
     },
     {
       "kind": "commit",
-      "detail": "94e67376 feat(infra): FB-002 griot-ai HTTPS ACM certificate + ALB ingress IaC",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "bb907f52 docs(coordination): update markets-os staging API handoff with operator prerequisite",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "59df9f41 feat(operations): add markets-os staging chain verification, runbook, protocol, and CI gate",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "e51604da docs(operations): add fleet QA report across security, compliance, gtm, revenue",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "09671732 chore(audit): refresh evidence witnesses after ops-function QA",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "c6b8ec05 fix(operations): add daas cards, assurance indexes, and legal-friction bridge path",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "04c71c5c feat(fleet-health): add exploration-os verifier to cross-repo health probe",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "a8115f49 docs(operations): add assurance runbooks and refresh mpr repo witness",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "c7c71c3a chore(operations): wire attestation and assurance gates, runners, and evidence indexes",
-      "source": "git log"
-    },
-    {
-      "kind": "commit",
-      "detail": "b941fa7b chore(operations): populate security, compliance, gtm, and assurance manifests",
+      "detail": "f7b7bf46 fix(agent-start): sync satellite session-start from canonical template",
       "source": "git log"
     }
   ],
@@ -159,20 +135,21 @@
     {
       "type": "session.compliance",
       "category": null,
-      "id": null,
+      "id": "P22-FAB-002",
       "title": "Agent attests P51 forensic capture: session:init active; session:record obligation for gems, bugs, CI insights during work; session:open-items at closure.",
       "owner": "fabric-os",
       "source": "ledger",
       "status": "open",
-      "ledgerEventId": "6aec7793-8870-4383-bd47-96330ec3a4b3"
+      "ledgerEventId": "6054c9c2-7176-410b-a9b2-8f17bed694ec"
     },
     {
-      "type": "milestone",
-      "id": "backlog-clear",
-      "title": "Compiled backlog has no open stories.",
+      "type": "story",
+      "id": "P22-FAB-002",
+      "title": "Own markets-os deployment infrastructure residual gates",
       "owner": "fabric-os",
-      "source": "P22",
-      "status": "awaiting-input"
+      "source": "P22 agent:next-work",
+      "status": "in_progress",
+      "because": "Resuming in-flight active work from machine/backlog.json#active"
     },
     {
       "type": "task",
@@ -186,26 +163,26 @@
     {
       "type": "blocker",
       "id": "uncommitted-work",
-      "title": "19 uncommitted path(s) in working tree",
+      "title": "58 uncommitted path(s) in working tree",
       "owner": "fabric-os",
       "source": "git status",
       "status": "open",
       "sample": [
-        " M audit/archive/2026-06-25/no-bullshit-gtm-full-audit-2026-06-25.md",
+        " M .baseline/memory/session.md",
+        " M audit/evidence/betsi-latest.json",
+        " M audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json",
+        " M audit/evidence/deployment-fleet-matrix-latest.json",
+        " M audit/evidence/docs-feature-spec-latest.json",
+        " M audit/evidence/documentation-audit-latest.json",
+        " M audit/evidence/feature-spec-latest.json",
+        " M audit/evidence/forensic-ai-latest.json",
+        " M audit/evidence/forensic-parse-latest.json",
+        " M audit/evidence/gtm-readiness-latest.json",
+        " M audit/evidence/injection-suite-latest.json",
+        " M audit/evidence/product-roadmap-lane-isolation-latest.json",
         " M audit/pen-test-intake-evidence-2026-05-31.md",
-        " M machine/ci/settlement-commit-latest.json",
-        " M machine/ci/settlement-push-latest.json",
-        " M machine/ci/settlement-story-scope-latest.json",
-        " M operations/coordination/manifest.json",
-        " M platform/scripts/lib/evaluate-gtm-readiness.mjs",
-        " M platform/scripts/lib/evaluate-product-charter.mjs",
-        "?? audit/archive/2026-06-25/independent/",
-        "?? documents/print/output/deals/gtcx-fabr-ts-001-v1-tear-sheet.pdf",
-        "?? platform/scripts/lib/infer-gtm-stage.mjs",
-        "?? workstream/sessions/ledger/7d86fb65-959f-4a27-b4e8-e61bc71c3659.json",
-        "?? workstream/sessions/ledger/ac9d9228-0a91-47a1-ba6e-1450bcafd636.json",
-        "?? workstream/sessions/ledger/c457e6f2-f920-4693-b04b-744036e12e44.json",
-        "?? workstream/sessions/ledger/d2fc3953-4bd5-4173-b9f6-aca1d88a60b2.json"
+        " M deploy/03-platform/scripts/migrate.sh",
+        " M deploy/codebuild/README.md"
       ]
     }
   ],
@@ -213,30 +190,30 @@
   "backlogCandidates": [],
   "trackedItems": {
     "schema": "gtcx://baseline-os/session-tracked-items/v1",
-    "spec": "baseline-os/pm/spec/session-tracked-items.json",
+    "spec": "machine/spec/session-tracked-items.json",
     "agentReference": "workstream/sessions/TRACKED-ITEMS.md",
     "counts": {
-      "featuresWorked": 1,
+      "featuresWorked": 3,
       "bugs": 0,
       "violations": 0,
       "flags": 0,
       "intakeItems": 0,
       "blockers": 1,
       "ciInsights": 0,
-      "gems": 1,
+      "gems": 0,
       "coordination": 0,
       "approvals": 0,
-      "commits": 29,
-      "artifacts": 122,
+      "commits": 11,
+      "artifacts": 77,
       "protocolAdherence": 0,
       "operatorSignals": 0,
       "decisions": 0,
       "compliance": 1
     },
     "measurement": {
-      "commitCount": 29,
-      "pathsCreated": 45,
-      "pathsModified": 77,
+      "commitCount": 11,
+      "pathsCreated": 30,
+      "pathsModified": 47,
       "pathsDeleted": 0,
       "protocolsObserved": 0,
       "protocolsIgnored": 0
@@ -263,6 +240,29 @@
         "label": "Features / stories worked",
         "items": [
           {
+            "id": "adc2cd4a-8926-49f0-992e-b3e7e5004224",
+            "category": "featuresWorked",
+            "label": "Features / stories worked",
+            "type": "p22.head",
+            "summary": "P22 head: P22-FAB-002",
+            "refs": ["P22-FAB-002"],
+            "status": "open",
+            "severity": null,
+            "source": "hook",
+            "at": "2026-07-04T04:15:46.321Z"
+          },
+          {
+            "id": "P22-FAB-002",
+            "category": "featuresWorked",
+            "type": "story",
+            "summary": "Own markets-os deployment infrastructure residual gates",
+            "refs": ["P22-FAB-002"],
+            "status": "in_progress",
+            "severity": null,
+            "source": "P22 agent:next-work",
+            "at": null
+          },
+          {
             "id": "INIT-GTCX-INFRA-SECAS",
             "category": "featuresWorked",
             "type": "task",
@@ -274,7 +274,7 @@
             "at": null
           }
         ],
-        "count": 1
+        "count": 3
       },
       "bugs": {
         "label": "Bugs",
@@ -303,7 +303,7 @@
             "id": "uncommitted-work",
             "category": "blockers",
             "type": "blocker",
-            "summary": "19 uncommitted path(s) in working tree",
+            "summary": "58 uncommitted path(s) in working tree",
             "refs": ["uncommitted-work"],
             "status": "open",
             "severity": null,
@@ -320,20 +320,8 @@
       },
       "gems": {
         "label": "Gems & learning",
-        "items": [
-          {
-            "id": "backlog-clear",
-            "category": "gems",
-            "type": "milestone",
-            "summary": "Compiled backlog has no open stories.",
-            "refs": ["backlog-clear"],
-            "status": "awaiting-input",
-            "severity": null,
-            "source": "P22",
-            "at": null
-          }
-        ],
-        "count": 1
+        "items": [],
+        "count": 0
       },
       "coordination": {
         "label": "Coordination",
@@ -349,618 +337,171 @@
         "label": "Commits",
         "items": [
           {
-            "id": "99dbc599f2629f2071d2998b811a4e9be69059d9",
+            "id": "a30ea27573329832375639f4a7c2fe301f470131",
             "category": "commits",
             "type": "commit.session",
-            "summary": "chore(ops): refresh fleet evidence witnesses and blocker register",
-            "refs": ["99dbc599f262"],
+            "summary": "chore(agent): add constitution:read-witness pnpm alias",
+            "refs": ["a30ea2757332"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-26 02:18:22 +0200",
+            "at": "2026-07-04 10:49:19 +0200",
             "meta": {
-              "fullSha": "99dbc599f2629f2071d2998b811a4e9be69059d9"
+              "fullSha": "a30ea27573329832375639f4a7c2fe301f470131"
             }
           },
           {
-            "id": "764a62f36e27e40dc173f6c8e4f941eb513f01dd",
+            "id": "6d4e667a26161a65c042c6db5d36433a8dbb5adf",
             "category": "commits",
             "type": "commit.session",
-            "summary": "chore(evidence): refresh fabric-ops policy contract witness",
-            "refs": ["764a62f36e27"],
+            "summary": "chore(deployment): rollout baseline-os + ratchet coverage floor to 30%",
+            "refs": ["6d4e667a2616"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-26 02:12:14 +0200",
+            "at": "2026-07-04 09:21:17 +0200",
             "meta": {
-              "fullSha": "764a62f36e27e40dc173f6c8e4f941eb513f01dd"
+              "fullSha": "6d4e667a26161a65c042c6db5d36433a8dbb5adf"
             }
           },
           {
-            "id": "8b89e9718303b402331395030d333c3180c8de44",
+            "id": "8c5e3a4f3487f5aa93ff023cb50cbe98408a5bb8",
             "category": "commits",
             "type": "commit.session",
-            "summary": "chore(coordination): sync fleet unblock register with JSON state",
-            "refs": ["8b89e9718303"],
+            "summary": "chore(deployment): rollout markets-os + ratchet coverage floor to 25%",
+            "refs": ["8c5e3a4f3487"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-26 02:04:46 +0200",
+            "at": "2026-07-04 08:50:29 +0200",
             "meta": {
-              "fullSha": "8b89e9718303b402331395030d333c3180c8de44"
+              "fullSha": "8c5e3a4f3487f5aa93ff023cb50cbe98408a5bb8"
             }
           },
           {
-            "id": "ec73950737ea483b4080c163c11a2f7ba2cb746f",
+            "id": "68ec283207d64fd1ffd3fe2372b241e7eded955b",
             "category": "commits",
             "type": "commit.session",
-            "summary": "docs(coordination): P24 correction — fabric-os open items already done",
-            "refs": ["ec73950737ea"],
+            "summary": "feat(deployment): make fleet rollout safe-by-construction + tested",
+            "refs": ["68ec283207d6"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-26 01:57:22 +0200",
+            "at": "2026-07-04 08:49:24 +0200",
             "meta": {
-              "fullSha": "ec73950737ea483b4080c163c11a2f7ba2cb746f"
+              "fullSha": "68ec283207d64fd1ffd3fe2372b241e7eded955b"
             }
           },
           {
-            "id": "269a4391d1e094bbce1a64c59def6a7a35ee1b2a",
+            "id": "8885d0e6fe902a6898415d55eeedb0c51c7c5071",
             "category": "commits",
             "type": "commit.session",
-            "summary": "chore(evidence): refresh MPR witnesses after F-prod-06 documentation",
-            "refs": ["269a4391d1e0"],
+            "summary": "feat(deployment): no-regression fleet strategy-coverage gate + rollout doc",
+            "refs": ["8885d0e6fe90"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-25 19:26:36 +0200",
+            "at": "2026-07-04 08:32:43 +0200",
             "meta": {
-              "fullSha": "269a4391d1e094bbce1a64c59def6a7a35ee1b2a"
+              "fullSha": "8885d0e6fe902a6898415d55eeedb0c51c7c5071"
             }
           },
           {
-            "id": "424fbf8e60891b9df4601c193336774e6c3ee746",
+            "id": "709c30aad5c0983b9dbd03db4a07b54be3dae914",
             "category": "commits",
             "type": "commit.session",
-            "summary": "feat(coordination): add F-prod-06 production HTTPS blocker state and runbook",
-            "refs": ["424fbf8e6089"],
+            "summary": "fix(deployment): rollout skips fabric-os (owns richer hand-authored partial)",
+            "refs": ["709c30aad5c0"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-25 19:25:16 +0200",
+            "at": "2026-07-04 07:48:38 +0200",
             "meta": {
-              "fullSha": "424fbf8e60891b9df4601c193336774e6c3ee746"
+              "fullSha": "709c30aad5c0983b9dbd03db4a07b54be3dae914"
             }
           },
           {
-            "id": "3d5c58e4cb826a7c57f2fbc45b472ccad4e5d58b",
+            "id": "28566ec0f4f18da3cb1d4d5a16454ca162ba3169",
             "category": "commits",
             "type": "commit.session",
-            "summary": "chore(evidence): refresh MPR + validation witnesses after FB-002 delivery",
-            "refs": ["3d5c58e4cb82"],
+            "summary": "feat(deployment): fleet rollout tool for strategy auto-load",
+            "refs": ["28566ec0f4f1"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-25 19:13:18 +0200",
+            "at": "2026-07-04 07:44:52 +0200",
             "meta": {
-              "fullSha": "3d5c58e4cb826a7c57f2fbc45b472ccad4e5d58b"
+              "fullSha": "28566ec0f4f18da3cb1d4d5a16454ca162ba3169"
             }
           },
           {
-            "id": "d2a944448388c813224de3e91c4b87616d4ad79f",
+            "id": "22e6b764d2382a81ace5b05135f0b49c6c7114ca",
             "category": "commits",
             "type": "commit.session",
-            "summary": "ci(security): pin actions/checkout SHA in markets-os staging verify workflow",
-            "refs": ["d2a944448388"],
+            "summary": "feat(deployment): fleet role-drift guard + strategy-load coverage audit",
+            "refs": ["22e6b764d238"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-25 19:11:15 +0200",
+            "at": "2026-07-04 07:40:02 +0200",
             "meta": {
-              "fullSha": "d2a944448388c813224de3e91c4b87616d4ad79f"
+              "fullSha": "22e6b764d2382a81ace5b05135f0b49c6c7114ca"
             }
           },
           {
-            "id": "8017ccc147b733e6a7584af029ad9166a489e391",
+            "id": "e7af289f205b275f92ec9132e72dbc7cfa5c69b2",
             "category": "commits",
             "type": "commit.session",
-            "summary": "feat(coordination): cross-repo blocker discovery state machine",
-            "refs": ["8017ccc147b7"],
+            "summary": "feat(deployment): gate infra-strategy drift in loaded agent surfaces",
+            "refs": ["e7af289f205b"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-25 19:09:12 +0200",
+            "at": "2026-07-04 07:36:07 +0200",
             "meta": {
-              "fullSha": "8017ccc147b733e6a7584af029ad9166a489e391"
+              "fullSha": "e7af289f205b275f92ec9132e72dbc7cfa5c69b2"
             }
           },
           {
-            "id": "85078d7fc26cf49f8a36c5ac62ec96021c217aa6",
+            "id": "bf25e0dab61f9d65b6b34fd38fd22bd029b597a8",
             "category": "commits",
             "type": "commit.session",
-            "summary": "feat(ops): FB-002 griot-ai HTTPS runbook + verification probe",
-            "refs": ["85078d7fc26c"],
+            "summary": "docs(agents): auto-load deployment strategy into all agent surfaces",
+            "refs": ["bf25e0dab61f"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-25 19:08:50 +0200",
+            "at": "2026-07-04 07:33:52 +0200",
             "meta": {
-              "fullSha": "85078d7fc26cf49f8a36c5ac62ec96021c217aa6"
+              "fullSha": "bf25e0dab61f9d65b6b34fd38fd22bd029b597a8"
             }
           },
           {
-            "id": "94e67376869a1a65ef3d058221e8e15a32e517a0",
+            "id": "f7b7bf46dc4c3a436d3c261b4d6c1164671d3295",
             "category": "commits",
             "type": "commit.session",
-            "summary": "feat(infra): FB-002 griot-ai HTTPS ACM certificate + ALB ingress IaC",
-            "refs": ["94e67376869a"],
+            "summary": "fix(agent-start): sync satellite session-start from canonical template",
+            "refs": ["f7b7bf46dc4c"],
             "status": "resolved",
             "severity": null,
             "source": "git",
-            "at": "2026-06-25 19:08:36 +0200",
+            "at": "2026-07-04 06:19:19 +0200",
             "meta": {
-              "fullSha": "94e67376869a1a65ef3d058221e8e15a32e517a0"
-            }
-          },
-          {
-            "id": "bb907f52c37ba6e448ed1641686b28392f8ff800",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "docs(coordination): update markets-os staging API handoff with operator prerequisite",
-            "refs": ["bb907f52c37b"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 14:46:29 +0200",
-            "meta": {
-              "fullSha": "bb907f52c37ba6e448ed1641686b28392f8ff800"
-            }
-          },
-          {
-            "id": "59df9f41539475ded34ea3eafbe4455c7ae23276",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "feat(operations): add markets-os staging chain verification, runbook, protocol, and CI gate",
-            "refs": ["59df9f415394"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 13:21:31 +0200",
-            "meta": {
-              "fullSha": "59df9f41539475ded34ea3eafbe4455c7ae23276"
-            }
-          },
-          {
-            "id": "e51604dad6df5a1980bc73fa5245a47f0c19c5f5",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "docs(operations): add fleet QA report across security, compliance, gtm, revenue",
-            "refs": ["e51604dad6df"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 12:37:53 +0200",
-            "meta": {
-              "fullSha": "e51604dad6df5a1980bc73fa5245a47f0c19c5f5"
-            }
-          },
-          {
-            "id": "0967173273ecffb40caf26b408e9dbaed8c4bf6f",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "chore(audit): refresh evidence witnesses after ops-function QA",
-            "refs": ["0967173273ec"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 12:31:19 +0200",
-            "meta": {
-              "fullSha": "0967173273ecffb40caf26b408e9dbaed8c4bf6f"
-            }
-          },
-          {
-            "id": "c6b8ec055ee16c38e35aa6040c56b3ed4f3a7e9f",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "fix(operations): add daas cards, assurance indexes, and legal-friction bridge path",
-            "refs": ["c6b8ec055ee1"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 12:29:01 +0200",
-            "meta": {
-              "fullSha": "c6b8ec055ee16c38e35aa6040c56b3ed4f3a7e9f"
-            }
-          },
-          {
-            "id": "04c71c5c0bddc042c65ee0e6eb02a5a1ef8b47a0",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "feat(fleet-health): add exploration-os verifier to cross-repo health probe",
-            "refs": ["04c71c5c0bdd"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 12:22:24 +0200",
-            "meta": {
-              "fullSha": "04c71c5c0bddc042c65ee0e6eb02a5a1ef8b47a0"
-            }
-          },
-          {
-            "id": "a8115f49fc6dcd4907936f7887040d9913772738",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "docs(operations): add assurance runbooks and refresh mpr repo witness",
-            "refs": ["a8115f49fc6d"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 12:13:12 +0200",
-            "meta": {
-              "fullSha": "a8115f49fc6dcd4907936f7887040d9913772738"
-            }
-          },
-          {
-            "id": "c7c71c3a205915af0fdb91a58991207e93c4c0e2",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "chore(operations): wire attestation and assurance gates, runners, and evidence indexes",
-            "refs": ["c7c71c3a2059"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 12:13:04 +0200",
-            "meta": {
-              "fullSha": "c7c71c3a205915af0fdb91a58991207e93c4c0e2"
-            }
-          },
-          {
-            "id": "b941fa7be6772b65f5dfe1b0a519586c84a0ccbc",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "chore(operations): populate security, compliance, gtm, and assurance manifests",
-            "refs": ["b941fa7be677"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 12:12:57 +0200",
-            "meta": {
-              "fullSha": "b941fa7be6772b65f5dfe1b0a519586c84a0ccbc"
-            }
-          },
-          {
-            "id": "8ba08371d04b028a4da4fc083eb861d616f9cc8d",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "feat(infra): markets-os staging API credential chain (PROD-READY-005)",
-            "refs": ["8ba08371d04b"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 11:58:04 +0200",
-            "meta": {
-              "fullSha": "8ba08371d04b028a4da4fc083eb861d616f9cc8d"
-            }
-          },
-          {
-            "id": "ac49eb73bf70bfed7e4c235079af3d051742d2dd",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "docs(coordination): mark bridge-os unlock done in fleet-unblock register",
-            "refs": ["ac49eb73bf70"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 11:48:20 +0200",
-            "meta": {
-              "fullSha": "ac49eb73bf70bfed7e4c235079af3d051742d2dd"
-            }
-          },
-          {
-            "id": "f21104ae306458447d668ec5a55f0584ace569b8",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "docs(coordination): terminal-os unlock complete, advance backlog to bridge-os",
-            "refs": ["f21104ae3064"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 11:29:45 +0200",
-            "meta": {
-              "fullSha": "f21104ae306458447d668ec5a55f0584ace569b8"
-            }
-          },
-          {
-            "id": "dadc53ed47582b5496e3ee8d2db502ae6643f62a",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "docs(coordination): fleet unblock register, CI spec, retrospective + backlog",
-            "refs": ["dadc53ed4758"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 08:17:00 +0200",
-            "meta": {
-              "fullSha": "dadc53ed47582b5496e3ee8d2db502ae6643f62a"
-            }
-          },
-          {
-            "id": "1328807fa75400ace3ed3f41a7e3bbe5bcbc36e1",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "chore(coordination): append markets-os IR-006 blocker re-verification",
-            "refs": ["1328807fa754"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 07:59:25 +0200",
-            "meta": {
-              "fullSha": "1328807fa75400ace3ed3f41a7e3bbe5bcbc36e1"
-            }
-          },
-          {
-            "id": "1a65951345dd5c3eb41883b6fc29c6e48aadc91c",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "chore(baseline): refresh session, frame, and forensic context",
-            "refs": ["1a65951345dd"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 07:38:54 +0200",
-            "meta": {
-              "fullSha": "1a65951345dd5c3eb41883b6fc29c6e48aadc91c"
-            }
-          },
-          {
-            "id": "09a3b555289b1a68daedea9015b7bf6f0a09e2d1",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "chore(machine): refresh operations machine backlog",
-            "refs": ["09a3b555289b"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 07:38:48 +0200",
-            "meta": {
-              "fullSha": "09a3b555289b1a68daedea9015b7bf6f0a09e2d1"
-            }
-          },
-          {
-            "id": "e40b2ce04939e6c79039eb400c2991c794f45701",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "chore(machine): refresh canon bundles, registry, and ci witnesses",
-            "refs": ["e40b2ce04939"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 07:38:43 +0200",
-            "meta": {
-              "fullSha": "e40b2ce04939e6c79039eb400c2991c794f45701"
-            }
-          },
-          {
-            "id": "f5126a2e7ec929b909b5419676a4a0fa09724814",
-            "category": "commits",
-            "type": "commit.session",
-            "summary": "chore(audit): refresh audit evidence and cross-repo log",
-            "refs": ["f5126a2e7ec9"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git",
-            "at": "2026-06-25 07:38:37 +0200",
-            "meta": {
-              "fullSha": "f5126a2e7ec929b909b5419676a4a0fa09724814"
+              "fullSha": "f7b7bf46dc4c3a436d3c261b4d6c1164671d3295"
             }
           }
         ],
-        "count": 29
+        "count": 11
       },
       "artifacts": {
         "label": "Files & folders",
         "items": [
           {
-            "id": ".baseline/experience/forensic-solicitation.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/experience/forensic-solicitation.json",
-            "refs": [".baseline/experience/forensic-solicitation.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/forensic-ai/ambient-context.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/forensic-ai/ambient-context.json",
-            "refs": [".baseline/forensic-ai/ambient-context.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/forensic-ai/latest-run.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/forensic-ai/latest-run.json",
-            "refs": [".baseline/forensic-ai/latest-run.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/forensic-ai/parse-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/forensic-ai/parse-latest.json",
-            "refs": [".baseline/forensic-ai/parse-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/frame/active-stack.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/frame/active-stack.json",
-            "refs": [".baseline/frame/active-stack.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/frame/graph.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/frame/graph.json",
-            "refs": [".baseline/frame/graph.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/frame/question-catalog.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/frame/question-catalog.json",
-            "refs": [".baseline/frame/question-catalog.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/memory/session-last-start.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/memory/session-last-start.json",
-            "refs": [".baseline/memory/session-last-start.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/memory/session.md",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/memory/session.md",
-            "refs": [".baseline/memory/session.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/session/ego-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/session/ego-latest.json",
-            "refs": [".baseline/session/ego-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".baseline/session/ego-latest.md",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .baseline/session/ego-latest.md",
-            "refs": [".baseline/session/ego-latest.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": ".github/workflows/markets-os-staging-chain-verify.yml",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: .github/workflows/markets-os-staging-chain-verify.yml",
-            "refs": [".github/workflows/markets-os-staging-chain-verify.yml"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/archive/2026-06-25/independent/",
-            "category": "artifacts",
-            "type": "artifact.folder",
-            "summary": "created: audit/archive/2026-06-25/independent/ (uncommitted)",
-            "refs": ["audit/archive/2026-06-25/independent/"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "folder",
-              "gitStatus": "??"
-            }
-          },
-          {
-            "id": "audit/archive/2026-06-25/no-bullshit-gtm-full-audit-2026-06-25.md",
+            "id": ".agent/deployment-strategy-pointer.md",
             "category": "artifacts",
             "type": "artifact.file.created",
-            "summary": "created: audit/archive/2026-06-25/no-bullshit-gtm-full-audit-2026-06-25.md",
-            "refs": ["audit/archive/2026-06-25/no-bullshit-gtm-full-audit-2026-06-25.md"],
+            "summary": "created: .agent/deployment-strategy-pointer.md",
+            "refs": [".agent/deployment-strategy-pointer.md"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -971,11 +512,11 @@
             }
           },
           {
-            "id": "audit/evidence/compliance-pillar-latest.json",
+            "id": ".agent/targets.json",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/compliance-pillar-latest.json",
-            "refs": ["audit/evidence/compliance-pillar-latest.json"],
+            "summary": "modified: .agent/targets.json",
+            "refs": [".agent/targets.json"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -986,11 +527,11 @@
             }
           },
           {
-            "id": "audit/evidence/compliance-rubric-latest.json",
+            "id": ".claude/CLAUDE.md",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/compliance-rubric-latest.json",
-            "refs": ["audit/evidence/compliance-rubric-latest.json"],
+            "summary": "modified: .claude/CLAUDE.md",
+            "refs": [".claude/CLAUDE.md"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -1001,14 +542,89 @@
             }
           },
           {
-            "id": "audit/evidence/craft-pillar-latest.json",
+            "id": ".cursor/rules/main.mdc",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/craft-pillar-latest.json",
-            "refs": ["audit/evidence/craft-pillar-latest.json"],
+            "summary": "modified: .cursor/rules/main.mdc",
+            "refs": [".cursor/rules/main.mdc"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": ".gemini/GEMINI.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: .gemini/GEMINI.md",
+            "refs": [".gemini/GEMINI.md"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": ".kimi/AGENTS.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: .kimi/AGENTS.md",
+            "refs": [".kimi/AGENTS.md"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "AGENTS.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: AGENTS.md",
+            "refs": ["AGENTS.md"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/ai-agentic-profile-check-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: audit/evidence/ai-agentic-profile-check-latest.json (uncommitted)",
+            "refs": ["audit/evidence/ai-agentic-profile-check-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "audit/evidence/betsi-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/betsi-latest.json (uncommitted)",
+            "refs": ["audit/evidence/betsi-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
             "at": null,
             "meta": {
               "kind": "file",
@@ -1019,11 +635,11 @@
             "id": "audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json",
+            "summary": "modified: audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json (uncommitted)",
             "refs": ["audit/evidence/cross-repo-health/cross-repo-health-probe-latest.json"],
-            "status": "resolved",
+            "status": "open",
             "severity": null,
-            "source": "git-log",
+            "source": "git-status",
             "at": null,
             "meta": {
               "kind": "file",
@@ -1031,11 +647,11 @@
             }
           },
           {
-            "id": "audit/evidence/daas-cards-check-latest.json",
+            "id": "audit/evidence/deployment-fleet-matrix-latest.json",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/daas-cards-check-latest.json",
-            "refs": ["audit/evidence/daas-cards-check-latest.json"],
+            "summary": "modified: audit/evidence/deployment-fleet-matrix-latest.json",
+            "refs": ["audit/evidence/deployment-fleet-matrix-latest.json"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -1046,11 +662,11 @@
             }
           },
           {
-            "id": "audit/evidence/documentation-audit-latest.json",
+            "id": "audit/evidence/deployment-fleet-surface-sync-latest.json",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/documentation-audit-latest.json",
-            "refs": ["audit/evidence/documentation-audit-latest.json"],
+            "summary": "modified: audit/evidence/deployment-fleet-surface-sync-latest.json",
+            "refs": ["audit/evidence/deployment-fleet-surface-sync-latest.json"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -1061,827 +677,11 @@
             }
           },
           {
-            "id": "audit/evidence/fabric-assurance-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/fabric-assurance-latest.json",
-            "refs": ["audit/evidence/fabric-assurance-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/fabric-ops-policy-contract-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/fabric-ops-policy-contract-latest.json",
-            "refs": ["audit/evidence/fabric-ops-policy-contract-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/fleet-diagnostic-snapshot-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/fleet-diagnostic-snapshot-latest.json",
-            "refs": ["audit/evidence/fleet-diagnostic-snapshot-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/forensic-ai-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/forensic-ai-latest.json",
-            "refs": ["audit/evidence/forensic-ai-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/forensic-parse-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/forensic-parse-latest.json",
-            "refs": ["audit/evidence/forensic-parse-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/gtm-goal-report-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/gtm-goal-report-latest.json",
-            "refs": ["audit/evidence/gtm-goal-report-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/gtm-progress-report-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/gtm-progress-report-latest.json",
-            "refs": ["audit/evidence/gtm-progress-report-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/gtm-readiness-check-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/gtm-readiness-check-latest.json",
-            "refs": ["audit/evidence/gtm-readiness-check-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/gtm-readiness-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/gtm-readiness-latest.json",
-            "refs": ["audit/evidence/gtm-readiness-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/gtm-status-report-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/gtm-status-report-latest.json",
-            "refs": ["audit/evidence/gtm-status-report-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/injection-suite-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/injection-suite-latest.json",
-            "refs": ["audit/evidence/injection-suite-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/legal-friction-check-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/legal-friction-check-latest.json",
-            "refs": ["audit/evidence/legal-friction-check-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/markets-os-staging-chain-verify-latest.json",
+            "id": "audit/evidence/deployment-status-report-latest.json",
             "category": "artifacts",
             "type": "artifact.file.created",
-            "summary": "created: audit/evidence/markets-os-staging-chain-verify-latest.json",
-            "refs": ["audit/evidence/markets-os-staging-chain-verify-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "audit/evidence/mpr-repo-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/mpr-repo-latest.json",
-            "refs": ["audit/evidence/mpr-repo-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/product-roadmap-lane-isolation-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/product-roadmap-lane-isolation-latest.json",
-            "refs": ["audit/evidence/product-roadmap-lane-isolation-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/revops-friction-check-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/revops-friction-check-latest.json",
-            "refs": ["audit/evidence/revops-friction-check-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/technical-excellence-pillar-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/technical-excellence-pillar-latest.json",
-            "refs": ["audit/evidence/technical-excellence-pillar-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/trust-safety-pillar-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/trust-safety-pillar-latest.json",
-            "refs": ["audit/evidence/trust-safety-pillar-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/evidence/world-class-pillar-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/evidence/world-class-pillar-latest.json",
-            "refs": ["audit/evidence/world-class-pillar-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "audit/pen-test-intake-evidence-2026-05-31.md",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: audit/pen-test-intake-evidence-2026-05-31.md",
-            "refs": ["audit/pen-test-intake-evidence-2026-05-31.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "deploy/03-platform/scripts/staging/populate-markets-os-staging-sm.sh",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: deploy/03-platform/scripts/staging/populate-markets-os-staging-sm.sh",
-            "refs": ["deploy/03-platform/scripts/staging/populate-markets-os-staging-sm.sh"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "deploy/kubernetes/overlays/staging/griot-ai/ingress.yaml",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: deploy/kubernetes/overlays/staging/griot-ai/ingress.yaml",
-            "refs": ["deploy/kubernetes/overlays/staging/griot-ai/ingress.yaml"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "deploy/kubernetes/overlays/staging/markets-os/external-secret.yaml",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: deploy/kubernetes/overlays/staging/markets-os/external-secret.yaml",
-            "refs": ["deploy/kubernetes/overlays/staging/markets-os/external-secret.yaml"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "deploy/kubernetes/overlays/staging/markets-os/kustomization.yaml",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: deploy/kubernetes/overlays/staging/markets-os/kustomization.yaml",
-            "refs": ["deploy/kubernetes/overlays/staging/markets-os/kustomization.yaml"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "deploy/kubernetes/overlays/staging/markets-os/secret-store.yaml",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: deploy/kubernetes/overlays/staging/markets-os/secret-store.yaml",
-            "refs": ["deploy/kubernetes/overlays/staging/markets-os/secret-store.yaml"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "deploy/terraform/environments/staging/main.tf",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: deploy/terraform/environments/staging/main.tf",
-            "refs": ["deploy/terraform/environments/staging/main.tf"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "deploy/terraform/modules/griot-ai-ingress/main.tf",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: deploy/terraform/modules/griot-ai-ingress/main.tf",
-            "refs": ["deploy/terraform/modules/griot-ai-ingress/main.tf"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "deploy/terraform/modules/griot-ai-ingress/outputs.tf",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: deploy/terraform/modules/griot-ai-ingress/outputs.tf",
-            "refs": ["deploy/terraform/modules/griot-ai-ingress/outputs.tf"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "deploy/terraform/modules/griot-ai-ingress/variables.tf",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: deploy/terraform/modules/griot-ai-ingress/variables.tf",
-            "refs": ["deploy/terraform/modules/griot-ai-ingress/variables.tf"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "deploy/terraform/modules/secrets/markets-os.tf",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: deploy/terraform/modules/secrets/markets-os.tf",
-            "refs": ["deploy/terraform/modules/secrets/markets-os.tf"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "deploy/terraform/modules/secrets/variables.tf",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: deploy/terraform/modules/secrets/variables.tf",
-            "refs": ["deploy/terraform/modules/secrets/variables.tf"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "docs/operations/coordination/cross-repo-agent-log.md",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: docs/operations/coordination/cross-repo-agent-log.md",
-            "refs": ["docs/operations/coordination/cross-repo-agent-log.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "docs/operations/coordination/fabric-os-blocking-retrospective-2026-06-25.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/coordination/fabric-os-blocking-retrospective-2026-06-25.md",
-            "refs": ["docs/operations/coordination/fabric-os-blocking-retrospective-2026-06-25.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/coordination/fabric-os-fleet-unblock-register-2026-06-25.md",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: docs/operations/coordination/fabric-os-fleet-unblock-register-2026-06-25.md",
-            "refs": ["docs/operations/coordination/fabric-os-fleet-unblock-register-2026-06-25.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "docs/operations/coordination/fabric-os-proactive-nonblocking-ci-spec-2026-06-25.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/coordination/fabric-os-proactive-nonblocking-ci-spec-2026-06-25.md",
-            "refs": [
-              "docs/operations/coordination/fabric-os-proactive-nonblocking-ci-spec-2026-06-25.md"
-            ],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/coordination/fleet-qa-report-2026-06-25.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/coordination/fleet-qa-report-2026-06-25.md",
-            "refs": ["docs/operations/coordination/fleet-qa-report-2026-06-25.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/coordination/inbound/from-markets-os-s120-05-staging-api-preflight-response-2026-06-25.md",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: docs/operations/coordination/inbound/from-markets-os-s120-05-staging-api-preflight-response-2026-06-25.md",
-            "refs": [
-              "docs/operations/coordination/inbound/from-markets-os-s120-05-staging-api-preflight-response-2026-06-25.md"
-            ],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "docs/operations/coordination/outbound/to-agile-os-open-items-correction-2026-06-25.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/coordination/outbound/to-agile-os-open-items-correction-2026-06-25.md",
-            "refs": [
-              "docs/operations/coordination/outbound/to-agile-os-open-items-correction-2026-06-25.md"
-            ],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/daas/cards/compliance-os.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/daas/cards/compliance-os.md",
-            "refs": ["docs/operations/daas/cards/compliance-os.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/daas/cards/markets-os.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/daas/cards/markets-os.md",
-            "refs": ["docs/operations/daas/cards/markets-os.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/daas/cards/README.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/daas/cards/README.md",
-            "refs": ["docs/operations/daas/cards/README.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/daas/cards/terminal-os.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/daas/cards/terminal-os.md",
-            "refs": ["docs/operations/daas/cards/terminal-os.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/daas/README.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/daas/README.md",
-            "refs": ["docs/operations/daas/README.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/protocols/cross-repo-blocker-discovery.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/protocols/cross-repo-blocker-discovery.md",
-            "refs": ["docs/operations/protocols/cross-repo-blocker-discovery.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/protocols/staging-credential-chain.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/protocols/staging-credential-chain.md",
-            "refs": ["docs/operations/protocols/staging-credential-chain.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/runbooks/assurance/attestation.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/runbooks/assurance/attestation.md",
-            "refs": ["docs/operations/runbooks/assurance/attestation.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/runbooks/assurance/legal-dpa.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/runbooks/assurance/legal-dpa.md",
-            "refs": ["docs/operations/runbooks/assurance/legal-dpa.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/runbooks/assurance/pen-test.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/runbooks/assurance/pen-test.md",
-            "refs": ["docs/operations/runbooks/assurance/pen-test.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/runbooks/assurance/pilot.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/runbooks/assurance/pilot.md",
-            "refs": ["docs/operations/runbooks/assurance/pilot.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/runbooks/assurance/README.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/runbooks/assurance/README.md",
-            "refs": ["docs/operations/runbooks/assurance/README.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/runbooks/assurance/soc2.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/runbooks/assurance/soc2.md",
-            "refs": ["docs/operations/runbooks/assurance/soc2.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/runbooks/griot-ai-https-production.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/runbooks/griot-ai-https-production.md",
-            "refs": ["docs/operations/runbooks/griot-ai-https-production.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/runbooks/griot-ai-https.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/runbooks/griot-ai-https.md",
-            "refs": ["docs/operations/runbooks/griot-ai-https.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "docs/operations/runbooks/markets-os-staging-api-chain.md",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: docs/operations/runbooks/markets-os-staging-api-chain.md",
-            "refs": ["docs/operations/runbooks/markets-os-staging-api-chain.md"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "documents/print/output/deals/gtcx-fabr-ts-001-v1-tear-sheet.pdf",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: documents/print/output/deals/gtcx-fabr-ts-001-v1-tear-sheet.pdf (uncommitted)",
-            "refs": ["documents/print/output/deals/gtcx-fabr-ts-001-v1-tear-sheet.pdf"],
+            "summary": "created: audit/evidence/deployment-status-report-latest.json (uncommitted)",
+            "refs": ["audit/evidence/deployment-status-report-latest.json"],
             "status": "open",
             "severity": null,
             "source": "git-status",
@@ -1892,341 +692,26 @@
             }
           },
           {
-            "id": "machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/charter.json",
+            "id": "audit/evidence/deployment-surface-sync-check-latest.json",
             "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/charter.json",
-            "refs": ["machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/charter.json"],
+            "type": "artifact.file.created",
+            "summary": "created: audit/evidence/deployment-surface-sync-check-latest.json",
+            "refs": ["audit/evidence/deployment-surface-sync-check-latest.json"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
             "at": null,
             "meta": {
               "kind": "file",
-              "gitStatus": "M"
+              "gitStatus": "A"
             }
           },
           {
-            "id": "machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/dod.json",
+            "id": "audit/evidence/docs-feature-spec-latest.json",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/dod.json",
-            "refs": ["machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/dod.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/experience.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/experience.json",
-            "refs": ["machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/experience.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/manifest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/manifest.json",
-            "refs": ["machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/manifest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/requirements.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/requirements.json",
-            "refs": ["machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/requirements.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/uat.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/uat.json",
-            "refs": ["machine/canon/bundles/FEAT-FABRIC-OPS-ASSURANCE/uat.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/canon/composition/features-index.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/canon/composition/features-index.json",
-            "refs": ["machine/canon/composition/features-index.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/canon/registry.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/canon/registry.json",
-            "refs": ["machine/canon/registry.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/ci/canon-synthesize-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/ci/canon-synthesize-latest.json",
-            "refs": ["machine/ci/canon-synthesize-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/ci/settlement-commit-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/ci/settlement-commit-latest.json",
-            "refs": ["machine/ci/settlement-commit-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/ci/settlement-push-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/ci/settlement-push-latest.json",
-            "refs": ["machine/ci/settlement-push-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "machine/ci/settlement-story-scope-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: machine/ci/settlement-story-scope-latest.json",
-            "refs": ["machine/ci/settlement-story-scope-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/assurance/evidence-index.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/assurance/evidence-index.json",
-            "refs": ["operations/assurance/evidence-index.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/assurance/gates.local.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/assurance/gates.local.json",
-            "refs": ["operations/assurance/gates.local.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/assurance/programs.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/assurance/programs.json",
-            "refs": ["operations/assurance/programs.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/attestation/evidence-index.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/attestation/evidence-index.json",
-            "refs": ["operations/attestation/evidence-index.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/attestation/gates.local.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/attestation/gates.local.json",
-            "refs": ["operations/attestation/gates.local.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/attestation/runners.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/attestation/runners.json",
-            "refs": ["operations/attestation/runners.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/attestation/witness/evidence-index.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/attestation/witness/evidence-index.json",
-            "refs": ["operations/attestation/witness/evidence-index.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/compliance/evidence-index.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/compliance/evidence-index.json",
-            "refs": ["operations/compliance/evidence-index.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/compliance/gaps.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/compliance/gaps.json",
-            "refs": ["operations/compliance/gaps.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/coordination/fleet-blocker-state.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/coordination/fleet-blocker-state.json",
-            "refs": ["operations/coordination/fleet-blocker-state.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "operations/coordination/manifest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/coordination/manifest.json (uncommitted)",
-            "refs": ["operations/coordination/manifest.json"],
+            "summary": "modified: audit/evidence/docs-feature-spec-latest.json (uncommitted)",
+            "refs": ["audit/evidence/docs-feature-spec-latest.json"],
             "status": "open",
             "severity": null,
             "source": "git-status",
@@ -2237,11 +722,416 @@
             }
           },
           {
-            "id": "operations/gtm/scope.json",
+            "id": "audit/evidence/documentation-audit-latest.json",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: operations/gtm/scope.json",
-            "refs": ["operations/gtm/scope.json"],
+            "summary": "modified: audit/evidence/documentation-audit-latest.json (uncommitted)",
+            "refs": ["audit/evidence/documentation-audit-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/feature-spec-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/feature-spec-latest.json (uncommitted)",
+            "refs": ["audit/evidence/feature-spec-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/forensic-ai-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/forensic-ai-latest.json (uncommitted)",
+            "refs": ["audit/evidence/forensic-ai-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/forensic-parse-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/forensic-parse-latest.json (uncommitted)",
+            "refs": ["audit/evidence/forensic-parse-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/gtm-goal-report-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: audit/evidence/gtm-goal-report-latest.json (uncommitted)",
+            "refs": ["audit/evidence/gtm-goal-report-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "audit/evidence/gtm-progress-report-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: audit/evidence/gtm-progress-report-latest.json (uncommitted)",
+            "refs": ["audit/evidence/gtm-progress-report-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "audit/evidence/gtm-readiness-check-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: audit/evidence/gtm-readiness-check-latest.json (uncommitted)",
+            "refs": ["audit/evidence/gtm-readiness-check-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "audit/evidence/gtm-readiness-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/gtm-readiness-latest.json (uncommitted)",
+            "refs": ["audit/evidence/gtm-readiness-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/gtm-status-report-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: audit/evidence/gtm-status-report-latest.json (uncommitted)",
+            "refs": ["audit/evidence/gtm-status-report-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "audit/evidence/injection-suite-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/injection-suite-latest.json (uncommitted)",
+            "refs": ["audit/evidence/injection-suite-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/evidence/product-roadmap-lane-isolation-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/evidence/product-roadmap-lane-isolation-latest.json (uncommitted)",
+            "refs": ["audit/evidence/product-roadmap-lane-isolation-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/pen-test-intake-evidence-2026-05-31.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: audit/pen-test-intake-evidence-2026-05-31.md (uncommitted)",
+            "refs": ["audit/pen-test-intake-evidence-2026-05-31.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "audit/reports/deployment-status-report-latest.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: audit/reports/deployment-status-report-latest.md (uncommitted)",
+            "refs": ["audit/reports/deployment-status-report-latest.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "baseline/memory/session.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: baseline/memory/session.md (uncommitted)",
+            "refs": ["baseline/memory/session.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/03-platform/scripts/migrate.sh",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/03-platform/scripts/migrate.sh (uncommitted)",
+            "refs": ["deploy/03-platform/scripts/migrate.sh"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/codebuild/image-buildspec.yml",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: deploy/codebuild/image-buildspec.yml (uncommitted)",
+            "refs": ["deploy/codebuild/image-buildspec.yml"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "deploy/codebuild/README.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/codebuild/README.md (uncommitted)",
+            "refs": ["deploy/codebuild/README.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/kubernetes/overlays/staging/anomaly-detector-patch.yaml",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/kubernetes/overlays/staging/anomaly-detector-patch.yaml (uncommitted)",
+            "refs": ["deploy/kubernetes/overlays/staging/anomaly-detector-patch.yaml"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/kubernetes/overlays/staging/griot-ai/ingress.yaml",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/kubernetes/overlays/staging/griot-ai/ingress.yaml (uncommitted)",
+            "refs": ["deploy/kubernetes/overlays/staging/griot-ai/ingress.yaml"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/kubernetes/overlays/staging/griot-ai/kustomization.yaml",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/kubernetes/overlays/staging/griot-ai/kustomization.yaml (uncommitted)",
+            "refs": ["deploy/kubernetes/overlays/staging/griot-ai/kustomization.yaml"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/kubernetes/overlays/staging/kustomization.yaml",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/kubernetes/overlays/staging/kustomization.yaml (uncommitted)",
+            "refs": ["deploy/kubernetes/overlays/staging/kustomization.yaml"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/kubernetes/overlays/staging/markets-ingress.yaml",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: deploy/kubernetes/overlays/staging/markets-ingress.yaml (uncommitted)",
+            "refs": ["deploy/kubernetes/overlays/staging/markets-ingress.yaml"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "deploy/kubernetes/overlays/staging/terminal-os/ingress.yaml",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/kubernetes/overlays/staging/terminal-os/ingress.yaml (uncommitted)",
+            "refs": ["deploy/kubernetes/overlays/staging/terminal-os/ingress.yaml"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/kubernetes/overlays/staging/venture-os/deployment.yaml",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/kubernetes/overlays/staging/venture-os/deployment.yaml (uncommitted)",
+            "refs": ["deploy/kubernetes/overlays/staging/venture-os/deployment.yaml"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/terraform/environments/staging/main.tf",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/terraform/environments/staging/main.tf (uncommitted)",
+            "refs": ["deploy/terraform/environments/staging/main.tf"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/terraform/environments/staging/terraform.tfvars",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/terraform/environments/staging/terraform.tfvars (uncommitted)",
+            "refs": ["deploy/terraform/environments/staging/terraform.tfvars"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "deploy/terraform/modules/waf/main.tf",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: deploy/terraform/modules/waf/main.tf (uncommitted)",
+            "refs": ["deploy/terraform/modules/waf/main.tf"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "docs/conventions.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: docs/conventions.md",
+            "refs": ["docs/conventions.md"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -2252,14 +1142,44 @@
             }
           },
           {
-            "id": "operations/machine/backlog.json",
+            "id": "docs/operations/ai/",
             "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: operations/machine/backlog.json",
-            "refs": ["operations/machine/backlog.json"],
+            "type": "artifact.folder",
+            "summary": "created: docs/operations/ai/ (uncommitted)",
+            "refs": ["docs/operations/ai/"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "folder",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "docs/operations/deployment/fleet-strategy-rollout.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: docs/operations/deployment/fleet-strategy-rollout.md",
+            "refs": ["docs/operations/deployment/fleet-strategy-rollout.md"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "A"
+            }
+          },
+          {
+            "id": "docs/operations/deployment/README.md",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: docs/operations/deployment/README.md (uncommitted)",
+            "refs": ["docs/operations/deployment/README.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
             "at": null,
             "meta": {
               "kind": "file",
@@ -2267,11 +1187,223 @@
             }
           },
           {
-            "id": "operations/security/posture.json",
+            "id": "docs/product/roadmap/features/FEAT-AI-AGENTIC-PROFILE-PACK.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: docs/product/roadmap/features/FEAT-AI-AGENTIC-PROFILE-PACK.md (uncommitted)",
+            "refs": ["docs/product/roadmap/features/FEAT-AI-AGENTIC-PROFILE-PACK.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "docs/product/roadmap/features/FEAT-AI-CICD-INFRA-DEVOPS-PACK.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: docs/product/roadmap/features/FEAT-AI-CICD-INFRA-DEVOPS-PACK.md (uncommitted)",
+            "refs": ["docs/product/roadmap/features/FEAT-AI-CICD-INFRA-DEVOPS-PACK.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "docs/product/roadmap/features/FEAT-AI-ENTERPRISE-PERFORMANCE-DEPLOYMENT-PACK.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: docs/product/roadmap/features/FEAT-AI-ENTERPRISE-PERFORMANCE-DEPLOYMENT-PACK.md (uncommitted)",
+            "refs": [
+              "docs/product/roadmap/features/FEAT-AI-ENTERPRISE-PERFORMANCE-DEPLOYMENT-PACK.md"
+            ],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "docs/product/roadmap/features/FEAT-AI-FLEET-COORDINATION-PACK.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: docs/product/roadmap/features/FEAT-AI-FLEET-COORDINATION-PACK.md (uncommitted)",
+            "refs": ["docs/product/roadmap/features/FEAT-AI-FLEET-COORDINATION-PACK.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "docs/product/roadmap/features/FEAT-AI-MODEL-FRESHNESS-PACK.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: docs/product/roadmap/features/FEAT-AI-MODEL-FRESHNESS-PACK.md (uncommitted)",
+            "refs": ["docs/product/roadmap/features/FEAT-AI-MODEL-FRESHNESS-PACK.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "docs/product/roadmap/features/FEAT-AI-NATIVE-INTELLIGENCE-PACK.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: docs/product/roadmap/features/FEAT-AI-NATIVE-INTELLIGENCE-PACK.md (uncommitted)",
+            "refs": ["docs/product/roadmap/features/FEAT-AI-NATIVE-INTELLIGENCE-PACK.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "docs/product/roadmap/initiatives/INIT-GTCX-AI-AGENTIC-OPS.md",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: docs/product/roadmap/initiatives/INIT-GTCX-AI-AGENTIC-OPS.md (uncommitted)",
+            "refs": ["docs/product/roadmap/initiatives/INIT-GTCX-AI-AGENTIC-OPS.md"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "machine/ci/gtm-readiness-check-latest.json",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: operations/security/posture.json",
-            "refs": ["operations/security/posture.json"],
+            "summary": "modified: machine/ci/gtm-readiness-check-latest.json (uncommitted)",
+            "refs": ["machine/ci/gtm-readiness-check-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "machine/ci/session-open-items-latest.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: machine/ci/session-open-items-latest.json (uncommitted)",
+            "refs": ["machine/ci/session-open-items-latest.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "machine/features/FEAT-FABRIC-AI-AGENTIC-OPS-PACKS/",
+            "category": "artifacts",
+            "type": "artifact.folder",
+            "summary": "created: machine/features/FEAT-FABRIC-AI-AGENTIC-OPS-PACKS/ (uncommitted)",
+            "refs": ["machine/features/FEAT-FABRIC-AI-AGENTIC-OPS-PACKS/"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "folder",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "machine/spec/ai-agentic-operating-packs.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: machine/spec/ai-agentic-operating-packs.json (uncommitted)",
+            "refs": ["machine/spec/ai-agentic-operating-packs.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "machine/spec/ai-agentic-profile.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: machine/spec/ai-agentic-profile.json (uncommitted)",
+            "refs": ["machine/spec/ai-agentic-profile.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "machine/spec/ai-agentic-profile.schema.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: machine/spec/ai-agentic-profile.schema.json (uncommitted)",
+            "refs": ["machine/spec/ai-agentic-profile.schema.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "machine/spec/fleet-ai-agentic-profiles.json",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: machine/spec/fleet-ai-agentic-profiles.json (uncommitted)",
+            "refs": ["machine/spec/fleet-ai-agentic-profiles.json"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "operations/deployment-profile.json",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: operations/deployment-profile.json",
+            "refs": ["operations/deployment-profile.json"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -2297,11 +1429,11 @@
             }
           },
           {
-            "id": "platform/scripts/legal-friction-check.mjs",
+            "id": "platform/scripts/aaas-cadence.mjs",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: platform/scripts/legal-friction-check.mjs",
-            "refs": ["platform/scripts/legal-friction-check.mjs"],
+            "summary": "modified: platform/scripts/aaas-cadence.mjs",
+            "refs": ["platform/scripts/aaas-cadence.mjs"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -2312,14 +1444,14 @@
             }
           },
           {
-            "id": "platform/scripts/lib/evaluate-gtm-readiness.mjs",
+            "id": "platform/scripts/agent-start.mjs",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: platform/scripts/lib/evaluate-gtm-readiness.mjs (uncommitted)",
-            "refs": ["platform/scripts/lib/evaluate-gtm-readiness.mjs"],
-            "status": "open",
+            "summary": "modified: platform/scripts/agent-start.mjs",
+            "refs": ["platform/scripts/agent-start.mjs"],
+            "status": "resolved",
             "severity": null,
-            "source": "git-status",
+            "source": "git-log",
             "at": null,
             "meta": {
               "kind": "file",
@@ -2327,26 +1459,11 @@
             }
           },
           {
-            "id": "platform/scripts/lib/evaluate-product-charter.mjs",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: platform/scripts/lib/evaluate-product-charter.mjs (uncommitted)",
-            "refs": ["platform/scripts/lib/evaluate-product-charter.mjs"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "platform/scripts/lib/infer-gtm-stage.mjs",
+            "id": "platform/scripts/ai-agentic-profile-check.mjs",
             "category": "artifacts",
             "type": "artifact.file.created",
-            "summary": "created: platform/scripts/lib/infer-gtm-stage.mjs (uncommitted)",
-            "refs": ["platform/scripts/lib/infer-gtm-stage.mjs"],
+            "summary": "created: platform/scripts/ai-agentic-profile-check.mjs (uncommitted)",
+            "refs": ["platform/scripts/ai-agentic-profile-check.mjs"],
             "status": "open",
             "severity": null,
             "source": "git-status",
@@ -2357,11 +1474,71 @@
             }
           },
           {
-            "id": "platform/scripts/production/verify-griot-ai-https-prod.mjs",
+            "id": "platform/scripts/codebuild-image-build-start.mjs",
             "category": "artifacts",
             "type": "artifact.file.created",
-            "summary": "created: platform/scripts/production/verify-griot-ai-https-prod.mjs",
-            "refs": ["platform/scripts/production/verify-griot-ai-https-prod.mjs"],
+            "summary": "created: platform/scripts/codebuild-image-build-start.mjs (uncommitted)",
+            "refs": ["platform/scripts/codebuild-image-build-start.mjs"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "platform/scripts/deployment-fleet-matrix.mjs",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: platform/scripts/deployment-fleet-matrix.mjs",
+            "refs": ["platform/scripts/deployment-fleet-matrix.mjs"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "platform/scripts/deployment-fleet-surface-sync.mjs",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: platform/scripts/deployment-fleet-surface-sync.mjs",
+            "refs": ["platform/scripts/deployment-fleet-surface-sync.mjs"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "platform/scripts/deployment-status-report.mjs",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: platform/scripts/deployment-status-report.mjs (uncommitted)",
+            "refs": ["platform/scripts/deployment-status-report.mjs"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "??"
+            }
+          },
+          {
+            "id": "platform/scripts/deployment-surface-sync-check.mjs",
+            "category": "artifacts",
+            "type": "artifact.file.created",
+            "summary": "created: platform/scripts/deployment-surface-sync-check.mjs",
+            "refs": ["platform/scripts/deployment-surface-sync-check.mjs"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -2372,11 +1549,86 @@
             }
           },
           {
-            "id": "platform/scripts/staging/verify-griot-ai-https.mjs",
+            "id": "platform/scripts/rollout-deployment-strategy.mjs",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: platform/scripts/rollout-deployment-strategy.mjs",
+            "refs": ["platform/scripts/rollout-deployment-strategy.mjs"],
+            "status": "resolved",
+            "severity": null,
+            "source": "git-log",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "platform/scripts/staging/populate-compliance-os-staging-sm.sh",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: platform/scripts/staging/populate-compliance-os-staging-sm.sh (uncommitted)",
+            "refs": ["platform/scripts/staging/populate-compliance-os-staging-sm.sh"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "platform/scripts/staging/populate-terraos-staging-sm.sh",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: platform/scripts/staging/populate-terraos-staging-sm.sh (uncommitted)",
+            "refs": ["platform/scripts/staging/populate-terraos-staging-sm.sh"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "platform/scripts/staging/sync-sovereign-staging-database-url.sh",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: platform/scripts/staging/sync-sovereign-staging-database-url.sh (uncommitted)",
+            "refs": ["platform/scripts/staging/sync-sovereign-staging-database-url.sh"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "platform/scripts/tests/deployment-ops-cli.test.mjs",
+            "category": "artifacts",
+            "type": "artifact.file.modified",
+            "summary": "modified: platform/scripts/tests/deployment-ops-cli.test.mjs (uncommitted)",
+            "refs": ["platform/scripts/tests/deployment-ops-cli.test.mjs"],
+            "status": "open",
+            "severity": null,
+            "source": "git-status",
+            "at": null,
+            "meta": {
+              "kind": "file",
+              "gitStatus": "M"
+            }
+          },
+          {
+            "id": "platform/scripts/tests/deployment-surface-sync.test.mjs",
             "category": "artifacts",
             "type": "artifact.file.created",
-            "summary": "created: platform/scripts/staging/verify-griot-ai-https.mjs",
-            "refs": ["platform/scripts/staging/verify-griot-ai-https.mjs"],
+            "summary": "created: platform/scripts/tests/deployment-surface-sync.test.mjs",
+            "refs": ["platform/scripts/tests/deployment-surface-sync.test.mjs"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -2387,11 +1639,11 @@
             }
           },
           {
-            "id": "platform/scripts/staging/verify-markets-os-staging-chain.mjs",
+            "id": "platform/tools/scripts/validate-all.mjs",
             "category": "artifacts",
             "type": "artifact.file.modified",
-            "summary": "modified: platform/scripts/staging/verify-markets-os-staging-chain.mjs",
-            "refs": ["platform/scripts/staging/verify-markets-os-staging-chain.mjs"],
+            "summary": "modified: platform/tools/scripts/validate-all.mjs",
+            "refs": ["platform/tools/scripts/validate-all.mjs"],
             "status": "resolved",
             "severity": null,
             "source": "git-log",
@@ -2399,205 +1651,10 @@
             "meta": {
               "kind": "file",
               "gitStatus": "M"
-            }
-          },
-          {
-            "id": "platform/scripts/sync-fleet-blocker-state.mjs",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: platform/scripts/sync-fleet-blocker-state.mjs",
-            "refs": ["platform/scripts/sync-fleet-blocker-state.mjs"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "A"
-            }
-          },
-          {
-            "id": "platform/tools/scripts/cross-repo-health-probe.mjs",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: platform/tools/scripts/cross-repo-health-probe.mjs",
-            "refs": ["platform/tools/scripts/cross-repo-health-probe.mjs"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "udit/archive/2026-06-25/no-bullshit-gtm-full-audit-2026-06-25.md",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: udit/archive/2026-06-25/no-bullshit-gtm-full-audit-2026-06-25.md (uncommitted)",
-            "refs": ["udit/archive/2026-06-25/no-bullshit-gtm-full-audit-2026-06-25.md"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "workstream/sessions/ci/session-forensic-compliance-latest.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: workstream/sessions/ci/session-forensic-compliance-latest.json",
-            "refs": ["workstream/sessions/ci/session-forensic-compliance-latest.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "workstream/sessions/ci/session-ledger-active.json",
-            "category": "artifacts",
-            "type": "artifact.file.modified",
-            "summary": "modified: workstream/sessions/ci/session-ledger-active.json",
-            "refs": ["workstream/sessions/ci/session-ledger-active.json"],
-            "status": "resolved",
-            "severity": null,
-            "source": "git-log",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "M"
-            }
-          },
-          {
-            "id": "workstream/sessions/ledger/7d86fb65-959f-4a27-b4e8-e61bc71c3659.json",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: workstream/sessions/ledger/7d86fb65-959f-4a27-b4e8-e61bc71c3659.json (uncommitted)",
-            "refs": ["workstream/sessions/ledger/7d86fb65-959f-4a27-b4e8-e61bc71c3659.json"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "??"
-            }
-          },
-          {
-            "id": "workstream/sessions/ledger/ac9d9228-0a91-47a1-ba6e-1450bcafd636.json",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: workstream/sessions/ledger/ac9d9228-0a91-47a1-ba6e-1450bcafd636.json (uncommitted)",
-            "refs": ["workstream/sessions/ledger/ac9d9228-0a91-47a1-ba6e-1450bcafd636.json"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "??"
-            }
-          },
-          {
-            "id": "workstream/sessions/ledger/c457e6f2-f920-4693-b04b-744036e12e44.json",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: workstream/sessions/ledger/c457e6f2-f920-4693-b04b-744036e12e44.json (uncommitted)",
-            "refs": ["workstream/sessions/ledger/c457e6f2-f920-4693-b04b-744036e12e44.json"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "??"
-            }
-          },
-          {
-            "id": "workstream/sessions/ledger/d2fc3953-4bd5-4173-b9f6-aca1d88a60b2.json",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: workstream/sessions/ledger/d2fc3953-4bd5-4173-b9f6-aca1d88a60b2.json (uncommitted)",
-            "refs": ["workstream/sessions/ledger/d2fc3953-4bd5-4173-b9f6-aca1d88a60b2.json"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "??"
-            }
-          },
-          {
-            "id": "workstream/sessions/transcripts/7d86fb65-959f-4a27-b4e8-e61bc71c3659.json",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: workstream/sessions/transcripts/7d86fb65-959f-4a27-b4e8-e61bc71c3659.json (uncommitted)",
-            "refs": ["workstream/sessions/transcripts/7d86fb65-959f-4a27-b4e8-e61bc71c3659.json"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "??"
-            }
-          },
-          {
-            "id": "workstream/sessions/transcripts/ac9d9228-0a91-47a1-ba6e-1450bcafd636.json",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: workstream/sessions/transcripts/ac9d9228-0a91-47a1-ba6e-1450bcafd636.json (uncommitted)",
-            "refs": ["workstream/sessions/transcripts/ac9d9228-0a91-47a1-ba6e-1450bcafd636.json"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "??"
-            }
-          },
-          {
-            "id": "workstream/sessions/transcripts/c457e6f2-f920-4693-b04b-744036e12e44.json",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: workstream/sessions/transcripts/c457e6f2-f920-4693-b04b-744036e12e44.json (uncommitted)",
-            "refs": ["workstream/sessions/transcripts/c457e6f2-f920-4693-b04b-744036e12e44.json"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "??"
-            }
-          },
-          {
-            "id": "workstream/sessions/transcripts/d2fc3953-4bd5-4173-b9f6-aca1d88a60b2.json",
-            "category": "artifacts",
-            "type": "artifact.file.created",
-            "summary": "created: workstream/sessions/transcripts/d2fc3953-4bd5-4173-b9f6-aca1d88a60b2.json (uncommitted)",
-            "refs": ["workstream/sessions/transcripts/d2fc3953-4bd5-4173-b9f6-aca1d88a60b2.json"],
-            "status": "open",
-            "severity": null,
-            "source": "git-status",
-            "at": null,
-            "meta": {
-              "kind": "file",
-              "gitStatus": "??"
             }
           }
         ],
-        "count": 122
+        "count": 77
       },
       "protocolAdherence": {
         "label": "Protocol adherence",
@@ -2618,16 +1675,16 @@
         "label": "Session compliance",
         "items": [
           {
-            "id": "6aec7793-8870-4383-bd47-96330ec3a4b3",
+            "id": "6054c9c2-7176-410b-a9b2-8f17bed694ec",
             "category": "compliance",
             "label": "Session compliance",
             "type": "session.compliance",
             "summary": "Agent attests P51 forensic capture: session:init active; session:record obligation for gems, bugs, CI insights during work; session:open-items at closure.",
-            "refs": [],
+            "refs": ["P22-FAB-002"],
             "status": "open",
             "severity": null,
             "source": "hook",
-            "at": "2026-06-25T05:35:21.652Z"
+            "at": "2026-07-04T04:15:46.328Z"
           }
         ],
         "count": 1

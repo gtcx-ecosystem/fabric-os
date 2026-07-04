@@ -1,15 +1,14 @@
 {
   "$schema": "gtcx://fabric-os/deployment-fleet-surface-sync/v1",
   "version": "1.0.0",
-  "updated": "2026-07-04T06:50:29.250Z",
+  "updated": "2026-07-04T07:21:17.442Z",
   "repo": "fabric-os",
-  "coveragePct": 30,
-  "reposLoadingStrategy": 6,
+  "coveragePct": 35,
+  "reposLoadingStrategy": 7,
   "reposPresent": 20,
   "gaps": [
     "bridge-os",
     "canon-os",
-    "baseline-os",
     "agile-os",
     "ecosystem-os",
     "gtcx-os",
@@ -51,9 +50,9 @@
       "repo": "baseline-os",
       "role": "governance-no-runtime",
       "repoExists": true,
-      "hasPartial": false,
-      "loadedSurfaces": [],
-      "loadsStrategy": false
+      "hasPartial": true,
+      "loadedSurfaces": ["AGENTS.md"],
+      "loadsStrategy": true
     },
     {
       "repo": "agile-os",

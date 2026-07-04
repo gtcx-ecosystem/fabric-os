@@ -1,0 +1,251 @@
+{
+  "$schema": "gtcx://fabric-os/ai-agentic-profile-check/v1",
+  "version": "0.1.0",
+  "generatedAt": "2026-07-04T13:51:46.608Z",
+  "repo": "fabric-os",
+  "ok": true,
+  "strict": false,
+  "gates": [
+    {
+      "id": "schema-present",
+      "ok": true,
+      "detail": "machine/spec/ai-agentic-profile.schema.json"
+    },
+    {
+      "id": "schema-parse",
+      "ok": true
+    },
+    {
+      "id": "schema-id",
+      "ok": true,
+      "detail": "gtcx://fabric-os/ai-agentic-profile/v1"
+    },
+    {
+      "id": "contract-present",
+      "ok": true,
+      "detail": "machine/spec/fleet-ai-agentic-profiles.json"
+    },
+    {
+      "id": "contract-parse",
+      "ok": true
+    },
+    {
+      "id": "contract-schema",
+      "ok": true,
+      "detail": "gtcx://fabric-os/fleet-ai-agentic-profiles/v1"
+    },
+    {
+      "id": "contract-repos",
+      "ok": true,
+      "detail": 14
+    },
+    {
+      "id": "packs-present",
+      "ok": true,
+      "detail": "machine/spec/ai-agentic-operating-packs.json"
+    },
+    {
+      "id": "packs-parse",
+      "ok": true
+    },
+    {
+      "id": "packs-schema",
+      "ok": true,
+      "detail": "gtcx://fabric-os/ai-agentic-operating-packs/v1"
+    },
+    {
+      "id": "packs-count",
+      "ok": true,
+      "detail": 6
+    },
+    {
+      "id": "profiles-valid-when-present",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "profiles-present",
+      "ok": true,
+      "detail": [
+        "baseline-os",
+        "bridge-os",
+        "agile-os",
+        "compliance-os",
+        "markets-os",
+        "terminal-os",
+        "griot-ai",
+        "nyota-ai",
+        "terra-os",
+        "veritas-ai",
+        "sensei-os",
+        "canon-os",
+        "ledger-ui"
+      ]
+    }
+  ],
+  "summary": {
+    "repoCount": 14,
+    "presentCount": 1,
+    "validCount": 1,
+    "missingCount": 13,
+    "adoptionPercent": 7,
+    "totalMonthlyBudgetUsd": 350,
+    "expectedMonthlyCalls": 5100,
+    "provisioningDemand": {
+      "gpuEndpointRequests": 0,
+      "bedrockRequests": 1,
+      "sageMakerRequests": 0,
+      "vllmRequests": 0
+    }
+  },
+  "missingProfiles": [
+    "baseline-os",
+    "bridge-os",
+    "agile-os",
+    "compliance-os",
+    "markets-os",
+    "terminal-os",
+    "griot-ai",
+    "nyota-ai",
+    "terra-os",
+    "veritas-ai",
+    "sensei-os",
+    "canon-os",
+    "ledger-ui"
+  ],
+  "invalidProfiles": [],
+  "repos": [
+    {
+      "repo": "baseline-os",
+      "classification": "mlops-owner",
+      "aiCriticality": "critical",
+      "expectedProfile": "../baseline-os/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "bridge-os",
+      "classification": "fleet-office",
+      "aiCriticality": "high",
+      "expectedProfile": "../bridge-os/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "fabric-os",
+      "classification": "substrate-owner",
+      "aiCriticality": "high",
+      "expectedProfile": "machine/spec/ai-agentic-profile.json",
+      "present": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "repo": "agile-os",
+      "classification": "work-management",
+      "aiCriticality": "medium",
+      "expectedProfile": "../agile-os/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "compliance-os",
+      "classification": "regulated-product",
+      "aiCriticality": "critical",
+      "expectedProfile": "../compliance-os/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "markets-os",
+      "classification": "market-product",
+      "aiCriticality": "critical",
+      "expectedProfile": "../markets-os/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "terminal-os",
+      "classification": "operator-surface",
+      "aiCriticality": "high",
+      "expectedProfile": "../terminal-os/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "griot-ai",
+      "classification": "ai-product",
+      "aiCriticality": "high",
+      "expectedProfile": "../griot-ai/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "nyota-ai",
+      "classification": "ai-product",
+      "aiCriticality": "high",
+      "expectedProfile": "../nyota-ai/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "terra-os",
+      "classification": "field-product",
+      "aiCriticality": "high",
+      "expectedProfile": "../terra-os/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "veritas-ai",
+      "classification": "assurance-product",
+      "aiCriticality": "critical",
+      "expectedProfile": "../veritas-ai/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "sensei-os",
+      "classification": "agent-platform",
+      "aiCriticality": "critical",
+      "expectedProfile": "../sensei-os/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "canon-os",
+      "classification": "governance-platform",
+      "aiCriticality": "medium",
+      "expectedProfile": "../canon-os/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    },
+    {
+      "repo": "ledger-ui",
+      "classification": "experience-product",
+      "aiCriticality": "medium",
+      "expectedProfile": "../ledger-ui/machine/spec/ai-agentic-profile.json",
+      "present": false,
+      "valid": false,
+      "errors": []
+    }
+  ],
+  "sources": {
+    "schema": "machine/spec/ai-agentic-profile.schema.json",
+    "contract": "machine/spec/fleet-ai-agentic-profiles.json",
+    "operatingPacks": "machine/spec/ai-agentic-operating-packs.json",
+    "runbook": "docs/operations/ai/repo-ai-agentic-profiles.md"
+  }
+}

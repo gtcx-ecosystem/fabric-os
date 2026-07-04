@@ -1,7 +1,7 @@
 {
   "$schema": "gtcx://fabric-os/deployment-fleet-surface-sync/v1",
   "version": "1.0.0",
-  "updated": "2026-07-04T06:32:43.355Z",
+  "updated": "2026-07-04T06:49:24.242Z",
   "repo": "fabric-os",
   "coveragePct": 25,
   "reposLoadingStrategy": 5,
@@ -109,15 +109,15 @@
       "role": "runtime-service",
       "repoExists": true,
       "hasPartial": true,
-      "loadedSurfaces": [".claude/CLAUDE.md", "AGENTS.md"],
+      "loadedSurfaces": ["AGENTS.md"],
       "loadsStrategy": true
     },
     {
       "repo": "nyota-ai",
       "role": "runtime-service",
       "repoExists": true,
-      "hasPartial": true,
-      "loadedSurfaces": [".claude/CLAUDE.md", "AGENTS.md"],
+      "hasPartial": false,
+      "loadedSurfaces": ["AGENTS.md"],
       "loadsStrategy": true
     },
     {
@@ -185,6 +185,6 @@
       "loadsStrategy": true
     }
   ],
-  "minPct": 20,
+  "minPct": null,
   "ok": true
 }

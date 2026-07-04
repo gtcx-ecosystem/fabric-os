@@ -24,8 +24,20 @@ const SPEC_REL = 'machine/spec/deployment-fleet-matrix.json';
 
 const APPLY = process.argv.includes('--apply');
 const JSON_OUT = process.argv.includes('--json');
+// Safe-by-construction: --apply refuses a repo with a dirty working tree, because
+// sibling repos carry pre-existing WIP and auto-staging pre-commit hooks that
+// entangle unrelated work into the rollout commit (incident 2026-07-04). --force
+// overrides for a caller that has verified the tree.
+const FORCE = process.argv.includes('--force');
 const repoIdx = process.argv.indexOf('--repo');
 const ONLY_REPO = repoIdx !== -1 ? process.argv[repoIdx + 1] : null;
+
+/** @returns {boolean} true when the repo's git working tree has no changes */
+function isTreeClean(repoRoot) {
+  const r = spawnSync('git', ['status', '--porcelain'], { cwd: repoRoot, encoding: 'utf8' });
+  if (r.status !== 0) return false; // not a git repo / git error → treat as unsafe
+  return r.stdout.trim() === '';
+}
 
 const PARTIAL_REL = '.agent/deployment-strategy-pointer.md';
 const PARTIAL_NAME = 'deployment-strategy-pointer.md';
@@ -102,6 +114,16 @@ for (const entry of spec.repos ?? []) {
     continue;
   }
   const tier = classify(repoRoot);
+  // Safe-by-construction: never mutate a repo with uncommitted work under --apply.
+  if (APPLY && !FORCE && !isTreeClean(repoRoot)) {
+    results.push({
+      repo: entry.repo,
+      role: entry.role,
+      tier: 'dirty-skip',
+      actions: ['SKIP: working tree not clean — commit/stash WIP first, or pass --force'],
+    });
+    continue;
+  }
   const already = existsSync(join(repoRoot, PARTIAL_REL));
   const roleDef = (spec.roles ?? {})[entry.role];
   const content = partialContent(entry, roleDef);
@@ -151,6 +173,7 @@ const summary = {
   partialOnly: results.filter((r) => r.tier === 'partial-only').length,
   noInfra: results.filter((r) => r.tier === 'no-agent-infra').length,
   absent: results.filter((r) => r.tier === 'absent').length,
+  dirtySkipped: results.filter((r) => r.tier === 'dirty-skip').length,
   results,
 };
 
@@ -163,7 +186,7 @@ if (JSON_OUT) {
     for (const a of r.actions ?? [a]) console.log('    - ' + a);
   }
   console.log(
-    `\nfull:${summary.full}  partial-only:${summary.partialOnly}  no-infra:${summary.noInfra}  absent:${summary.absent}`,
+    `\nfull:${summary.full}  partial-only:${summary.partialOnly}  no-infra:${summary.noInfra}  absent:${summary.absent}  dirty-skipped:${summary.dirtySkipped}`,
   );
   if (!APPLY) console.log('\nDRY-RUN — nothing written. Re-run with --apply to write partials + sync.');
 }

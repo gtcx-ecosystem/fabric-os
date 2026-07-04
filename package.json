@@ -54,7 +54,7 @@
     "check:shared-root-concurrency": "node platform/scripts/shared-root-concurrency-check.mjs",
     "check:shared-root-concurrency:write": "node platform/scripts/shared-root-concurrency-check.mjs --write",
     "gha:cost-controls:check": "node platform/scripts/github-actions-cost-controls-check.mjs",
-    "deployment:ops:test": "node --test platform/scripts/tests/deployment-ops-cli.test.mjs platform/scripts/tests/deployment-fleet-matrix.test.mjs",
+    "deployment:ops:test": "node --test platform/scripts/tests/deployment-ops-cli.test.mjs platform/scripts/tests/deployment-fleet-matrix.test.mjs platform/scripts/tests/deployment-surface-sync.test.mjs",
     "deployment:ops:contract:check": "node platform/scripts/deployment-ops-contract-check.mjs",
     "deployment:ops:contract:check:write": "node platform/scripts/deployment-ops-contract-check.mjs --write",
     "deployment:surface-sync:check": "node platform/scripts/deployment-surface-sync-check.mjs",

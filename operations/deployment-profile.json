@@ -1,6 +1,7 @@
 {
   "$schema": "gtcx://bridge-os/deployment-profile/v1",
   "repo": "fabric-os",
+  "role": "fabric-control-plane",
   "deployMode": "aws-codebuild-vpc-plus-argocd-eks",
   "environments": ["staging", "production"],
   "smokeCommand": "node platform/tools/scripts/validate-all.mjs",

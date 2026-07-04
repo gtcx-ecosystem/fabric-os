@@ -117,6 +117,8 @@ const MONITORED = [
   'aaas-adversarial-honesty-latest.json',
   'mpr-repo-latest.json',
   'signal-maturity-latest.json',
+  'deployment-ops-contract-check-latest.json',
+  'deployment-surface-sync-check-latest.json',
 ];
 
 function main() {
@@ -132,6 +134,8 @@ function main() {
     for (const args of [
       ['platform/scripts/aaas-friction-check.mjs', '--write'],
       ['platform/scripts/aaas-honesty-gate.mjs', '--write'],
+      ['platform/scripts/deployment-ops-contract-check.mjs', '--write'],
+      ['platform/scripts/deployment-surface-sync-check.mjs', '--write'],
     ]) {
       spawnSync('node', args, { cwd: ROOT, encoding: 'utf8', shell: false });
     }

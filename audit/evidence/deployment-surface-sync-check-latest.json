@@ -1,0 +1,130 @@
+{
+  "$schema": "gtcx://fabric-os/deployment-surface-sync-check/v1",
+  "version": "1.0.0",
+  "updated": "2026-07-04T05:35:55.174Z",
+  "repo": "fabric-os",
+  "contractVersion": "1.0.0",
+  "ok": true,
+  "gates": [
+    {
+      "id": "sor:contract-exists",
+      "ok": true,
+      "detail": "machine/spec/deployment-ops-contract.json"
+    },
+    {
+      "id": "sor:matrix-exists",
+      "ok": true,
+      "detail": "machine/spec/deployment-fleet-matrix.json"
+    },
+    {
+      "id": "sor:contract-version",
+      "ok": true,
+      "detail": "1.0.0"
+    },
+    {
+      "id": "surface:.claude/CLAUDE.md:exists",
+      "ok": true,
+      "detail": ".claude/CLAUDE.md"
+    },
+    {
+      "id": "surface:.claude/CLAUDE.md:token:Infrastructure & Deployment Strategy (always-loaded)",
+      "ok": true,
+      "detail": "Infrastructure & Deployment Strategy (always-loaded)"
+    },
+    {
+      "id": "surface:.claude/CLAUDE.md:token:machine/spec/deployment-ops-contract.json",
+      "ok": true,
+      "detail": "machine/spec/deployment-ops-contract.json"
+    },
+    {
+      "id": "surface:.claude/CLAUDE.md:token:af-south-1",
+      "ok": true,
+      "detail": "af-south-1"
+    },
+    {
+      "id": "surface:.claude/CLAUDE.md:token:CodeBuild",
+      "ok": true,
+      "detail": "CodeBuild"
+    },
+    {
+      "id": "surface:.claude/CLAUDE.md:token:Argo CD",
+      "ok": true,
+      "detail": "Argo CD"
+    },
+    {
+      "id": "surface:.claude/CLAUDE.md:version-synced",
+      "ok": true,
+      "detail": "expects `v1.0.0`"
+    },
+    {
+      "id": "surface:AGENTS.md:exists",
+      "ok": true,
+      "detail": "AGENTS.md"
+    },
+    {
+      "id": "surface:AGENTS.md:token:Infrastructure & Deployment Strategy (always-loaded)",
+      "ok": true,
+      "detail": "Infrastructure & Deployment Strategy (always-loaded)"
+    },
+    {
+      "id": "surface:AGENTS.md:token:machine/spec/deployment-ops-contract.json",
+      "ok": true,
+      "detail": "machine/spec/deployment-ops-contract.json"
+    },
+    {
+      "id": "surface:AGENTS.md:token:af-south-1",
+      "ok": true,
+      "detail": "af-south-1"
+    },
+    {
+      "id": "surface:AGENTS.md:token:CodeBuild",
+      "ok": true,
+      "detail": "CodeBuild"
+    },
+    {
+      "id": "surface:AGENTS.md:token:Argo CD",
+      "ok": true,
+      "detail": "Argo CD"
+    },
+    {
+      "id": "surface:AGENTS.md:version-synced",
+      "ok": true,
+      "detail": "expects `v1.0.0`"
+    },
+    {
+      "id": "source:partial-exists",
+      "ok": true,
+      "detail": ".agent/deployment-strategy-pointer.md"
+    },
+    {
+      "id": "profile:exists",
+      "ok": true,
+      "detail": "operations/deployment-profile.json"
+    },
+    {
+      "id": "profile:role-declared",
+      "ok": true,
+      "detail": "fabric-control-plane"
+    },
+    {
+      "id": "profile:matrix-entry",
+      "ok": true,
+      "detail": "fabric-os"
+    },
+    {
+      "id": "profile:role-matches-matrix",
+      "ok": true,
+      "detail": "profile=fabric-control-plane matrix=fabric-control-plane"
+    },
+    {
+      "id": "profile:contract-ref",
+      "ok": true,
+      "detail": "machine/spec/deployment-ops-contract.json"
+    },
+    {
+      "id": "profile:role-defined",
+      "ok": true,
+      "detail": "fabric-control-plane"
+    }
+  ]
+}

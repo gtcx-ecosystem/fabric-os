@@ -126,6 +126,8 @@ run('Empty Catch Blocks', 'node platform/tools/scripts/empty-catch-check.mjs');
 run('Runbook Commands Exist', 'node platform/tools/scripts/runbook-commands-check.mjs');
 run('Runbook Frontmatter', 'node platform/tools/scripts/runbook-frontmatter-check.mjs --check');
 run('Production Overlay Tags', 'node platform/tools/scripts/production-overlay-guard.mjs');
+run('Deployment Ops Contract', 'node platform/scripts/deployment-ops-contract-check.mjs');
+run('Deployment Surface Sync', 'node platform/scripts/deployment-surface-sync-check.mjs');
 run('Environment CI Preflight', 'node platform/tools/control-plane/validate-environment.mjs --ci');
 run('Environment Preflight (CI)', 'node platform/tools/control-plane/gtcx-ctl.mjs validate --ci');
 run('Alert Runbook Anchors', 'node platform/tools/scripts/alerts-add-runbook-url.mjs --check');

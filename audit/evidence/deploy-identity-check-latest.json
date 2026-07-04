@@ -1,0 +1,20 @@
+{
+  "$schema": "gtcx://fabric-os/deploy-identity-check/v1",
+  "repo": "fabric-os",
+  "generatedAt": "2026-07-04T13:13:32.990Z",
+  "ok": true,
+  "expectedRolePattern": "^gtcx-(staging|production)-(deploy-executor|shared-deploy)$",
+  "identity": {
+    "ok": true,
+    "account": "348389439381",
+    "arn": "arn:aws:sts::348389439381:assumed-role/gtcx-staging-deploy-executor/session",
+    "userId": "fixture",
+    "roleName": "gtcx-staging-deploy-executor",
+    "isRoot": false,
+    "roleAllowed": true,
+    "reason": "environment-scoped deploy role accepted"
+  },
+  "sts": {
+    "status": 0
+  }
+}

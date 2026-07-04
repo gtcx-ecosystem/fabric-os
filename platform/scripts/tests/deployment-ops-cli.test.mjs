@@ -79,7 +79,7 @@ describe('deployment ops CLI guardrails', () => {
       witness.payload.environmentVariablesOverride.some(
         (item) =>
           item.name === 'DEPLOY_IDENTITY_ROLE_PATTERN' &&
-          item.value.includes('gtcx-(staging|production)-deploy-executor')
+          item.value === '^gtcx-(staging|production)-(deploy-executor|shared-deploy)$'
       )
     );
   });
@@ -94,6 +94,19 @@ describe('deployment ops CLI guardrails', () => {
     const witness = parseJson(result.stdout);
     assert.equal(witness.ok, true);
     assert.equal(witness.identity.roleName, 'gtcx-staging-deploy-executor');
+  });
+
+  it('deploy identity check rejects retired standalone deploy role fixtures', () => {
+    const result = runNode('platform/scripts/deploy-identity-check.mjs', [
+      '--fixture-arn=arn:aws:sts::123456789012:assumed-role/gtcx-deploy/session',
+      '--json',
+    ]);
+
+    assert.notEqual(result.status, 0);
+    const witness = parseJson(result.stdout);
+    assert.equal(witness.ok, false);
+    assert.equal(witness.identity.roleName, 'gtcx-deploy');
+    assert.match(witness.identity.reason, /does not match deploy role pattern/);
   });
 
   it('deploy identity check rejects account root fixtures', () => {
@@ -208,12 +221,25 @@ describe('deployment ops CLI guardrails', () => {
       'deploy/kubernetes/overlays/staging/kustomization.yaml'
     );
     const anomalyDetector = readRepoFile('deploy/kubernetes/base/services/anomaly-detector.yaml');
+    const marketsIngress = readRepoFile('deploy/kubernetes/overlays/staging/markets-ingress.yaml');
+    const terminalIngress = readRepoFile(
+      'deploy/kubernetes/overlays/staging/terminal-os/ingress.yaml'
+    );
+    const griotIngress = readRepoFile('deploy/kubernetes/overlays/staging/griot-ai/ingress.yaml');
 
     assert.match(baseKustomization, /includeSelectors:\s+true/);
     assert.match(
       stagingKustomization,
       /name:\s+sovereign[\s\S]*\/spec\/selector\/matchLabels\/app\.kubernetes\.io~1managed-by/
     );
+    assert.match(stagingKustomization, /markets-ingress\.yaml/);
+    assert.match(marketsIngress, /host:\s+markets-staging\.gtcx\.markets/);
+    assert.match(marketsIngress, /healthcheck-path:\s+\/health\/ready/);
+    assert.match(terminalIngress, /host:\s+terminal-staging\.gtcx\.markets/);
+    assert.match(griotIngress, /host:\s+griot-staging\.gtcx\.markets/);
+    for (const ingress of [marketsIngress, terminalIngress, griotIngress]) {
+      assert.match(ingress, /certificate\/94eae500-611f-4d69-9ef6-06689daf9afe/);
+    }
     assert.match(anomalyDetector, /seccompProfile:\s*\n\s+type:\s+RuntimeDefault/);
   });
 
@@ -236,5 +262,101 @@ describe('deployment ops CLI guardrails', () => {
     assert.match(buildspec, /infracost\/infracost/);
     assert.match(buildspec, /audit\/evidence\/terraform-static-cost-check-latest\.json/);
     assert.match(buildspec, /audit\/evidence\/deploy-identity-check-latest\.json/);
+  });
+
+  it('codebuild image start wrapper emits dry-run AWS-native image payload', () => {
+    const result = runNode('platform/scripts/codebuild-image-build-start.mjs', [
+      '--source-dir=.',
+      '--dockerfile=platform/tools/audit-flush/Dockerfile',
+      '--repository=gtcx-audit-flush',
+      '--tag=test',
+      '--json',
+    ]);
+
+    assert.equal(result.status, 0, result.stderr);
+    const witness = parseJson(result.stdout);
+    assert.equal(witness.dryRun, true);
+    assert.equal(witness.authorityClass, 'R');
+    assert.equal(witness.githubActionsCriticalPath, false);
+    assert.equal(witness.image.repository, 'gtcx-audit-flush');
+    assert.equal(witness.image.tag, 'test');
+    assert.equal(witness.source.bucket, 'gtcx-config-records-af-south-1');
+    assert.deepEqual(witness.commands.startBuild.slice(0, 3), ['aws', 'codebuild', 'start-build']);
+    assert.ok(witness.commands.startBuild.includes('--privileged-mode-override'));
+    assert.ok(witness.commands.startBuild.includes('--source-type-override'));
+  });
+
+  it('deployment status report emits canonical public URLs and invalid alias replacements', () => {
+    const result = runNode('platform/scripts/deployment-status-report.mjs', [
+      '--json',
+      '--skip-live',
+    ]);
+
+    assert.equal(result.status, 0, result.stderr);
+    const report = parseJson(result.stdout);
+    assert.equal(report.schema, 'gtcx://fabric-os/deployment-status-report/v1');
+    assert.equal(report.source.liveIngress.command, 'skipped: --skip-live');
+    assert.equal(report.summary.totalRepos, 20);
+    assert.equal(report.summary.publicUrlRepos, 9);
+    assert.deepEqual(report.summary.deployedNoPublicHostRepos, []);
+    assert.deepEqual(report.summary.ingressNoBackendRepos, ['griot-ai']);
+    assert.deepEqual(report.summary.noLiveIngressRepos, ['nyota-ai', 'sensei-os']);
+    assert.deepEqual(report.summary.cloudflareZoneBlockedRepos, ['markets-os', 'terminal-os']);
+
+    const markets = report.repos.find((repo) => repo.repo === 'markets-os');
+    assert.equal(markets.surfaces[0].url, 'https://api.staging.gtcx.trade/api/health');
+    assert.equal(markets.surfaces[1].url, 'https://markets-staging.gtcx.markets');
+    assert.equal(markets.surfaces[1].status, 'ingress-live-cloudflare-zone-blocked');
+
+    const griot = report.repos.find((repo) => repo.repo === 'griot-ai');
+    assert.equal(griot.surfaces[0].status, 'ingress-live-no-backend');
+    assert.equal(griot.surfaces[0].url, 'https://griot-staging.gtcx.markets');
+    assert.ok(
+      report.preferredDomainRouting.some(
+        (route) =>
+          route.lane === 'markets-os' &&
+          route.preferredStaging === 'https://markets-staging.gtcx.markets'
+      )
+    );
+
+    const venture = report.repos.find((repo) => repo.repo === 'venture-os');
+    assert.equal(venture.surfaces[0].url, 'https://venture-staging.gtcx.trade');
+
+    const compliance = report.repos.find((repo) => repo.repo === 'compliance-os');
+    assert.equal(
+      compliance.surfaces[0].url,
+      'https://compliance-gateway-staging.gtcx.trade/health'
+    );
+
+    const canonicalUrls = report.repos.flatMap((repo) =>
+      repo.surfaces.map((surface) => surface.url).filter(Boolean)
+    );
+    assert.ok(!canonicalUrls.includes('https://venture-os-staging.gtcx.trade'));
+    assert.ok(!canonicalUrls.includes('https://compliance-os-staging.gtcx.trade'));
+    assert.ok(!canonicalUrls.includes('https://terra-os-staging.gtcx.trade'));
+    assert.ok(!canonicalUrls.includes('https://markets-staging.gtcx.trade'));
+    assert.ok(!canonicalUrls.includes('https://markets.staging.gtcx.trade'));
+
+    assert.ok(
+      report.invalidAliases.some(
+        (alias) =>
+          alias.alias === 'https://venture-os-staging.gtcx.trade' &&
+          alias.replacement === 'https://venture-staging.gtcx.trade'
+      )
+    );
+    assert.ok(
+      report.invalidAliases.some(
+        (alias) =>
+          alias.alias === 'https://compliance-os-staging.gtcx.trade' &&
+          alias.replacement === 'https://compliance-gateway-staging.gtcx.trade/health'
+      )
+    );
+    assert.ok(
+      report.invalidAliases.some(
+        (alias) =>
+          alias.alias === 'https://markets-staging.gtcx.trade' &&
+          alias.replacement === 'https://api.staging.gtcx.trade/api/health'
+      )
+    );
   });
 });

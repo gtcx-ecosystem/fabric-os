@@ -1,0 +1,117 @@
+{
+  "$schema": "gtcx://fabric-os/ai-agentic-operating-packs/v1",
+  "version": "0.1.0",
+  "updated": "2026-07-04",
+  "status": "scaffold",
+  "title": "AI/agentic operating packs",
+  "principle": "AI-native operations require multiple coordinated packs: repo-specific agentic needs, CI/CD substrate, fleet coordination, intelligence/market insight, model freshness, and enterprise deployment economics.",
+  "packs": [
+    {
+      "id": "AI_AGENTIC_PROFILE",
+      "title": "AI/Agentic Profile Pack",
+      "owner": "owner-repo",
+      "coOwners": ["baseline-os", "fabric-os", "bridge-os", "agile-os"],
+      "purpose": "Capture repo-specific AI workloads, task classes, model needs, prompts/workflows, budgets, data sensitivity, and observability requirements.",
+      "primaryArtifacts": [
+        "machine/spec/ai-agentic-profile.json",
+        "docs/operations/ai-agentic-infra.md"
+      ],
+      "activationGates": ["profile-present", "profile-valid", "workloads-declared", "budget-bound"]
+    },
+    {
+      "id": "CI_CD_INFRA_DEVOPS",
+      "title": "CI/CD Infra/DevOps Pack",
+      "owner": "fabric-os",
+      "coOwners": ["owner-repo", "bridge-os"],
+      "purpose": "Provision build, deploy, secret injection, runtime routes, and environment-specific infrastructure for AI workloads without routing production through fragile CI dependencies.",
+      "primaryArtifacts": [
+        "deploy/",
+        "machine/spec/deployment-ops-contract.json",
+        "docs/operations/deployment/infra-ai-cost-strategy-2026-06-30.md"
+      ],
+      "activationGates": [
+        "provider-secrets-bound",
+        "image-build-path",
+        "runtime-health-probe",
+        "deployment-evidence"
+      ]
+    },
+    {
+      "id": "FLEET_COORDINATION",
+      "title": "Fleet Coordination Pack",
+      "owner": "bridge-os",
+      "coOwners": ["agile-os", "fabric-os", "baseline-os"],
+      "purpose": "Roll repo AI profiles into fleet manifests, route blockers to owners, connect vault/provider checks, and publish fleet-level AI cost and readiness witnesses.",
+      "primaryArtifacts": [
+        "bridge-os/machine/spec/repo-ai-profiles.json",
+        "bridge-os/machine/ci/ai-cost-manifest-latest.json",
+        "bridge-os/machine/ci/aiops-fleet-latest.json"
+      ],
+      "activationGates": [
+        "fleet-rollup-present",
+        "vault-provider-smoke",
+        "cost-manifest-fresh",
+        "owner-routing"
+      ]
+    },
+    {
+      "id": "AI_NATIVE_INTELLIGENCE",
+      "title": "Optimization, Industry Research, and Market Insights Pack",
+      "owner": "baseline-os",
+      "coOwners": ["markets-os", "griot-ai", "nyota-ai", "agile-os"],
+      "purpose": "Use measured AI outputs, research agents, market intelligence, and optimization loops to improve AI-native company operations, product strategy, and GTM insight.",
+      "primaryArtifacts": [
+        "baseline-os/agile/feature-packs/",
+        "baseline-os/machine/nitro/profiles/",
+        "agile-os/agile/feature-packs/"
+      ],
+      "activationGates": [
+        "research-workloads-declared",
+        "quality-signal-bound",
+        "market-insight-evidence",
+        "retro-to-backlog"
+      ]
+    },
+    {
+      "id": "MODEL_FRESHNESS",
+      "title": "Keeping Models Fresh Pack",
+      "owner": "baseline-os",
+      "coOwners": ["bridge-os", "fabric-os"],
+      "purpose": "Track model versions, stale identifiers, provider availability, eval quality, policy changes, and model replacement candidates.",
+      "primaryArtifacts": [
+        "baseline-os/machine/state/mlops-model-governance-register.json",
+        "baseline-os/platform/packages/baselineos/src/core/cost-router.ts",
+        "baseline-os/audit/evidence/mlops-check-latest.json"
+      ],
+      "activationGates": [
+        "model-registry-current",
+        "provider-availability-smoke",
+        "eval-signal-current",
+        "stale-model-blocked"
+      ]
+    },
+    {
+      "id": "ENTERPRISE_PERFORMANCE_DEPLOYMENT",
+      "title": "Cost-effective and Enterprise Performant Deployment Pack",
+      "owner": "fabric-os",
+      "coOwners": ["baseline-os", "bridge-os"],
+      "purpose": "Deliver production-safe AI runtime options across managed APIs, Bedrock, SageMaker, vLLM, queues, caches, and observability with hard budget and performance controls.",
+      "primaryArtifacts": [
+        "fabric-os/machine/spec/mlops-bridge-contract.json",
+        "fabric-os/machine/spec/finops-as-a-service.json",
+        "fabric-os/audit/evidence/ai-agentic-profile-check-latest.json",
+        "fabric-os/audit/evidence/ai-cost-check-latest.json"
+      ],
+      "activationGates": [
+        "budget-enforced",
+        "latency-slo-declared",
+        "cost-per-outcome-tracked",
+        "enterprise-observability"
+      ]
+    }
+  ],
+  "repoProfileBinding": {
+    "field": "operatingPacks",
+    "rule": "Every repo-local AI profile declares the applicable operating pack IDs. FabricOS checks pack registry presence; BridgeOS should roll pack adoption into fleet readiness."
+  }
+}

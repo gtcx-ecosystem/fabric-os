@@ -1,0 +1,81 @@
+{
+  "schema": "gtcx://fabric-os/gtcx-markets-edge-probe/v1",
+  "generatedAt": "2026-07-04T14:07:47Z",
+  "repo": "fabric-os",
+  "authorityClass": "R",
+  "scope": "staging edge/DNS/readiness evidence for gtcx.markets preferred routing",
+  "summary": {
+    "ok": false,
+    "ingressApplied": true,
+    "originTlsValid": true,
+    "cloudflarePublicTrafficHealthy": false,
+    "cloudflareZoneTokenCoversGtcxMarkets": false,
+    "griotBackendPresent": false
+  },
+  "findings": [
+    {
+      "id": "markets-os-gtcx-markets-ingress",
+      "status": "partial",
+      "host": "markets-staging.gtcx.markets",
+      "evidence": [
+        "kubectl get ingress -A includes gtcx-staging/markets-os with host markets-staging.gtcx.markets",
+        "kubectl get svc,endpoints -n gtcx-staging shows service/endpoints markets-brokerage-protocol-trace -> 10.3.102.147:4200",
+        "Direct ALB SNI probe validates the *.gtcx.markets ACM certificate and reaches the ALB, returning HTTP 403 from awselb rather than TLS failure",
+        "Public Cloudflare probe returns HTTP 525"
+      ],
+      "blocker": "Cloudflare DNS/API token available to Fabric sees only gtcx.trade, not gtcx.markets."
+    },
+    {
+      "id": "terminal-os-gtcx-markets-ingress",
+      "status": "partial",
+      "host": "terminal-staging.gtcx.markets",
+      "evidence": [
+        "kubectl get ingress -A includes terminal-os-staging/terminal-os with host terminal-staging.gtcx.markets",
+        "kubectl get svc,endpoints -n terminal-os-staging shows terminal-os -> 10.3.99.193:3000",
+        "Direct ALB SNI probe validates the *.gtcx.markets ACM certificate and reaches the ALB, returning HTTP 403 from awselb rather than TLS failure",
+        "Public Cloudflare probe returns HTTP 525"
+      ],
+      "blocker": "Cloudflare DNS/API token available to Fabric sees only gtcx.trade, not gtcx.markets."
+    },
+    {
+      "id": "griot-ai-gtcx-markets-ingress",
+      "status": "blocked",
+      "host": "griot-staging.gtcx.markets",
+      "evidence": [
+        "kubectl get ingress -A includes griot-ai-staging/griot-api with host griot-staging.gtcx.markets",
+        "kubectl get svc,endpoints -n griot-ai-staging returns no resources",
+        "Direct ALB SNI probe validates the *.gtcx.markets ACM certificate and returns 'Backend service does not exist'",
+        "Public Cloudflare probe returns HTTP 525"
+      ],
+      "blocker": "Griot backend Service/Endpoints are absent, and Cloudflare DNS/API token available to Fabric sees only gtcx.trade, not gtcx.markets."
+    }
+  ],
+  "cloudflareZoneVisibility": {
+    "secretRef": "gtcx/staging/cloudflare-dns-api-token",
+    "tokenPrinted": false,
+    "zonesVisible": ["gtcx.trade"],
+    "zonesMissing": ["gtcx.markets"],
+    "commands": [
+      "aws secretsmanager get-secret-value --region af-south-1 --secret-id gtcx/staging/cloudflare-dns-api-token --query SecretString --output text",
+      "curl -H 'Authorization: Bearer <redacted>' https://api.cloudflare.com/client/v4/zones?name=gtcx.markets",
+      "curl -H 'Authorization: Bearer <redacted>' https://api.cloudflare.com/client/v4/zones?per_page=50"
+    ]
+  },
+  "nextActions": [
+    {
+      "owner": "operator",
+      "authorityClass": "S",
+      "action": "Provide or store a Cloudflare token with zone read/edit access to gtcx.markets, or add gtcx.markets to the existing universal token policy."
+    },
+    {
+      "owner": "fabric-os",
+      "authorityClass": "R",
+      "action": "After token access exists, verify or upsert CNAME records for markets-staging, terminal-staging, and griot-staging under gtcx.markets to the current ALB hostnames."
+    },
+    {
+      "owner": "griot-ai",
+      "authorityClass": "R",
+      "action": "Deploy the griot-api Service/Deployment or hand off the canonical backend target so the existing ingress has endpoints."
+    }
+  ]
+}

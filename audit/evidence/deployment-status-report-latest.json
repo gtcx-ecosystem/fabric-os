@@ -1,0 +1,438 @@
+{
+  "schema": "gtcx://fabric-os/deployment-status-report/v1",
+  "generatedAt": "2026-07-04T14:08:31.388Z",
+  "repo": "fabric-os",
+  "source": {
+    "matrix": "machine/spec/deployment-fleet-matrix.json",
+    "liveIngress": {
+      "ok": true,
+      "command": "kubectl get ingress -A -o json",
+      "hostCount": 13
+    },
+    "liveDeployments": {
+      "ok": true,
+      "command": "kubectl get deploy -A -o json",
+      "deploymentCount": 39
+    }
+  },
+  "summary": {
+    "totalRepos": 20,
+    "totalSurfaces": 23,
+    "publicUrlRepos": 9,
+    "publicUrlRepoNames": [
+      "bridge-os",
+      "compliance-os",
+      "exploration-os",
+      "griot-ai",
+      "gtcx-os",
+      "markets-os",
+      "terminal-os",
+      "terra-os",
+      "venture-os"
+    ],
+    "publicUrlSurfaces": 12,
+    "deployedNoPublicHostRepos": [],
+    "noLiveIngressRepos": ["nyota-ai", "sensei-os"],
+    "ingressNoBackendRepos": ["griot-ai"],
+    "cloudflareZoneBlockedRepos": ["markets-os", "terminal-os"],
+    "statusCounts": {
+      "no-public-runtime": 5,
+      "health-probe": 4,
+      "live-ingress": 5,
+      "ingress-live-cloudflare-zone-blocked": 2,
+      "no-live-ingress-found": 2,
+      "ingress-live-no-backend": 1,
+      "static-artifact": 2,
+      "profile-managed-runtime": 2
+    }
+  },
+  "invalidAliases": [
+    {
+      "alias": "https://venture-os-staging.gtcx.trade",
+      "replacement": "https://venture-staging.gtcx.trade",
+      "reason": "Not present in live ingress and not covered by the shared staging ALB ACM certificate."
+    },
+    {
+      "alias": "https://compliance-os-staging.gtcx.trade",
+      "replacement": "https://compliance-gateway-staging.gtcx.trade/health",
+      "reason": "Not present in live ingress and not covered by the shared staging ALB ACM certificate."
+    },
+    {
+      "alias": "https://terra-os-staging.gtcx.trade",
+      "replacement": "https://terraos-staging.gtcx.trade",
+      "reason": "Canonical live hostname omits the hyphen after terra."
+    },
+    {
+      "alias": "https://markets-staging.gtcx.trade",
+      "replacement": "https://api.staging.gtcx.trade/api/health",
+      "reason": "Cloudflare resolves this alias, but the shared staging ALB does not present a matching origin certificate or ingress rule for it."
+    },
+    {
+      "alias": "https://markets.staging.gtcx.trade",
+      "replacement": "https://api.staging.gtcx.trade/api/health",
+      "reason": "This name matches the wildcard staging certificate pattern but has no live DNS or ingress rule."
+    }
+  ],
+  "preferredDomainRouting": [
+    {
+      "lane": "terminal-os",
+      "preferredStaging": "https://terminal-staging.gtcx.markets",
+      "preferredProduction": "https://terminal.gtcx.markets",
+      "currentLive": "https://terminal-staging.gtcx.trade",
+      "readiness": "ACM wildcard for *.gtcx.markets is issued and live ingress is applied. Public Cloudflare traffic still returns 525 until a token with gtcx.markets zone read/edit access updates or verifies the record."
+    },
+    {
+      "lane": "markets-os",
+      "preferredStaging": "https://markets-staging.gtcx.markets",
+      "preferredProduction": "https://markets.gtcx.markets",
+      "currentLive": "https://api.staging.gtcx.trade/api/health",
+      "readiness": "ACM wildcard for *.gtcx.markets is issued and live ingress is applied. Use current shared API health until Cloudflare gtcx.markets zone authority is available and 525 clears."
+    },
+    {
+      "lane": "griot-ai",
+      "preferredStaging": "https://griot-staging.gtcx.markets",
+      "preferredProduction": "https://griot.gtcx.markets",
+      "currentLive": null,
+      "readiness": "ACM wildcard for *.gtcx.markets is issued and live ingress is applied. Backend Service/Endpoints are missing, and Cloudflare gtcx.markets zone authority is not available to the current token."
+    },
+    {
+      "lane": "tradebook",
+      "preferredStaging": "https://staging.tradebook.africa",
+      "preferredProduction": "https://tradebook.africa",
+      "currentLive": null,
+      "readiness": "Brand domain candidate; requires DNS, ACM, and ingress/app binding."
+    },
+    {
+      "lane": "geotag",
+      "preferredStaging": "https://staging.geotag.africa",
+      "preferredProduction": "https://geotag.africa",
+      "currentLive": null,
+      "readiness": "Brand domain candidate; requires DNS, ACM, and ingress/app binding."
+    },
+    {
+      "lane": "tradepass",
+      "preferredStaging": "https://staging.tradepass.africa",
+      "preferredProduction": "https://tradepass.africa",
+      "currentLive": null,
+      "readiness": "Brand domain candidate; requires DNS, ACM, and ingress/app binding."
+    },
+    {
+      "lane": "offtake",
+      "preferredStaging": "https://staging.offtake.africa",
+      "preferredProduction": "https://offtake.africa",
+      "currentLive": null,
+      "readiness": "Brand domain candidate; requires DNS, ACM, and ingress/app binding."
+    },
+    {
+      "lane": "gtcx-africa",
+      "preferredStaging": "https://staging.gtcx.africa",
+      "preferredProduction": "https://gtcx.africa",
+      "currentLive": null,
+      "readiness": "Institutional umbrella candidate; repo evidence references fabric.gtcx.africa and api.gtcx.africa, but no af-south-1 ACM certificate was found in this session."
+    }
+  ],
+  "repos": [
+    {
+      "repo": "fabric-os",
+      "role": "fabric-control-plane",
+      "owner": "fabric-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "no-public-runtime",
+          "url": null,
+          "note": "Fabric OS is the AWS/EKS/Terraform control plane, not an end-user web app."
+        }
+      ]
+    },
+    {
+      "repo": "bridge-os",
+      "role": "runtime-consumer",
+      "owner": "bridge-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "health-probe",
+          "url": "https://intelligence-staging.gtcx.trade/health",
+          "host": "intelligence-staging.gtcx.trade",
+          "note": "Intelligence bridge runtime surface.",
+          "liveIngressPresent": true
+        }
+      ]
+    },
+    {
+      "repo": "canon-os",
+      "role": "governance-no-runtime",
+      "owner": "canon-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "no-public-runtime",
+          "url": null
+        }
+      ]
+    },
+    {
+      "repo": "baseline-os",
+      "role": "governance-no-runtime",
+      "owner": "baseline-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "no-public-runtime",
+          "url": null
+        }
+      ]
+    },
+    {
+      "repo": "agile-os",
+      "role": "governance-no-runtime",
+      "owner": "agile-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "no-public-runtime",
+          "url": null
+        }
+      ]
+    },
+    {
+      "repo": "ecosystem-os",
+      "role": "governance-no-runtime",
+      "owner": "ecosystem-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "no-public-runtime",
+          "url": null
+        }
+      ]
+    },
+    {
+      "repo": "gtcx-os",
+      "role": "static-artifact",
+      "owner": "gtcx-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "live-ingress",
+          "url": "https://sovereign-staging.gtcx.trade/api/health",
+          "host": "sovereign-staging.gtcx.trade",
+          "note": "Sovereign staging API health surface.",
+          "liveIngressPresent": true
+        }
+      ]
+    },
+    {
+      "repo": "markets-os",
+      "role": "runtime-service",
+      "owner": "markets-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "health-probe",
+          "url": "https://api.staging.gtcx.trade/api/health",
+          "host": "api.staging.gtcx.trade",
+          "note": "Markets AGX staging API public surface; shared ingress ownership follows pilot-staging-smoke.",
+          "liveIngressPresent": true
+        },
+        {
+          "environment": "staging",
+          "status": "ingress-live-cloudflare-zone-blocked",
+          "url": "https://markets-staging.gtcx.markets",
+          "host": "markets-staging.gtcx.markets",
+          "namespace": "gtcx-staging",
+          "workload": "markets-brokerage-protocol-trace",
+          "note": "Dedicated markets-os ingress is applied and origin TLS validates against the *.gtcx.markets ACM certificate. Public Cloudflare traffic still returns 525 because the available staging DNS token only has gtcx.trade zone access, not gtcx.markets.",
+          "liveIngressPresent": true,
+          "liveDeployment": {
+            "namespace": "gtcx-staging",
+            "name": "markets-brokerage-protocol-trace",
+            "readyReplicas": 1,
+            "desiredReplicas": 1,
+            "images": [
+              "348389439381.dkr.ecr.af-south-1.amazonaws.com/gtx-markets/brokerage-api:pnv2-staging-20260612-amd64"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "repo": "terra-os",
+      "role": "runtime-service",
+      "owner": "terra-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "live-ingress",
+          "url": "https://terraos-staging.gtcx.trade",
+          "host": "terraos-staging.gtcx.trade",
+          "liveIngressPresent": true
+        },
+        {
+          "environment": "staging",
+          "status": "live-ingress",
+          "url": "https://terraos.staging.gtcx.trade",
+          "host": "terraos.staging.gtcx.trade",
+          "liveIngressPresent": true
+        }
+      ]
+    },
+    {
+      "repo": "sensei-os",
+      "role": "runtime-service",
+      "owner": "sensei-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "no-live-ingress-found",
+          "url": null,
+          "note": "No live ingress hostname is currently declared for sensei-os in gtcx-staging."
+        }
+      ]
+    },
+    {
+      "repo": "griot-ai",
+      "role": "runtime-service",
+      "owner": "griot-ai",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "ingress-live-no-backend",
+          "url": "https://griot-staging.gtcx.markets",
+          "host": "griot-staging.gtcx.trade",
+          "alternateHost": "griot-staging.gtcx.markets",
+          "note": "Ingress exists for gtcx.trade and gtcx.markets and origin TLS validates against issued ACM certificates, but no griot-api Service/Endpoints are present in griot-ai-staging. Public gtcx.markets traffic also remains blocked by missing Cloudflare zone authority.",
+          "liveIngressPresent": true
+        }
+      ]
+    },
+    {
+      "repo": "nyota-ai",
+      "role": "runtime-service",
+      "owner": "nyota-ai",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "no-live-ingress-found",
+          "url": null,
+          "note": "No live ingress hostname is currently declared for nyota-ai in gtcx-staging."
+        }
+      ]
+    },
+    {
+      "repo": "veritas-ai",
+      "role": "static-artifact",
+      "owner": "veritas-ai",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "static-artifact",
+          "url": null
+        }
+      ]
+    },
+    {
+      "repo": "venture-os",
+      "role": "runtime-service",
+      "owner": "venture-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "live-ingress",
+          "url": "https://venture-staging.gtcx.trade",
+          "host": "venture-staging.gtcx.trade",
+          "liveIngressPresent": true
+        }
+      ]
+    },
+    {
+      "repo": "ledger-os",
+      "role": "profile-managed-runtime",
+      "owner": "ledger-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "profile-managed-runtime",
+          "url": null
+        }
+      ]
+    },
+    {
+      "repo": "ledger-ui",
+      "role": "static-artifact",
+      "owner": "ledger-ui",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "static-artifact",
+          "url": null
+        }
+      ]
+    },
+    {
+      "repo": "inspection-os",
+      "role": "profile-managed-runtime",
+      "owner": "inspection-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "profile-managed-runtime",
+          "url": null
+        }
+      ]
+    },
+    {
+      "repo": "terminal-os",
+      "role": "runtime-service",
+      "owner": "terminal-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "live-ingress",
+          "url": "https://terminal-staging.gtcx.trade",
+          "host": "terminal-staging.gtcx.trade",
+          "liveIngressPresent": true
+        },
+        {
+          "environment": "staging",
+          "status": "ingress-live-cloudflare-zone-blocked",
+          "url": "https://terminal-staging.gtcx.markets",
+          "host": "terminal-staging.gtcx.markets",
+          "note": "Ingress is applied and origin TLS validates against the *.gtcx.markets ACM certificate. Public Cloudflare traffic still returns 525 because the available staging DNS token only has gtcx.trade zone access, not gtcx.markets.",
+          "liveIngressPresent": true
+        }
+      ]
+    },
+    {
+      "repo": "exploration-os",
+      "role": "static-artifact",
+      "owner": "exploration-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "health-probe",
+          "url": "https://verify.explorationos.gtcx.trade/sir/",
+          "host": "verify.explorationos.gtcx.trade",
+          "note": "Verifier surface is tracked by fleet health, not by the staging EKS ingress list.",
+          "liveIngressPresent": false
+        }
+      ]
+    },
+    {
+      "repo": "compliance-os",
+      "role": "runtime-service",
+      "owner": "compliance-os",
+      "surfaces": [
+        {
+          "environment": "staging",
+          "status": "health-probe",
+          "url": "https://compliance-gateway-staging.gtcx.trade/health",
+          "host": "compliance-gateway-staging.gtcx.trade",
+          "note": "Public compliance gateway. App-specific ComplianceOS services are deployed but do not currently expose a compliance-os-staging public hostname.",
+          "liveIngressPresent": false
+        }
+      ]
+    }
+  ]
+}

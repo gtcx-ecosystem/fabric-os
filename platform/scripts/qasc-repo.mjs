@@ -226,6 +226,66 @@ function evidenceScore(rel) {
   return scoreJson(readJson(rel));
 }
 
+function testSuiteWitnessEvidence() {
+  const rel = 'audit/evidence/test-suite-latest.json';
+  const hasLiveBaselineosTests = has('platform/packages/baselineos/__tests__');
+  const hasWitnessScript = Boolean(scripts()['test:witness']);
+  const applicable = hasLiveBaselineosTests || hasWitnessScript || has(rel);
+  if (!applicable) {
+    return {
+      applicable: false,
+      score100: null,
+      evidence: 'not applicable',
+      blocker: null,
+    };
+  }
+
+  const witness = readJson(rel);
+  if (!witness) {
+    return {
+      applicable: true,
+      score100: 0,
+      evidence: `${rel} missing`,
+      blocker: 'test-suite witness is missing',
+    };
+  }
+
+  const latestWatched = git([
+    'log',
+    '-1',
+    '--format=%H',
+    '--',
+    'platform/packages/baselineos/src',
+    'platform/packages/baselineos/__tests__',
+  ]).stdout;
+  const witnessHead = String(witness.headSha ?? '');
+  const freshness =
+    !latestWatched ||
+    (witnessHead &&
+      git(['merge-base', '--is-ancestor', latestWatched, witnessHead]).exitCode === 0);
+  const green =
+    witness.green === true &&
+    Number(witness.failed ?? 1) === 0 &&
+    Number(witness.filesFailed ?? 1) === 0 &&
+    Number(witness.total ?? 0) > 0;
+  const score100 = green && freshness ? 100 : 0;
+  const details = [
+    `${rel}: green=${witness.green === true}`,
+    `passed=${Number(witness.passed ?? 0)}`,
+    `failed=${Number(witness.failed ?? 0)}`,
+    `filesFailed=${Number(witness.filesFailed ?? 0)}`,
+    `head=${witnessHead ? witnessHead.slice(0, 9) : 'missing'}`,
+    `fresh=${freshness}`,
+  ].join('; ');
+
+  return {
+    applicable: true,
+    score100,
+    evidence: details,
+    blocker: score100 === 100 ? null : 'test-suite witness is red or stale',
+  };
+}
+
 function commandScore(run, ratioPattern = null) {
   if (!run) return 0;
   const output = `${run.stdout}\n${run.stderr}`;
@@ -910,6 +970,7 @@ function buildWitness() {
   const forbiddenRoots = computeForbiddenRoots();
   const laneIsolation = operationalLaneIsolation();
   const agilePackage = agileProductionPackageEvidence();
+  const testSuiteWitness = testSuiteWitnessEvidence();
   const folderFileProductSpec = folderFileProductSpecScore({
     docsProductRun,
     docsTreeScore,
@@ -933,6 +994,7 @@ function buildWitness() {
     scoredRow('Agile workflow', agileScore, agileRun ? `${agileRun.command} exit ${agileRun.exitCode}` : 'not applicable', ['Product/Ecosystem Integration', 'Craft'], ['Actionable', 'Integrated'], agileScore === 100 || agileScore == null ? null : 'agile workflow is below benchmark', agileApplicable),
     scoredRow('Ops contract', opsScore, opsRun ? `${opsRun.command} exit ${opsRun.exitCode}` : 'not applicable', ['Technical Excellence', 'Compliance'], ['Grounded', 'Integrated'], opsScore === 100 || opsScore == null ? null : 'ops contract is below benchmark', opsApplicable),
     scoredRow('P22/runtime', p22Score, p22Run ? `pnpm agent:next-work --json exit ${p22Run.exitCode}` : 'agent:next-work unavailable', ['Agentic Empowerment', 'Compliance'], ['Actionable', 'Specific'], p22Score === 100 || p22Score == null ? null : 'P22 runtime failed or emitted a blocking gate', p22Applicable),
+    scoredRow('Test-suite witness', testSuiteWitness.score100, testSuiteWitness.evidence, ['Technical Excellence', 'Trust & Safety'], ['Grounded', 'Lossless'], testSuiteWitness.blocker, testSuiteWitness.applicable),
     scoredRow('Fabric AaaS/DaaS', fabricScore, 'AaaS/DaaS evidence witness score', ['Technical Excellence', 'World Class'], ['Grounded', 'Actionable'], fabricScore === 100 || fabricScore == null ? null : 'AaaS/DaaS evidence is below benchmark', fabricApplicable),
     scoredRow('Security implementation controls', securityScore, 'lowest of MPR Technical Excellence and Trust & Safety', ['Technical Excellence', 'Trust & Safety'], ['Grounded', 'Specific'], securityScore === 100 ? null : 'security implementation evidence is below benchmark'),
     scoredRow('Compliance implementation controls', complianceScore, 'MPR Compliance pillar and leaf evidence', ['Compliance'], ['Grounded', 'Specific'], complianceScore === 100 ? null : 'compliance implementation evidence is below benchmark'),

@@ -89,6 +89,7 @@ describe('GTCX QASC repository scorer', () => {
       'Operational lane isolation',
       'Security implementation controls',
       'Compliance implementation controls',
+      'Test-suite witness',
       'MPR composite',
       'SIGNAL maturity',
       'Foundational micro-audits',
@@ -108,7 +109,11 @@ describe('GTCX QASC repository scorer', () => {
       const row = witness.acceptanceTable.find((r) => r.area === area);
       assert.ok(row);
       assert.equal(typeof row.result, 'undefined', `row should not include a binary result field: ${area}`);
-      assert.equal(typeof row.score100, 'number');
+      if (area === 'Test-suite witness' && row.applicable === false) {
+        assert.equal(row.score100, null);
+      } else {
+        assert.equal(typeof row.score100, 'number');
+      }
     }
   });
 

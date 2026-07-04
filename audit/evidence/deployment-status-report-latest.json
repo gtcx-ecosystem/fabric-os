@@ -1,6 +1,6 @@
 {
   "schema": "gtcx://fabric-os/deployment-status-report/v1",
-  "generatedAt": "2026-07-04T14:08:31.388Z",
+  "generatedAt": "2026-07-04T14:30:15.368Z",
   "repo": "fabric-os",
   "source": {
     "matrix": "machine/spec/deployment-fleet-matrix.json",

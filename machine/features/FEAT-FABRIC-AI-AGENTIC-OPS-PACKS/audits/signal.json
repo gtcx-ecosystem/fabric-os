@@ -1,0 +1,42 @@
+{
+  "$schema": "gtcx://fabric-os/ai-agentic-ops-package-signal/v1",
+  "id": "FEAT-FABRIC-AI-AGENTIC-OPS-PACKS",
+  "repo": "fabric-os",
+  "updated": "2026-07-04",
+  "status": "planning-audit",
+  "level": "L4",
+  "score100": 88,
+  "dimensions": {
+    "specific": {
+      "score100": 92,
+      "evidence": "six named feature PRDs and repo-local profile schema"
+    },
+    "integrated": {
+      "score100": 90,
+      "evidence": "baseline-os/fabric-os/bridge-os/agile-os/owner-repo responsibility split"
+    },
+    "grounded": {
+      "score100": 86,
+      "evidence": "builds on existing FabricOS AIOps/FinOps/MLOps checks and BaselineOS cost-router artifacts"
+    },
+    "actionable": {
+      "score100": 90,
+      "evidence": "profile check command, rollout order, acceptance gates, strict mode"
+    },
+    "navigable": {
+      "score100": 88,
+      "evidence": "initiative, feature PRDs, machine record, MPR, SIGNAL, and manifest paths are linked"
+    },
+    "lossless": {
+      "score100": 84,
+      "evidence": "captures the discussed packs; requires sibling repo rollout to become complete"
+    }
+  },
+  "maturityRationale": "L4 because the plan is specific, integrated, and executable in FabricOS, but not yet L5 until sibling repo profiles, BridgeOS fleet rollup, and BaselineOS executable AWS/open-model adapters are implemented.",
+  "evidence": [
+    "machine/features/FEAT-FABRIC-AI-AGENTIC-OPS-PACKS/record.json",
+    "machine/features/FEAT-FABRIC-AI-AGENTIC-OPS-PACKS/feature-pack/manifest.json",
+    "machine/spec/fleet-ai-agentic-profiles.json",
+    "platform/scripts/ai-agentic-profile-check.mjs"
+  ]
+}

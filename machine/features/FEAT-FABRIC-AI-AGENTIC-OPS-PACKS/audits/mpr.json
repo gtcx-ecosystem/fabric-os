@@ -1,0 +1,72 @@
+{
+  "$schema": "gtcx://fabric-os/ai-agentic-ops-package-mpr/v1",
+  "id": "FEAT-FABRIC-AI-AGENTIC-OPS-PACKS",
+  "repo": "fabric-os",
+  "updated": "2026-07-04",
+  "status": "planning-audit",
+  "score100": 87,
+  "pillarScores": {
+    "compliance": {
+      "score100": 88,
+      "evidence": "authority split, no-secrets profile rule, regulated/sovereign data sensitivity fields"
+    },
+    "technicalExcellence": {
+      "score100": 90,
+      "evidence": "schema, check script, package manifest, profile validation, evidence witness"
+    },
+    "craft": {
+      "score100": 84,
+      "evidence": "six operating packs with explicit problem/outcome/scope/non-goals"
+    },
+    "worldClass": {
+      "score100": 86,
+      "evidence": "enterprise performance, model freshness, fleet coordination, and cost controls are first-class"
+    },
+    "trustAndSafety": {
+      "score100": 90,
+      "evidence": "audit ledger requirement, attribution dimensions, no-secrets rule, Class A paid runtime gate"
+    },
+    "creativityInnovation": {
+      "score100": 86,
+      "evidence": "AI-native intelligence and research loop tied to measured outputs"
+    },
+    "commercialValue": {
+      "score100": 86,
+      "evidence": "budget, market insight, cost-per-outcome, and repo/platform/service attribution"
+    },
+    "defensiveMoat": {
+      "score100": 84,
+      "evidence": "repo-specific profiles and cross-repo operating packs create ecosystem-specific AI operating data"
+    },
+    "agenticEmpowerment": {
+      "score100": 92,
+      "evidence": "BaselineOS router, Inference Spine, judged ledger, BridgeOS fleet rollup, AgileOS remediation"
+    },
+    "productEcosystemIntegration": {
+      "score100": 90,
+      "evidence": "baseline-os, fabric-os, bridge-os, agile-os, and owner repos have explicit roles"
+    },
+    "ipMagic": {
+      "score100": 82,
+      "evidence": "operating pack taxonomy combines AI-native company operations with deployment economics"
+    }
+  },
+  "gaps": [
+    "Only fabric-os has a concrete repo-local profile at this stage.",
+    "BridgeOS fleet AI profile rollup is planned but not implemented in this package.",
+    "BaselineOS AWS/open-model executable adapters remain planned work."
+  ],
+  "evidence": [
+    "docs/product/roadmap/initiatives/INIT-GTCX-AI-AGENTIC-OPS.md",
+    "docs/product/roadmap/features/FEAT-AI-AGENTIC-PROFILE-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-CICD-INFRA-DEVOPS-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-FLEET-COORDINATION-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-NATIVE-INTELLIGENCE-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-MODEL-FRESHNESS-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-ENTERPRISE-PERFORMANCE-DEPLOYMENT-PACK.md",
+    "machine/spec/ai-agentic-profile.schema.json",
+    "machine/spec/ai-agentic-operating-packs.json",
+    "audit/evidence/ai-agentic-profile-check-latest.json"
+  ],
+  "nextAuditTarget": "Re-score after baseline-os, bridge-os, markets-os, and compliance-os profiles are added."
+}

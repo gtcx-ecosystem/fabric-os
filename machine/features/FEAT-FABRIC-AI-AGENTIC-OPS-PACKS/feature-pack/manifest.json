@@ -1,0 +1,119 @@
+{
+  "$schema": "gtcx://agile-os/feature-pack-manifest/v1",
+  "id": "FEAT-FABRIC-AI-AGENTIC-OPS-PACKS",
+  "repo": "fabric-os",
+  "status": "ready-for-scrum-prioritization",
+  "version": "0.1.0",
+  "updated": "2026-07-04",
+  "sourceArtifact": "docs/product/roadmap/initiatives/INIT-GTCX-AI-AGENTIC-OPS.md",
+  "machineRecord": "machine/features/FEAT-FABRIC-AI-AGENTIC-OPS-PACKS/record.json",
+  "featurePrds": [
+    "docs/product/roadmap/features/FEAT-AI-AGENTIC-PROFILE-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-CICD-INFRA-DEVOPS-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-FLEET-COORDINATION-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-NATIVE-INTELLIGENCE-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-MODEL-FRESHNESS-PACK.md",
+    "docs/product/roadmap/features/FEAT-AI-ENTERPRISE-PERFORMANCE-DEPLOYMENT-PACK.md"
+  ],
+  "operatingPacks": "machine/spec/ai-agentic-operating-packs.json",
+  "profileContract": {
+    "schema": "machine/spec/ai-agentic-profile.schema.json",
+    "fleet": "machine/spec/fleet-ai-agentic-profiles.json",
+    "fabricProfile": "machine/spec/ai-agentic-profile.json",
+    "check": "pnpm ai:profiles:check:write",
+    "witness": "audit/evidence/ai-agentic-profile-check-latest.json"
+  },
+  "acceptanceCriteria": [
+    "Six feature PRDs exist and map to operating pack IDs.",
+    "MPR planning audit exists and identifies current gaps.",
+    "SIGNAL planning audit exists and identifies maturity level.",
+    "Feature pack manifest links PRDs, profile contract, MPR, SIGNAL, and rollout phases.",
+    "FabricOS profile check passes in non-strict rollout mode.",
+    "Strict profile check remains available for adoption completion."
+  ],
+  "mprReview": {
+    "path": "machine/features/FEAT-FABRIC-AI-AGENTIC-OPS-PACKS/audits/mpr.json",
+    "score100": 87
+  },
+  "signalReview": {
+    "path": "machine/features/FEAT-FABRIC-AI-AGENTIC-OPS-PACKS/audits/signal.json",
+    "level": "L4",
+    "score100": 88
+  },
+  "rolloutPhases": [
+    {
+      "id": "phase-0-fabric-contract",
+      "owner": "fabric-os",
+      "status": "in_progress",
+      "deliverables": [
+        "profile schema",
+        "operating pack taxonomy",
+        "fabric starter profile",
+        "ai:profiles check",
+        "feature PRD/MPR/SIGNAL/manifest pack"
+      ]
+    },
+    {
+      "id": "phase-1-baseline-router-governance",
+      "owner": "baseline-os",
+      "status": "planned",
+      "deliverables": [
+        "baseline-os ai-agentic profile",
+        "AWS/open-model executable adapter plan",
+        "model freshness register update",
+        "cost-router taskClass mapping"
+      ]
+    },
+    {
+      "id": "phase-2-bridge-fleet-rollup",
+      "owner": "bridge-os",
+      "status": "planned",
+      "deliverables": [
+        "bridge-os ai-agentic profile",
+        "fleet repo-ai-profiles rollup",
+        "vault/provider smoke",
+        "fleet AI cost manifest"
+      ]
+    },
+    {
+      "id": "phase-3-product-priority-profiles",
+      "owner": "markets-os + compliance-os + terminal-os",
+      "status": "planned",
+      "deliverables": [
+        "markets-os profile",
+        "compliance-os profile",
+        "terminal-os profile",
+        "repo-specific task classes and budget caps"
+      ]
+    },
+    {
+      "id": "phase-4-enterprise-runtime",
+      "owner": "fabric-os + baseline-os",
+      "status": "planned",
+      "deliverables": [
+        "Bedrock/SageMaker/vLLM route activation plan",
+        "enterprise AI spend dashboard",
+        "cost-per-outcome evidence",
+        "production Class A activation runbook"
+      ]
+    }
+  ],
+  "qaTesting": [
+    {
+      "command": "pnpm ai:profiles:check:write",
+      "expected": "PASS in rollout mode; writes profile adoption witness"
+    },
+    {
+      "command": "pnpm ai:profiles:check:strict",
+      "expected": "FAIL until all 14 repo-local profiles exist; becomes adoption completion gate"
+    },
+    {
+      "command": "pnpm operations:check",
+      "expected": "PASS"
+    }
+  ],
+  "nextPriority": {
+    "owner": "baseline-os",
+    "action": "Add baseline-os machine/spec/ai-agentic-profile.json and bind model freshness, CostGuard, Inference Spine, and AWS/open-model adapter work to this feature pack."
+  }
+}

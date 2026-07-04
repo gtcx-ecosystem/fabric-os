@@ -1,0 +1,57 @@
+{
+  "$schema": "gtcx://agile-os/feature-record/v1",
+  "id": "FEAT-FABRIC-AI-AGENTIC-OPS-PACKS",
+  "repo": "fabric-os",
+  "owner": "fabric-os",
+  "status": "proposed",
+  "version": "0.1.0",
+  "updated": "2026-07-04",
+  "sourceArtifact": "docs/product/roadmap/initiatives/INIT-GTCX-AI-AGENTIC-OPS.md",
+  "workflow": [
+    "featurePrds",
+    "standardizedMachineRecord",
+    "mprAudit",
+    "signalAudit",
+    "productionFeaturePack",
+    "repoProfileRollout",
+    "agileSprintHandoff"
+  ],
+  "authority": {
+    "planningModel": "feature-prd-to-mpr-signal-to-feature-pack",
+    "protocol": "GTCX-AI-OPS-001",
+    "authorityClass": "R-for-specification-A-for-paid-runtime"
+  },
+  "childFeatures": [
+    "FEAT-AI-AGENTIC-PROFILE-PACK",
+    "FEAT-AI-CICD-INFRA-DEVOPS-PACK",
+    "FEAT-AI-FLEET-COORDINATION-PACK",
+    "FEAT-AI-NATIVE-INTELLIGENCE-PACK",
+    "FEAT-AI-MODEL-FRESHNESS-PACK",
+    "FEAT-AI-ENTERPRISE-PERFORMANCE-DEPLOYMENT-PACK"
+  ],
+  "scope": {
+    "includes": [
+      "repo-local AI/agentic profile schema",
+      "operating pack taxonomy",
+      "feature PRDs",
+      "MPR package audit",
+      "SIGNAL package audit",
+      "feature pack manifest",
+      "baseline-os routing/model governance integration plan",
+      "fabric-os provisioning and cost evidence plan",
+      "bridge-os fleet rollup plan",
+      "agile-os sprint remediation plan"
+    ],
+    "excludes": [
+      "production GPU activation",
+      "provider secret disclosure",
+      "second router implementation",
+      "one GPU endpoint per repo"
+    ]
+  },
+  "verification": {
+    "profileCheck": "pnpm ai:profiles:check:write",
+    "format": "pnpm exec prettier --check docs/product/roadmap/initiatives/INIT-GTCX-AI-AGENTIC-OPS.md docs/product/roadmap/features/FEAT-AI-*.md machine/features/FEAT-FABRIC-AI-AGENTIC-OPS-PACKS/**/*.json machine/spec/ai-agentic-*.json machine/spec/fleet-ai-agentic-profiles.json",
+    "operations": "pnpm operations:check"
+  }
+}

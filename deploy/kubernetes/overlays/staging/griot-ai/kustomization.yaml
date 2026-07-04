@@ -10,3 +10,4 @@ resources:
   - namespace.yaml
   - secret-store.yaml
   - external-secrets-payops.yaml
+  - ingress.yaml

@@ -1,0 +1,40 @@
+# =============================================================================
+# markets-os-staging — ALB Ingress
+# =============================================================================
+# Routes markets-staging.gtcx.markets to the Markets brokerage protocol trace
+# service. Shares the gtcx-staging-api ALB group with the main staging ingress.
+#
+# DNS note: Cloudflare DNS record creation is blocked until the Cloudflare token
+# used by Fabric has edit/read access to the gtcx.markets zone.
+# =============================================================================
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: markets-os
+  namespace: gtcx-staging
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:af-south-1:348389439381:certificate/8929e5a0-a4ec-4acf-86f8-945993e1f0c3,arn:aws:acm:af-south-1:348389439381:certificate/94eae500-611f-4d69-9ef6-06689daf9afe
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-2-2021-06
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    alb.ingress.kubernetes.io/healthcheck-path: /health/ready
+    alb.ingress.kubernetes.io/success-codes: '200'
+    alb.ingress.kubernetes.io/group.name: gtcx-staging-api
+    alb.ingress.kubernetes.io/wafv2-acl-arn: arn:aws:wafv2:af-south-1:348389439381:regional/webacl/gtcx-staging-waf-af-south-1/c918a5e4-bbae-4385-aa6e-e135469c250f
+    external-dns.alpha.kubernetes.io/hostname: markets-staging.gtcx.markets
+    external-dns.alpha.kubernetes.io/ttl: '60'
+spec:
+  ingressClassName: alb
+  rules:
+    - host: markets-staging.gtcx.markets
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: markets-brokerage-protocol-trace
+                port:
+                  number: 4200

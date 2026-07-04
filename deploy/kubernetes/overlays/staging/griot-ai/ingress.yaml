@@ -1,9 +1,9 @@
 # =============================================================================
 # griot-ai-staging — ALB HTTPS Ingress (FB-002)
 # =============================================================================
-# Apply after module.griot_ai_ingress has created and validated the ACM cert.
-# Replace ${GRIOT_AI_CERTIFICATE_ARN} with the Terraform output:
-#   terraform output -raw griot_ai_certificate_arn
+# Routes griot-staging.gtcx.trade and griot-staging.gtcx.markets to the Griot
+# API service. The gtcx.markets certificate is already issued; DNS writes are
+# blocked until the Cloudflare token has access to the gtcx.markets zone.
 # =============================================================================
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -17,12 +17,24 @@ metadata:
     alb.ingress.kubernetes.io/healthcheck-port: traffic-port
     alb.ingress.kubernetes.io/success-codes: '200'
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
-    alb.ingress.kubernetes.io/certificate-arn: ${GRIOT_AI_CERTIFICATE_ARN}
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:af-south-1:348389439381:certificate/fb0d2f6b-0f8f-4e71-b366-41f18847e563,arn:aws:acm:af-south-1:348389439381:certificate/94eae500-611f-4d69-9ef6-06689daf9afe
     alb.ingress.kubernetes.io/ssl-redirect: '443'
+    external-dns.alpha.kubernetes.io/hostname: griot-staging.gtcx.trade,griot-staging.gtcx.markets
+    external-dns.alpha.kubernetes.io/ttl: '60'
 spec:
   ingressClassName: alb
   rules:
     - host: griot-staging.gtcx.trade
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: griot-api
+                port:
+                  number: 80
+    - host: griot-staging.gtcx.markets
       http:
         paths:
           - path: /

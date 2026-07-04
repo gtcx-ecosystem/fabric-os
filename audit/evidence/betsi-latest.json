@@ -3,6 +3,7 @@
   "targetStage": "S1",
   "ok": true,
   "achievedStage": "S1",
+  "uncoveredDomains": [],
   "domains": [
     {
       "domain": "B",

@@ -1,8 +1,8 @@
 {
   "$schema": "gtcx://fabric-os/betsi-fleet-index/v1",
-  "updated": "2026-07-03",
+  "updated": "2026-07-04",
   "framework": "machine/spec/betsi-framework.json",
-  "note": "Fleet BETSI stage register. Repos not listed default to S0 (unprovisioned). Stage is design-adequacy (Type I) unless annotated; S2+ requires operating evidence. | 2026-07-03: full fleet at S1 design-adequacy.",
+  "note": "Fleet BETSI stage register. Repos not listed default to S0 (unprovisioned). Stage is design-adequacy (Type I) unless annotated; S2+ requires operating evidence. | 2026-07-04: canon-os corrected to S0 because no repo-local BETSI contract pin exists on disk; do not claim S1 without a resolving contract.",
   "repos": {
     "fabric-os": {
       "stage": "S1",
@@ -21,10 +21,10 @@
       "domains": "T,S,E (B,I n/a)"
     },
     "canon-os": {
-      "stage": "S1",
+      "stage": "S0",
       "role": "capability registry",
-      "witness": "audit/evidence/betsi-latest.json",
-      "domains": "T,S,E (B,I n/a)"
+      "witness": null,
+      "domains": "unprovisioned until canon-os/machine/spec/betsi-contract.pin.json exists"
     },
     "baseline-os": {
       "stage": "S1",

@@ -1,0 +1,30 @@
+{
+  "schema": "gtcx://fabric-os/qasc-fleet-refresh-attempt/v1",
+  "generatedAt": "2026-07-04T14:14:38Z",
+  "repo": "fabric-os",
+  "command": "pnpm qasc:fleet:write",
+  "exitCode": null,
+  "status": "interrupted-stalled",
+  "duration": "greater-than-4-minutes",
+  "stdoutObserved": false,
+  "priorFleetWitness": "audit/evidence/qasc-fleet-latest.json",
+  "priorFleetWitnessFreshness": "stale-generatedAt-2026-07-02T16:40:58.791Z",
+  "currentSubstituteEvidence": [
+    {
+      "command": "pnpm qasc:contract:check:write",
+      "exitCode": 0,
+      "result": "GTCX QASC contract score: 100/100"
+    },
+    {
+      "command": "pnpm qasc:test",
+      "exitCode": 0,
+      "result": "25/25 tests passed"
+    },
+    {
+      "command": "pnpm qasc:dslc:ship:fleet-parity:write",
+      "exitCode": 0,
+      "result": "strict gap remains: agile-os, canon-os, markets-os, terminal-os"
+    }
+  ],
+  "honestyNote": "Do not claim a fresh 2026-07-04 QASC fleet score from qasc-fleet-latest.json until pnpm qasc:fleet:write completes and rewrites that witness."
+}

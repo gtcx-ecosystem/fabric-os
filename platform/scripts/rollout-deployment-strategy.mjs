@@ -85,9 +85,17 @@ function classify(repoRoot) {
   return 'no-agent-infra';
 }
 
+// fabric-os owns a richer, hand-authored partial (full doctrine + contract
+// version token that deployment:surface-sync:check asserts). Never regenerate it.
+const SELF_OWNED = 'fabric-os';
+
 const results = [];
 for (const entry of spec.repos ?? []) {
   if (ONLY_REPO && entry.repo !== ONLY_REPO) continue;
+  if (entry.repo === SELF_OWNED) {
+    results.push({ repo: entry.repo, role: entry.role, tier: 'self', actions: ['skip: fabric-os owns its partial'] });
+    continue;
+  }
   const repoRoot = join(FLEET_ROOT, entry.repo);
   if (!existsSync(repoRoot)) {
     results.push({ repo: entry.repo, tier: 'absent', action: 'skip: checkout missing' });

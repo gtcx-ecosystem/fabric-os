@@ -1,10 +1,10 @@
 {
   "$schema": "gtcx://fabric-os/deployment-fleet-surface-sync/v1",
   "version": "1.0.0",
-  "updated": "2026-07-04T05:40:01.929Z",
+  "updated": "2026-07-04T06:32:43.355Z",
   "repo": "fabric-os",
-  "coveragePct": 5,
-  "reposLoadingStrategy": 1,
+  "coveragePct": 25,
+  "reposLoadingStrategy": 5,
   "reposPresent": 20,
   "gaps": [
     "bridge-os",
@@ -16,16 +16,12 @@
     "markets-os",
     "terra-os",
     "sensei-os",
-    "griot-ai",
-    "nyota-ai",
     "veritas-ai",
     "venture-os",
     "ledger-os",
     "ledger-ui",
     "inspection-os",
-    "terminal-os",
-    "exploration-os",
-    "compliance-os"
+    "exploration-os"
   ],
   "repos": [
     {
@@ -112,17 +108,17 @@
       "repo": "griot-ai",
       "role": "runtime-service",
       "repoExists": true,
-      "hasPartial": false,
-      "loadedSurfaces": [],
-      "loadsStrategy": false
+      "hasPartial": true,
+      "loadedSurfaces": [".claude/CLAUDE.md", "AGENTS.md"],
+      "loadsStrategy": true
     },
     {
       "repo": "nyota-ai",
       "role": "runtime-service",
       "repoExists": true,
-      "hasPartial": false,
-      "loadedSurfaces": [],
-      "loadsStrategy": false
+      "hasPartial": true,
+      "loadedSurfaces": [".claude/CLAUDE.md", "AGENTS.md"],
+      "loadsStrategy": true
     },
     {
       "repo": "veritas-ai",
@@ -169,8 +165,8 @@
       "role": "runtime-service",
       "repoExists": true,
       "hasPartial": false,
-      "loadedSurfaces": [],
-      "loadsStrategy": false
+      "loadedSurfaces": [".claude/CLAUDE.md", "AGENTS.md"],
+      "loadsStrategy": true
     },
     {
       "repo": "exploration-os",
@@ -184,10 +180,11 @@
       "repo": "compliance-os",
       "role": "runtime-service",
       "repoExists": true,
-      "hasPartial": false,
-      "loadedSurfaces": [],
-      "loadsStrategy": false
+      "hasPartial": true,
+      "loadedSurfaces": [".claude/CLAUDE.md", "AGENTS.md"],
+      "loadsStrategy": true
     }
   ],
+  "minPct": 20,
   "ok": true
 }

@@ -27,6 +27,10 @@ const OUT_REL = 'audit/evidence/deployment-fleet-surface-sync-latest.json';
 const WRITE = process.argv.includes('--write');
 const JSON_OUT = process.argv.includes('--json');
 const STRICT = process.argv.includes('--strict');
+// No-regression floor: fail if coverage drops below --min <pct>. Ratchet up as
+// repos are rolled out; never let coverage backslide. --strict = require 100%.
+const minIdx = process.argv.indexOf('--min');
+const MIN_PCT = minIdx !== -1 ? Number(process.argv[minIdx + 1]) : null;
 
 const PARTIAL_REL = '.agent/deployment-strategy-pointer.md';
 const SURFACES = ['.claude/CLAUDE.md', 'AGENTS.md'];
@@ -72,8 +76,10 @@ const witness = {
   reposPresent: present.length,
   gaps,
   repos,
-  // Report-only until the fleet rollout is expected complete; strict enforces then.
-  ok: STRICT ? gaps.length === 0 : true,
+  minPct: MIN_PCT,
+  // Report-only by default. --strict requires 100%; --min <pct> is a
+  // no-regression floor (fails only if coverage drops below it).
+  ok: STRICT ? gaps.length === 0 : MIN_PCT !== null ? coveragePct >= MIN_PCT : true,
 };
 
 if (WRITE) {

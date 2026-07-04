@@ -14,7 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const CONTRACT_PATH = 'machine/spec/deployment-ops-contract.json';
 const OUT = join(ROOT, 'audit/evidence/codebuild-deploy-start-latest.json');
 const DEFAULT_ROLE_PATTERN =
-  '^(gtcx-deploy|gtcx-(staging|production)-deploy-executor|gtcx-(staging|production)-shared-deploy)$';
+  '^gtcx-(staging|production)-(deploy-executor|shared-deploy)$';
 
 function parseArgs(argv) {
   const args = {

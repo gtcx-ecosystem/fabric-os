@@ -1,0 +1,32 @@
+version: 0.2
+
+env:
+  variables:
+    AWS_REGION: af-south-1
+    ECR_REGISTRY: 348389439381.dkr.ecr.af-south-1.amazonaws.com
+    ECR_REPOSITORY: ''
+    IMAGE_TAG: ''
+    DOCKERFILE: ''
+    CONTEXT: '.'
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - aws --version
+      - docker --version
+  pre_build:
+    commands:
+      - test -n "$ECR_REPOSITORY"
+      - test -n "$IMAGE_TAG"
+      - test -n "$DOCKERFILE"
+      - aws ecr describe-repositories --region "$AWS_REGION" --repository-names "$ECR_REPOSITORY"
+      - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+  build:
+    commands:
+      - docker build --platform linux/amd64 -f "$DOCKERFILE" -t "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" "$CONTEXT"
+  post_build:
+    commands:
+      - docker push "$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+      - aws ecr describe-images --region "$AWS_REGION" --repository-name "$ECR_REPOSITORY" --image-ids imageTag="$IMAGE_TAG"

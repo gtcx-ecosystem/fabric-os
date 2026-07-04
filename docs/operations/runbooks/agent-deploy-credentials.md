@@ -74,30 +74,35 @@ terraform authenticates.
 
 The deploy identity needs: S3 (state bucket) + DynamoDB (lock table) read/write,
 plus create/update on the resources it manages (RDS, EKS, VPC, KMS, ALB,
-Route53, IAM for IRSA, CloudWatch). Prefer a scoped `gtcx-deploy` role over an
-admin key. Confirm the identity's permissions before a prod apply.
+Route53, IAM for IRSA, CloudWatch). Prefer environment-scoped CodeBuild
+executor roles over workstation keys. Confirm the identity's permissions before
+a prod apply.
 
-## 4. `gtcx-deploy` target posture
+## 4. Deploy identity target posture
 
-The target deploy identity is `gtcx-deploy`. Until that role or the CodeBuild
-deploy executor is active, root workstation credentials are evidence of a
-bootstrap gap, not an acceptable steady-state deploy path.
+The steady-state deploy identities are `gtcx-staging-deploy-executor` and
+`gtcx-production-deploy-executor`, with `gtcx-<env>-shared-deploy` reserved for
+explicit shared-runner cases. The standalone `gtcx-deploy` role is retired as a
+default target because it blurs environment boundaries. Root workstation
+credentials are evidence of a bootstrap gap, not an acceptable steady-state
+deploy path.
 
 Required custody:
 
-- Runtime owner: fabric-os owns the IAM role, trust policy, permission boundary,
-  and CodeBuild executor policy.
+- Runtime owner: fabric-os owns the IAM roles, trust policies, permission
+  boundaries, and CodeBuild executor policies.
 - Credential SoR: bridge-os Baseline vault stores only scoped deploy material,
   never root keys.
 - Local agents: retrieve via `pnpm --dir ../bridge-os agent:vault:populate`,
   then verify with `aws sts get-caller-identity`.
-- Production: apply through the CodeBuild deploy executor or an assumed
-  `gtcx-deploy` role. If the executor itself must be bootstrapped, scope that
-  bootstrap to the executor resources and write a separate witness.
+- Production: apply through the production CodeBuild deploy executor. If the
+  executor itself must be bootstrapped, scope that bootstrap to the executor
+  resources and write a separate witness.
 - Deploy guard: `pnpm deployment:identity:check -- --json` must pass before
-  live deploy execution. Account root fails; scoped `gtcx-deploy`,
-  `gtcx-<env>-deploy-executor`, and `gtcx-<env>-shared-deploy` roles pass by
-  default.
+  live deploy execution. Account root fails; environment-scoped
+  `gtcx-<env>-deploy-executor` and `gtcx-<env>-shared-deploy` roles pass by
+  default. A temporary standalone role requires an explicit
+  `DEPLOY_IDENTITY_ROLE_PATTERN` override and a bootstrap witness.
 
 ## 5. Production vault unlock posture
 

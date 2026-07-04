@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const DEFAULT_OUT = 'audit/evidence/deploy-identity-check-latest.json';
 const DEFAULT_ROLE_PATTERN =
-  '^(gtcx-deploy|gtcx-(staging|production)-deploy-executor|gtcx-(staging|production)-shared-deploy)$';
+  '^gtcx-(staging|production)-(deploy-executor|shared-deploy)$';
 
 function parseArgs(argv) {
   const args = {
@@ -43,7 +43,11 @@ function usage() {
   node platform/scripts/deploy-identity-check.mjs --fixture-arn=arn:aws:sts::123456789012:assumed-role/gtcx-staging-deploy-executor/session --json
 
 Rejects account root and requires the caller role to match DEPLOY_IDENTITY_ROLE_PATTERN.
-Default role pattern: ${DEFAULT_ROLE_PATTERN}`;
+Default role pattern: ${DEFAULT_ROLE_PATTERN}
+
+The standalone gtcx-deploy role is intentionally not in the default allowlist.
+Use an environment-scoped CodeBuild executor role for steady-state deploys, or
+override DEPLOY_IDENTITY_ROLE_PATTERN only for a documented bootstrap witness.`;
 }
 
 function runSts() {
@@ -91,7 +95,7 @@ function evaluateIdentity({ arn, account, userId, rolePattern }) {
   const roleAllowed = Boolean(roleName && roleRegex.test(roleName));
   const ok = !isRoot && roleAllowed;
 
-  let reason = 'scoped deploy role accepted';
+  let reason = 'environment-scoped deploy role accepted';
   if (isRoot) reason = 'account root is forbidden for deploy execution';
   else if (!roleName) reason = 'caller is not an IAM role or assumed role';
   else if (!roleAllowed) reason = `role ${roleName} does not match deploy role pattern`;

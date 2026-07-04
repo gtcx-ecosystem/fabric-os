@@ -61,12 +61,12 @@ const canonicalSurfaces = {
     },
     {
       environment: 'staging',
-      status: 'ingress-live-cloudflare-zone-blocked',
-      url: 'https://markets-staging.gtcx.markets',
+      status: 'health-probe',
+      url: 'https://markets-staging.gtcx.markets/health',
       host: 'markets-staging.gtcx.markets',
       namespace: 'gtcx-staging',
       workload: 'markets-brokerage-protocol-trace',
-      note: 'Dedicated markets-os ingress is applied and origin TLS validates against the *.gtcx.markets ACM certificate. Public Cloudflare traffic still returns 525 because the available staging DNS token only has gtcx.trade zone access, not gtcx.markets.',
+      note: 'Dedicated markets-os gtcx.markets ingress is DNS-only in Cloudflare and publicly returns the app health probe. /health/ready also returns 200 with a browser-like user-agent, but default curl receives an ALB 403.',
     },
   ],
   'terra-os': [
@@ -98,7 +98,7 @@ const canonicalSurfaces = {
       url: 'https://griot-staging.gtcx.markets',
       host: 'griot-staging.gtcx.trade',
       alternateHost: 'griot-staging.gtcx.markets',
-      note: 'Ingress exists for gtcx.trade and gtcx.markets and origin TLS validates against issued ACM certificates, but no griot-api Service/Endpoints are present in griot-ai-staging. Public gtcx.markets traffic also remains blocked by missing Cloudflare zone authority.',
+      note: 'Ingress exists for gtcx.trade and gtcx.markets and DNS/TLS now reaches the ALB, but no griot-api Service/Endpoints are present in griot-ai-staging.',
     },
   ],
   'nyota-ai': [
@@ -130,10 +130,10 @@ const canonicalSurfaces = {
     },
     {
       environment: 'staging',
-      status: 'ingress-live-cloudflare-zone-blocked',
-      url: 'https://terminal-staging.gtcx.markets',
+      status: 'health-probe',
+      url: 'https://terminal-staging.gtcx.markets/api/health',
       host: 'terminal-staging.gtcx.markets',
-      note: 'Ingress is applied and origin TLS validates against the *.gtcx.markets ACM certificate. Public Cloudflare traffic still returns 525 because the available staging DNS token only has gtcx.trade zone access, not gtcx.markets.',
+      note: 'Terminal gtcx.markets ingress is DNS-only in Cloudflare and publicly returns the app health probe.',
     },
   ],
   'exploration-os': [
@@ -195,7 +195,7 @@ const preferredDomainRouting = [
     preferredProduction: 'https://terminal.gtcx.markets',
     currentLive: 'https://terminal-staging.gtcx.trade',
     readiness:
-      'ACM wildcard for *.gtcx.markets is issued and live ingress is applied. Public Cloudflare traffic still returns 525 until a token with gtcx.markets zone read/edit access updates or verifies the record.',
+      'ACM wildcard for *.gtcx.markets is issued, live ingress is applied, Cloudflare DNS authority is restored, and the app health probe is public.',
   },
   {
     lane: 'markets-os',
@@ -203,7 +203,7 @@ const preferredDomainRouting = [
     preferredProduction: 'https://markets.gtcx.markets',
     currentLive: 'https://api.staging.gtcx.trade/api/health',
     readiness:
-      'ACM wildcard for *.gtcx.markets is issued and live ingress is applied. Use current shared API health until Cloudflare gtcx.markets zone authority is available and 525 clears.',
+      'ACM wildcard for *.gtcx.markets is issued, live ingress is applied, Cloudflare DNS authority is restored, and the health probe is public.',
   },
   {
     lane: 'griot-ai',
@@ -211,7 +211,7 @@ const preferredDomainRouting = [
     preferredProduction: 'https://griot.gtcx.markets',
     currentLive: null,
     readiness:
-      'ACM wildcard for *.gtcx.markets is issued and live ingress is applied. Backend Service/Endpoints are missing, and Cloudflare gtcx.markets zone authority is not available to the current token.',
+      'ACM wildcard for *.gtcx.markets is issued, live ingress is applied, and Cloudflare DNS authority is restored. Backend Service/Endpoints are still missing.',
   },
   {
     lane: 'tradebook',
@@ -527,7 +527,6 @@ function renderMarkdown(report) {
   for (const alias of report.invalidAliases) {
     lines.push(`| ${alias.alias} | ${alias.replacement} | ${alias.reason} |`);
   }
-  lines.push('');
   return `${lines.join('\n')}\n`;
 }
 

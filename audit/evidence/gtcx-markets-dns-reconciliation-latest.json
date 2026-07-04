@@ -1,0 +1,117 @@
+{
+  "schema": "gtcx://fabric-os/evidence/gtcx-markets-dns-reconciliation/v1",
+  "generatedAt": "2026-07-04T15:13:22.000Z",
+  "repo": "fabric-os",
+  "authorityClass": "R",
+  "environment": "staging",
+  "scope": "gtcx.markets staging DNS reconciliation for markets-os, terminal-os, and griot-ai",
+  "secretSource": {
+    "provider": "aws-secrets-manager",
+    "region": "af-south-1",
+    "secretId": "gtcx/staging/cloudflare-dns-api-token",
+    "versionId": "47389319-21fd-478c-8824-c8a42a1a6c58",
+    "versionStages": ["AWSCURRENT"],
+    "rawSecretIncluded": false
+  },
+  "cloudflare": {
+    "accountId": "969a774f70da0ec64453d92c77dbeaf9",
+    "zone": "gtcx.markets",
+    "zoneId": "dd1ecee502a91fcb0e0686a16746b162",
+    "zoneAuthority": "resolved"
+  },
+  "dnsRecords": [
+    {
+      "name": "markets-staging.gtcx.markets",
+      "type": "CNAME",
+      "target": "k8s-gtcxstagingapi-295a96727a-1533822930.af-south-1.elb.amazonaws.com",
+      "proxied": false,
+      "ttl": 120,
+      "reason": "DNS-only avoids Cloudflare 525 against the AWS ALB origin while ACM/ingress are active."
+    },
+    {
+      "name": "terminal-staging.gtcx.markets",
+      "type": "CNAME",
+      "target": "k8s-gtcxstagingapi-295a96727a-1533822930.af-south-1.elb.amazonaws.com",
+      "proxied": false,
+      "ttl": 120,
+      "reason": "DNS-only avoids Cloudflare 525 against the AWS ALB origin while ACM/ingress are active."
+    },
+    {
+      "name": "griot-staging.gtcx.markets",
+      "type": "CNAME",
+      "target": "k8s-griotais-griotapi-66a80dadf8-815085332.af-south-1.elb.amazonaws.com",
+      "proxied": false,
+      "ttl": 120,
+      "reason": "DNS-only avoids Cloudflare 525 against the AWS ALB origin while the backend issue is isolated separately."
+    }
+  ],
+  "publicProbes": [
+    {
+      "url": "https://markets-staging.gtcx.markets/health",
+      "method": "GET",
+      "userAgent": "curl/default",
+      "status": 200,
+      "result": "healthy"
+    },
+    {
+      "url": "https://markets-staging.gtcx.markets/health/ready",
+      "method": "GET",
+      "userAgent": "curl/default",
+      "status": 403,
+      "result": "alb-forbidden-for-default-curl"
+    },
+    {
+      "url": "https://markets-staging.gtcx.markets/health/ready",
+      "method": "GET",
+      "userAgent": "Mozilla/5.0",
+      "status": 200,
+      "result": "ready"
+    },
+    {
+      "url": "https://terminal-staging.gtcx.markets/api/health",
+      "method": "GET",
+      "userAgent": "curl/default",
+      "status": 200,
+      "result": "healthy"
+    },
+    {
+      "url": "https://griot-staging.gtcx.markets/health",
+      "method": "GET",
+      "userAgent": "curl/default",
+      "status": 503,
+      "result": "backend-service-missing"
+    }
+  ],
+  "findings": [
+    {
+      "id": "cloudflare-zone-authority",
+      "status": "resolved",
+      "detail": "The active staging Cloudflare DNS token can enumerate and edit the gtcx.markets zone."
+    },
+    {
+      "id": "cloudflare-proxy-525",
+      "status": "resolved-for-markets-domain-routing",
+      "detail": "The staging records are DNS-only, removing the Cloudflare 525 proxy/origin TLS failure for these hostnames."
+    },
+    {
+      "id": "markets-os-staging",
+      "status": "healthy",
+      "detail": "markets-staging.gtcx.markets/health returns 200 publicly; /health/ready returns 200 with a browser-like user-agent."
+    },
+    {
+      "id": "terminal-os-staging",
+      "status": "healthy",
+      "detail": "terminal-staging.gtcx.markets/api/health returns 200 publicly."
+    },
+    {
+      "id": "griot-ai-staging",
+      "status": "blocked",
+      "detail": "griot-staging.gtcx.markets reaches the ALB but returns 503 because the backend service/endpoints are missing."
+    },
+    {
+      "id": "nyota-ai-sensei-os",
+      "status": "blocked",
+      "detail": "The deployment status report still shows no live ingress for nyota-ai and sensei-os."
+    }
+  ]
+}

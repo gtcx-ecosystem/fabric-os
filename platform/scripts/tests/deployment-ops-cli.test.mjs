@@ -301,12 +301,12 @@ describe('deployment ops CLI guardrails', () => {
     assert.deepEqual(report.summary.deployedNoPublicHostRepos, []);
     assert.deepEqual(report.summary.ingressNoBackendRepos, ['griot-ai']);
     assert.deepEqual(report.summary.noLiveIngressRepos, ['nyota-ai', 'sensei-os']);
-    assert.deepEqual(report.summary.cloudflareZoneBlockedRepos, ['markets-os', 'terminal-os']);
+    assert.deepEqual(report.summary.cloudflareZoneBlockedRepos, []);
 
     const markets = report.repos.find((repo) => repo.repo === 'markets-os');
     assert.equal(markets.surfaces[0].url, 'https://api.staging.gtcx.trade/api/health');
-    assert.equal(markets.surfaces[1].url, 'https://markets-staging.gtcx.markets');
-    assert.equal(markets.surfaces[1].status, 'ingress-live-cloudflare-zone-blocked');
+    assert.equal(markets.surfaces[1].url, 'https://markets-staging.gtcx.markets/health');
+    assert.equal(markets.surfaces[1].status, 'health-probe');
 
     const griot = report.repos.find((repo) => repo.repo === 'griot-ai');
     assert.equal(griot.surfaces[0].status, 'ingress-live-no-backend');

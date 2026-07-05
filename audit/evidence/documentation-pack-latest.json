@@ -3,9 +3,9 @@
   "repo": "fabric-os",
   "repoKind": "infra",
   "isPilot": true,
-  "date": "2026-06-30",
-  "ok": false,
-  "score100": 80,
+  "date": "2026-07-05",
+  "ok": true,
+  "score100": 100,
   "pillar": "compliance",
   "packs": [
     {
@@ -87,7 +87,7 @@
           "label": "docs/sor.json schema gtcx.docs.sor.v1",
           "severity": "P1",
           "pass": true,
-          "detail": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os/docs/sor.json"
+          "detail": "/Users/amanianai/Sites/gtcx-ecosystem/gtcx.infrastructure/fabric-os/docs/sor.json"
         },
         {
           "id": "no-ops-under-docs",
@@ -124,7 +124,7 @@
           "label": "CONTRIBUTING required sections",
           "severity": "P2",
           "pass": true,
-          "detail": "/Users/amanianai/Sites/gtcx-ecosystem/fabric-os/docs/operations/repo/CONTRIBUTING.md"
+          "detail": "/Users/amanianai/Sites/gtcx-ecosystem/gtcx.infrastructure/fabric-os/docs/operations/repo/CONTRIBUTING.md"
         }
       ]
     },
@@ -133,14 +133,14 @@
       "label": "GTM / demo / deploy narrative",
       "pillar": "compliance",
       "required": true,
-      "score100": 0,
+      "score100": 100,
       "items": [
         {
           "id": "gtm-dod",
           "label": "demo-walkthrough or deployment-profile",
           "severity": "P2",
-          "pass": false,
-          "detail": "missing demo-walkthrough or deployment-profile"
+          "pass": true,
+          "detail": "operations/deployment-profile.json"
         }
       ]
     },
@@ -149,21 +149,21 @@
       "label": "ops/docs/manifest.json canon subscribe (pilots)",
       "pillar": "compliance",
       "required": true,
-      "score100": 0,
+      "score100": 100,
       "items": [
         {
           "id": "ops-docs-manifest",
           "label": "ops/docs/manifest.json",
           "severity": "P1",
-          "pass": false,
-          "detail": "missing ops/docs/manifest.json"
+          "pass": true,
+          "detail": "ops/docs/manifest.json"
         },
         {
           "id": "ops-docs-manifest-schema",
           "label": "ops/docs/manifest.json schema valid",
           "severity": "P1",
-          "pass": false,
-          "detail": "missing ops/docs/manifest.json"
+          "pass": true,
+          "detail": "valid operations/docs/manifest.json"
         }
       ]
     },
@@ -201,8 +201,8 @@
           "id": "docs-internal-links",
           "label": "Broken internal links in docs/ ≤25",
           "severity": "P2",
-          "pass": false,
-          "detail": "28 broken / 377 files"
+          "pass": true,
+          "detail": "0 broken / 478 files"
         }
       ]
     },
@@ -223,26 +223,7 @@
       ]
     }
   ],
-  "violations": [
-    {
-      "packId": "GTM-PACK",
-      "itemId": "gtm-dod",
-      "severity": "P2",
-      "detail": "missing demo-walkthrough or deployment-profile"
-    },
-    {
-      "packId": "OPS-DOCS-MANIFEST",
-      "itemId": "ops-docs-manifest",
-      "severity": "P1",
-      "detail": "missing ops/docs/manifest.json"
-    },
-    {
-      "packId": "OPS-DOCS-MANIFEST",
-      "itemId": "ops-docs-manifest-schema",
-      "severity": "P1",
-      "detail": "missing ops/docs/manifest.json"
-    }
-  ],
+  "violations": [],
   "openP0": 0,
-  "openP1": 2
+  "openP1": 0
 }

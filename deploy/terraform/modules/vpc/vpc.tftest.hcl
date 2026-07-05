@@ -96,3 +96,33 @@ run "nat_gateway_disabled_when_false" {
     error_message = "No NAT gateway should be created when disabled"
   }
 }
+
+# -----------------------------------------------------------------------------
+# Subnet-count regression guard (P22-FAB-002 DoD: catch subnet-count
+# regressions before environment rollout)
+# -----------------------------------------------------------------------------
+
+run "subnet_count_tracks_az_count_not_hardcoded_three" {
+  command = plan
+
+  variables {
+    availability_zones = ["us-east-1a", "us-east-1b"]
+  }
+
+  # With 2 AZs we expect exactly 2 subnets per tier. This fails if the module
+  # ever regresses to assuming a hardcoded three availability zones.
+  assert {
+    condition     = length(aws_subnet.public) == 2
+    error_message = "Public subnet count must track availability_zones length, not a hardcoded three."
+  }
+
+  assert {
+    condition     = length(aws_subnet.private) == 2
+    error_message = "Private subnet count must track availability_zones length, not a hardcoded three."
+  }
+
+  assert {
+    condition     = length(aws_subnet.database) == 2
+    error_message = "Database subnet count must track availability_zones length, not a hardcoded three."
+  }
+}

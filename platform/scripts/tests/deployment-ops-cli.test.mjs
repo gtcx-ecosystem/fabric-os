@@ -359,4 +359,42 @@ describe('deployment ops CLI guardrails', () => {
       )
     );
   });
+
+  it('deploy identity check accepts production-scoped deploy roles', () => {
+    const arns = [
+      'arn:aws:sts::123456789012:assumed-role/gtcx-production-deploy-executor/session',
+      'arn:aws:iam::123456789012:role/gtcx-production-shared-deploy',
+    ];
+
+    for (const arn of arns) {
+      const result = runNode('platform/scripts/deploy-identity-check.mjs', [
+        `--fixture-arn=${arn}`,
+        '--json',
+      ]);
+
+      assert.equal(result.status, 0, `${arn}: ${result.stderr}`);
+      const witness = parseJson(result.stdout);
+      assert.equal(witness.ok, true, arn);
+      assert.match(
+        witness.identity.roleName ?? '',
+        /^gtcx-production-(deploy-executor|shared-deploy)$/,
+        arn
+      );
+    }
+  });
+
+  it('environment template keeps FIPS region-aware and threads db engine + cron', () => {
+    const template = readRepoFile('deploy/terraform/environments/template/main.tf');
+
+    // FIPS endpoint must stay region-aware (contains(...)), not a bare always-on true.
+    assert.match(template, /use_fips_endpoint\s*=\s*contains\(\["us-east-1"/);
+    assert.doesNotMatch(template, /use_fips_endpoint\s*=\s*true\b/);
+
+    // PG engine default must remain 16.14 (regression guard vs retired 16.6).
+    assert.match(template, /variable\s+"db_engine_version"[\s\S]*?default\s*=\s*"16\.14"/);
+
+    // Engine version + pg_cron target must be threaded into the database module.
+    assert.match(template, /engine_version\s*=\s*var\.db_engine_version/);
+    assert.match(template, /cron_database_name\s*=\s*var\.db_cron_database_name/);
+  });
 });

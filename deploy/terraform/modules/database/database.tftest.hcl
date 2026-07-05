@@ -110,3 +110,41 @@ run "cron_database_name_is_overridable" {
     error_message = "pg_cron database target must be explicitly overridable for app-owned partition maintenance."
   }
 }
+
+# -----------------------------------------------------------------------------
+# Engine version regression guards (P22-FAB-002 DoD: catch engine-version
+# regressions before environment rollout)
+# -----------------------------------------------------------------------------
+
+run "engine_version_defaults_to_16_14" {
+  command = plan
+
+  # Regression guard: default must stay on 16.14, not the retired 16.6.
+  assert {
+    condition     = aws_db_instance.operational.engine_version == "16.14"
+    error_message = "Operational DB engine version must default to 16.14 (regression guard vs retired 16.6)."
+  }
+
+  assert {
+    condition     = aws_db_instance.audit.engine_version == "16.14"
+    error_message = "Audit DB engine version must default to 16.14 (regression guard vs retired 16.6)."
+  }
+}
+
+run "engine_version_is_overridable" {
+  command = plan
+
+  variables {
+    engine_version = "16.99"
+  }
+
+  assert {
+    condition     = aws_db_instance.operational.engine_version == "16.99"
+    error_message = "Operational DB engine version must honor the engine_version variable for controlled upgrades."
+  }
+
+  assert {
+    condition     = aws_db_instance.audit.engine_version == "16.99"
+    error_message = "Audit DB engine version must honor the engine_version variable for controlled upgrades."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "gtcx://agile-os/feature-record/v1",
+  "id": "FEAT-FABRIC-DSLC-PROTOCOL-ROLLOUT",
+  "title": "FEAT FABRIC DSLC PROTOCOL ROLLOUT",
+  "ownerRepo": "fabric-os",
+  "track": "feature-prds",
+  "status": "standardized-shipped",
+  "prdRef": "product/features/FEAT-FABRIC-DSLC-PROTOCOL-ROLLOUT.md",
+  "registryRef": "machine/spec/feature-registry/fabric-os-features.json",
+  "specRef": "machine/spec/feature-registry/fabric-os-features.json",
+  "auditWitness": null,
+  "provisionedBy": "agile-os:fleet-agile-workflow-rollout",
+  "provisionedAt": "2026-07-05T21:46:29.659Z"
+}

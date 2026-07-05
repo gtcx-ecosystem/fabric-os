@@ -1,0 +1,14 @@
+{
+  "$schema": "gtcx://agile-os/feature-record/v1",
+  "id": "FEAT-FABRIC-SHIP-PROTOCOL-ROLLOUT",
+  "title": "FEAT FABRIC SHIP PROTOCOL ROLLOUT",
+  "ownerRepo": "fabric-os",
+  "track": "feature-prds",
+  "status": "standardized-shipped",
+  "prdRef": "product/features/FEAT-FABRIC-SHIP-PROTOCOL-ROLLOUT.md",
+  "registryRef": "machine/spec/feature-registry/fabric-os-features.json",
+  "specRef": "machine/spec/feature-registry/fabric-os-features.json",
+  "auditWitness": null,
+  "provisionedBy": "agile-os:fleet-agile-workflow-rollout",
+  "provisionedAt": "2026-07-05T21:46:29.660Z"
+}

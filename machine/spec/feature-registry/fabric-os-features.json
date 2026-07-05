@@ -1,0 +1,44 @@
+{
+  "$schema": "gtcx://fabric-os/feature-registry-shard/v1",
+  "version": "1.0.0",
+  "updated": "2026-07-05",
+  "owner": "fabric-os",
+  "features": [
+    {
+      "id": "FEAT-FABRIC-AI-AGENTIC-OPS-PACKS",
+      "name": "FEAT FABRIC AI AGENTIC OPS PACKS",
+      "status": "current",
+      "shipStatus": "shipped",
+      "ownerRepo": "fabric-os",
+      "domain": "fleet-governance",
+      "specRef": "machine/spec/feature-registry/fabric-os-features.json"
+    },
+    {
+      "id": "FEAT-FABRIC-DSLC-PROTOCOL-ROLLOUT",
+      "name": "FEAT FABRIC DSLC PROTOCOL ROLLOUT",
+      "status": "current",
+      "shipStatus": "shipped",
+      "ownerRepo": "fabric-os",
+      "domain": "fleet-governance",
+      "specRef": "machine/spec/feature-registry/fabric-os-features.json"
+    },
+    {
+      "id": "FEAT-FABRIC-QASC-DEPLOYMENT-ROLLOUT",
+      "name": "FEAT FABRIC QASC DEPLOYMENT ROLLOUT",
+      "status": "current",
+      "shipStatus": "shipped",
+      "ownerRepo": "fabric-os",
+      "domain": "fleet-governance",
+      "specRef": "machine/spec/feature-registry/fabric-os-features.json"
+    },
+    {
+      "id": "FEAT-FABRIC-SHIP-PROTOCOL-ROLLOUT",
+      "name": "FEAT FABRIC SHIP PROTOCOL ROLLOUT",
+      "status": "current",
+      "shipStatus": "shipped",
+      "ownerRepo": "fabric-os",
+      "domain": "fleet-governance",
+      "specRef": "machine/spec/feature-registry/fabric-os-features.json"
+    }
+  ]
+}

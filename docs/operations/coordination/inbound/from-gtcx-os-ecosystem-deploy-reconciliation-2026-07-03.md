@@ -7,7 +7,9 @@ to_repo: fabric-os
 owner: fabric-os (platform/infra)
 priority: P1
 document_type: inbound-ticket
+tier: operating
 tags: [coordination, deployment, staging, argocd, ghcr, capacity]
+review_cycle: on-change
 ---
 
 # Inbound: ecosystem deployment reconciliation

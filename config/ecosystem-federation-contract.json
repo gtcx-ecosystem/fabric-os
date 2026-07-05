@@ -1,0 +1,17 @@
+{
+  "$schema": "gtcx://canon-os/ecosystem-federation-contract/v1",
+  "contractId": "CANON-FEDERATION-V1",
+  "version": "1.0.0",
+  "writes": false,
+  "sor": "../canon-os/machine/spec/ecosystem-federation-charter.json",
+  "upstream": "canon-os/machine/spec/ecosystem-federation-charter.json",
+  "protocol": "P59-ecosystem-federation",
+  "consumerCommands": {
+    "check": "pnpm federation:check",
+    "checkWrite": "pnpm federation:check:write",
+    "baselineCheck": "baseline federation check",
+    "baselineProgress": "baseline federation progress",
+    "baselineReport": "baseline federation report"
+  },
+  "witness": "audit/evidence/federation-compliance-latest.json"
+}

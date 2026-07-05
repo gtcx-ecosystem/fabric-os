@@ -86,6 +86,16 @@
       "forbidLooseMdAtRoot": false,
       "allowedChildFolders": ["protocols", "templates", "archive"]
     },
+    "ai": {
+      "purpose": "Repo-local AI and agentic operations narrative — profiles, contracts, runbooks.",
+      "documentType": "overview",
+      "requiredFiles": ["README.md"],
+      "allowedRootFiles": ["README.md"],
+      "filePatternRegex": "^[a-z0-9-]+\\.md$",
+      "filePatternHuman": "{slug}.md",
+      "forbidLooseMdAtRoot": false,
+      "allowedChildFolders": ["archive"]
+    },
     "deployment": {
       "purpose": "Release + environment narratives.",
       "documentType": "runbook",

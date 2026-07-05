@@ -1,7 +1,12 @@
 ---
+title: 'Fleet deployment-strategy rollout (per-repo self-heal)'
 status: active
 date: 2026-07-04
 owner: fabric-os
+document_type: runbook
+tier: operating
+tags: [deployment, fleet, rollout, agent-surfaces, ci]
+review_cycle: on-change
 ---
 
 # Fleet deployment-strategy rollout (per-repo self-heal)

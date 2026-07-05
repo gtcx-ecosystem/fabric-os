@@ -1,5 +1,11 @@
 {
-  "schemaVersion": "0.1.0",
+  "$schema": "gtcx://ecosystem/genai-media-contract-pin/v1",
+  "contractId": "CANON-GENAI-MEDIA-LIBRARY-V1",
+  "version": "0.1.1",
+  "writes": false,
+  "sor": "../canon-os/config/genai-media-contract.json",
+  "acceptedAt": "2026-06-28",
+  "repoProfile": "platform",
   "repo": "fabric-os",
   "canonicalSource": "canon-os/docs/primitives",
   "defaultGenerator": "ChatGPT image generation",

@@ -7,7 +7,9 @@ to_repo: fabric-os
 owner: fabric-os
 priority: P0
 document_type: inbound-ack
+tier: operating
 tags: [coordination, deployment, production, terraform, protocol-19, protocol-24]
+review_cycle: on-change
 ---
 
 # Inbound ack - baseline-os production AWS deploy handoff

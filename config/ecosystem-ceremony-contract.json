@@ -2,6 +2,8 @@
   "$schema": "gtcx://canon-os/ecosystem-ceremony-contract/v1",
   "contractId": "CANON-CEREMONY-V1",
   "version": "1.0.0",
+  "writes": false,
+  "sor": "../canon-os/machine/spec/canon-ceremony-contract.json",
   "upstream": "canon-os/machine/spec/canon-ceremony-contract.json",
   "protocol": "P60-session-ceremony-artifacts",
   "consumerCommands": {

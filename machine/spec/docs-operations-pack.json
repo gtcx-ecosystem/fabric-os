@@ -165,7 +165,8 @@
         "fleet-ops-assurance",
         "protocols",
         "legal",
-        "release-management"
+        "release-management",
+        "ai"
       ],
       "subfolderContractEnforced": true,
       "complianceNestSpec": "machine/spec/docs-operations-compliance-nest.json",

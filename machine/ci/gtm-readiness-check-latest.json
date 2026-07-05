@@ -1,10 +1,10 @@
 {
   "schema": "gtcx://canon-os/gtm-readiness-check/v1",
-  "generatedAt": "2026-06-23T14:24:42.768Z",
+  "generatedAt": "2026-07-03T03:59:23.828Z",
   "repo": "fabric-os",
   "profile": "platform",
   "ok": true,
-  "composite": 98,
+  "composite": 100,
   "dimensions": [
     {
       "id": "pillars11pr",
@@ -14,20 +14,20 @@
         "witness": true,
         "composite": 100,
         "pillarCount": 0,
-        "docsIaOk": true
+        "docsIaOk": false
       }
     },
     {
       "id": "roadmapHierarchy",
-      "score": 85,
+      "score": 100,
       "pass": true,
       "detail": {
         "present": true,
-        "initiatives": 6,
-        "features": 6,
-        "stories": 25,
+        "initiatives": 8,
+        "features": 10,
+        "stories": 29,
         "tasks": 0,
-        "uatLinked": 0,
+        "uatLinked": 3,
         "path": "docs/product/roadmap",
         "referencePass": false
       }
@@ -50,8 +50,8 @@
       "detail": {
         "present": true,
         "path": "audit/evidence/gtm-readiness-latest.json",
-        "status": "not_ready",
-        "score100": 36
+        "status": "pass",
+        "score100": 100
       }
     },
     {
@@ -59,13 +59,13 @@
       "score": 100,
       "pass": true,
       "detail": {
-        "total": 25,
-        "gtmTagged": 25,
-        "estimated": 25,
-        "ownerAssigned": 25,
-        "openExecutable": 13,
+        "total": 29,
+        "gtmTagged": 29,
+        "estimated": 29,
+        "ownerAssigned": 29,
+        "openExecutable": 0,
         "compiled": true,
-        "backlogClear": false,
+        "backlogClear": true,
         "referencePass": false
       }
     },
@@ -81,27 +81,27 @@
   ],
   "roadmap": {
     "present": true,
-    "initiatives": 6,
-    "features": 6,
-    "stories": 25,
+    "initiatives": 8,
+    "features": 10,
+    "stories": 29,
     "tasks": 0,
-    "uatLinked": 0,
+    "uatLinked": 3,
     "path": "docs/product/roadmap"
   },
   "backlog": {
-    "total": 25,
-    "gtmTagged": 25,
-    "estimated": 25,
-    "ownerAssigned": 25,
-    "openExecutable": 13,
+    "total": 29,
+    "gtmTagged": 29,
+    "estimated": 29,
+    "ownerAssigned": 29,
+    "openExecutable": 0,
     "compiled": true,
-    "backlogClear": false
+    "backlogClear": true
   },
   "readiness": {
     "present": true,
     "path": "audit/evidence/gtm-readiness-latest.json",
-    "status": "not_ready",
-    "score100": 36
+    "status": "pass",
+    "score100": 100
   },
   "charter": {
     "score100": 100,

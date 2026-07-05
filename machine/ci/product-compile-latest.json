@@ -1,23 +1,23 @@
 {
   "schema": "gtcx://canon-os/product-compile/v1",
-  "generatedAt": "2026-06-27T12:40:49.621Z",
+  "generatedAt": "2026-07-05T01:50:48.608Z",
   "repo": "fabric-os",
   "protocol": "P57-product-delivery-compile",
-  "pass": false,
+  "pass": true,
   "counts": {
-    "initiativesCompiled": 5,
+    "initiativesCompiled": 6,
     "storiesCompiled": 7,
-    "initiativeTotal": 8,
-    "storyTotal": 29,
-    "backlogClear": true,
-    "openStories": 0,
+    "initiativeTotal": 9,
+    "storyTotal": 31,
+    "backlogClear": false,
+    "openStories": 2,
     "executableGaps": 1,
     "ownerWarnings": 0
   },
   "ownerWarnings": [],
   "hashes": {
-    "initiatives": "ea56f7010c526056c7013c4697b628f4901d91d885dfa13e7040247e64a35476",
-    "backlog": "ea8c710bc5f03f03744bf2d4020498aa3bfd6427880a8d8c2d4d1b6006d58b08"
+    "initiatives": "658b71b229ec16340825b5e055c525c47ab4c01fcb02864d198250fa422fd4dd",
+    "backlog": "829a003d49438273543eab9749f6878c22109da83770dd1c1653119a6f6741c2"
   },
   "executableGaps": [
     {
@@ -28,5 +28,5 @@
     }
   ],
   "featureSync": [],
-  "stale": ["initiatives"]
+  "stale": []
 }

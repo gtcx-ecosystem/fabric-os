@@ -1,7 +1,7 @@
 {
   "$schema": "gtcx://pm/initiatives/v1",
   "version": "1.2.0",
-  "updated": "2026-06-27",
+  "updated": "2026-07-05",
   "repo": "fabric-os",
   "initiatives": [
     {
@@ -48,6 +48,19 @@
       "planRef": "docs/product/roadmap/initiatives/INIT-FLEET-OPS-ASSURANCE-PROGRAM.md",
       "shippableOutcome": null,
       "_compiledFrom": "docs/product/roadmap/initiatives/INIT-FLEET-OPS-ASSURANCE-PROGRAM.md"
+    },
+    {
+      "id": "INIT-GTCX-AI-AGENTIC-OPS",
+      "title": "GTCX AI/agentic operations, optimization, and deployment system",
+      "status": "proposed",
+      "priority": "P0",
+      "ownerRepo": "fabric-os",
+      "protocol": "P57-product-delivery-compile",
+      "parentInitiative": null,
+      "goalIds": [],
+      "planRef": "docs/product/roadmap/initiatives/INIT-GTCX-AI-AGENTIC-OPS.md",
+      "shippableOutcome": null,
+      "_compiledFrom": "docs/product/roadmap/initiatives/INIT-GTCX-AI-AGENTIC-OPS.md"
     },
     {
       "id": "INIT-GTCX-INFRA-DAAS",
@@ -104,6 +117,6 @@
   "_generated": {
     "by": "product-compile.mjs",
     "protocol": "P57-product-delivery-compile",
-    "at": "2026-06-27T12:40:49.612Z"
+    "at": "2026-07-05T01:50:48.574Z"
   }
 }

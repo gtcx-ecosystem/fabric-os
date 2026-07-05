@@ -2,7 +2,7 @@
   "$schema": "gtcx://pm/backlog/v1",
   "version": "1.0.0",
   "repo": "fabric-os",
-  "updated": "2026-07-03",
+  "updated": "2026-07-05",
   "activeMilestone": {
     "id": "FOAP-M1-OPERATIONAL",
     "title": "Fleet ops assurance operational",
@@ -10,7 +10,7 @@
     "programmeId": "PROG-FLEET-OPS-ASSURANCE",
     "headStoryId": "FOAP-007"
   },
-  "backlogClear": true,
+  "backlogClear": false,
   "intakeSource": "agile-os/pm/ecosystem-sprint-backlog.json",
   "sprint": "SPR-2026-06",
   "stories": [
@@ -203,6 +203,69 @@
       "planRef": "docs/product/roadmap/stories/STORY-OPS-PRD-ROUTING-001.md",
       "_compiledFrom": "docs/product/roadmap/stories/STORY-OPS-PRD-ROUTING-001.md",
       "goalId": "GOAL-FABRICS-OPS"
+    },
+    {
+      "id": "P22-FAB-001",
+      "title": "Lead baseline-os production AWS deploy through fabric managed lane",
+      "type": "story",
+      "priority": "P0",
+      "status": "blocked",
+      "owner": "fabric-os",
+      "sprint": "SPR-2026-07",
+      "pipeline": "Product Backlog",
+      "program": "Ecosystem production deployment",
+      "initiative": "INIT-GTCX-PRODUCTION-DEPLOY",
+      "prdRef": "PRD-daass-operator-substrate",
+      "capabilityId": "FABRIC-CAP-002",
+      "authorityClass": "A",
+      "acceptance": [
+        "Ack baseline-os handoff HANDOFF-FABRIC-OS-PROD-DEPLOY-2026-07-03",
+        "Re-plan production from deploy/terraform/environments/production and confirm 0 destroy",
+        "Apply through fabric-os managed deploy lane / scoped CodeBuild executor after Class A approval",
+        "Write terraform-apply-production witness mirroring audit/evidence/terraform-apply-staging-latest.json",
+        "Record cost scheduler follow-up for non-prod off-hours savings"
+      ],
+      "handoffRef": "../baseline-os/workstream/coordination/HANDOFF-FABRIC-OS-PROD-DEPLOY-2026-07-03.md",
+      "hubItem": "fabric-os-1783087865427",
+      "intakeSource": "baseline-os/workstream/coordination",
+      "blockedBy": ["Class A production apply via managed deploy lane / scoped CodeBuild executor"],
+      "witness": "audit/evidence/terraform-plan-production-latest.json",
+      "productGoalId": "PG3",
+      "goalId": "GOAL-FABRICS-OPS",
+      "epicId": "INIT-GTCX-PRODUCTION-DEPLOY",
+      "auditNotes": "baseline-os applied staging and reviewed production plan as 71 add, 17 change, 0 destroy. fabric-os owns Protocol 19 CI/automation deploy custody and must lead production through scoped CodeBuild deploy executor or controlled bootstrap of that executor, not a root workstation session. fabric-os re-plan on 2026-07-03 confirmed 71 add, 17 change, 0 destroy, 0 replace; apply remains blocked on Class A managed deploy-lane execution."
+    },
+    {
+      "id": "P22-FAB-002",
+      "title": "Own markets-os deployment infrastructure residual gates",
+      "type": "story",
+      "priority": "P1",
+      "status": "in_progress",
+      "owner": "fabric-os",
+      "sprint": "SPR-2026-07",
+      "pipeline": "Product Backlog",
+      "program": "Ecosystem production deployment",
+      "initiative": "INIT-GTCX-PRODUCTION-DEPLOY",
+      "prdRef": "PRD-daass-operator-substrate",
+      "capabilityId": "FABRIC-CAP-002",
+      "authorityClass": "R",
+      "acceptance": [
+        "Ack markets-os handoff to-fabric-os-deploy-infra-ownership-2026-07-03",
+        "Provision or document gtcx-deploy least-privilege role and vault path for agent deploy credentials",
+        "Record production-tier vault unlock ceremony or scoped sub-key path for A3 secrets",
+        "Patch Terraform templates for non-US FIPS endpoint handling, current RDS PG16 engine versions, and flexible VPC AZ/subnet count",
+        "Decide markets-staging pg_cron parameter posture for gtxmarkets partition maintenance",
+        "Create secrets hygiene rule so app DATABASE_URL values derive from RDS-managed truth or one rotation owner",
+        "Add terraform lane checks for tflint, trivy, and Infracost where practical"
+      ],
+      "handoffRef": "../markets-os/docs/operations/coordination/to-fabric-os-deploy-infra-ownership-2026-07-03.md",
+      "handoffCommit": "markets-os 5dcb66af",
+      "intakeSource": "markets-os/docs/operations/coordination",
+      "witness": "docs/operations/coordination/inbound/from-markets-os-deploy-infra-ownership-ack-2026-07-03.md",
+      "productGoalId": "PG3",
+      "goalId": "GOAL-FABRICS-OPS",
+      "epicId": "INIT-GTCX-PRODUCTION-DEPLOY",
+      "auditNotes": "markets-os demo and staging rollout exposed fabric-owned infra issues: root credential usage instead of scoped gtcx-deploy role, operator-held BASELINE_MASTER_KEY path for production secrets, Terraform template defects, markets-staging pg_cron posture, hand-written secret drift, and missing infra static/cost scanners. fabric-os accepted the handoff, fixed template FIPS posture, updated DB PG16 default, made VPC subnet layout AZ-count-aware, documented deploy/vault/secrets rules, wired terraform static/cost checks into the CodeBuild runner, added a deploy identity guard that rejects account root before runner execution, encoded markets-staging pg_cron target as gtxmarkets with a module test, installed pinned tflint/trivy/Infracost binaries in the CodeBuild deploy buildspec, added --include-infracost-secret with a gtcx/* Secrets Manager boundary, and recorded a live custody probe at audit/evidence/deploy-custody-live-probe-latest.json. Remaining work: provision gtcx-deploy or retire it in favor of env-scoped CodeBuild roles, provision gtcx-production-deploy-executor through the approved production plan, materialize A3 production secrets through the approved path, and materialize gtcx/<env>/infracost-api-key in AWS Secrets Manager."
     },
     {
       "id": "SECAS-S2-01",
@@ -514,69 +577,6 @@
       "epicId": "XR-KIMI-BRIDGE-FABRIC-CLOSURE-001",
       "auditNotes": "Bridge closure bar reconciled: bridge-os/pm/ci/session-closure-bar-latest.json sessionComplete+executiveReadComplete true (INIT-EXEC-GAP).",
       "witness": "../bridge-os/pm/ci/session-closure-bar-latest.json"
-    },
-    {
-      "id": "P22-FAB-001",
-      "title": "Lead baseline-os production AWS deploy through fabric managed lane",
-      "type": "story",
-      "priority": "P0",
-      "status": "blocked",
-      "owner": "fabric-os",
-      "sprint": "SPR-2026-07",
-      "pipeline": "Product Backlog",
-      "program": "Ecosystem production deployment",
-      "initiative": "INIT-GTCX-PRODUCTION-DEPLOY",
-      "prdRef": "PRD-daass-operator-substrate",
-      "capabilityId": "FABRIC-CAP-002",
-      "authorityClass": "A",
-      "acceptance": [
-        "Ack baseline-os handoff HANDOFF-FABRIC-OS-PROD-DEPLOY-2026-07-03",
-        "Re-plan production from deploy/terraform/environments/production and confirm 0 destroy",
-        "Apply through fabric-os managed deploy lane / scoped CodeBuild executor after Class A approval",
-        "Write terraform-apply-production witness mirroring audit/evidence/terraform-apply-staging-latest.json",
-        "Record cost scheduler follow-up for non-prod off-hours savings"
-      ],
-      "handoffRef": "../baseline-os/workstream/coordination/HANDOFF-FABRIC-OS-PROD-DEPLOY-2026-07-03.md",
-      "hubItem": "fabric-os-1783087865427",
-      "intakeSource": "baseline-os/workstream/coordination",
-      "blockedBy": ["Class A production apply via managed deploy lane / scoped CodeBuild executor"],
-      "witness": "audit/evidence/terraform-plan-production-latest.json",
-      "productGoalId": "PG3",
-      "goalId": "GOAL-FABRICS-OPS",
-      "epicId": "INIT-GTCX-PRODUCTION-DEPLOY",
-      "auditNotes": "baseline-os applied staging and reviewed production plan as 71 add, 17 change, 0 destroy. fabric-os owns Protocol 19 CI/automation deploy custody and must lead production through scoped CodeBuild deploy executor or controlled bootstrap of that executor, not a root workstation session. fabric-os re-plan on 2026-07-03 confirmed 71 add, 17 change, 0 destroy, 0 replace; apply remains blocked on Class A managed deploy-lane execution."
-    },
-    {
-      "id": "P22-FAB-002",
-      "title": "Own markets-os deployment infrastructure residual gates",
-      "type": "story",
-      "priority": "P1",
-      "status": "in_progress",
-      "owner": "fabric-os",
-      "sprint": "SPR-2026-07",
-      "pipeline": "Product Backlog",
-      "program": "Ecosystem production deployment",
-      "initiative": "INIT-GTCX-PRODUCTION-DEPLOY",
-      "prdRef": "PRD-daass-operator-substrate",
-      "capabilityId": "FABRIC-CAP-002",
-      "authorityClass": "R",
-      "acceptance": [
-        "Ack markets-os handoff to-fabric-os-deploy-infra-ownership-2026-07-03",
-        "Provision or document gtcx-deploy least-privilege role and vault path for agent deploy credentials",
-        "Record production-tier vault unlock ceremony or scoped sub-key path for A3 secrets",
-        "Patch Terraform templates for non-US FIPS endpoint handling, current RDS PG16 engine versions, and flexible VPC AZ/subnet count",
-        "Decide markets-staging pg_cron parameter posture for gtxmarkets partition maintenance",
-        "Create secrets hygiene rule so app DATABASE_URL values derive from RDS-managed truth or one rotation owner",
-        "Add terraform lane checks for tflint, trivy, and Infracost where practical"
-      ],
-      "handoffRef": "../markets-os/docs/operations/coordination/to-fabric-os-deploy-infra-ownership-2026-07-03.md",
-      "handoffCommit": "markets-os 5dcb66af",
-      "intakeSource": "markets-os/docs/operations/coordination",
-      "witness": "docs/operations/coordination/inbound/from-markets-os-deploy-infra-ownership-ack-2026-07-03.md",
-      "productGoalId": "PG3",
-      "goalId": "GOAL-FABRICS-OPS",
-      "epicId": "INIT-GTCX-PRODUCTION-DEPLOY",
-      "auditNotes": "markets-os demo and staging rollout exposed fabric-owned infra issues: root credential usage instead of scoped gtcx-deploy role, operator-held BASELINE_MASTER_KEY path for production secrets, Terraform template defects, markets-staging pg_cron posture, hand-written secret drift, and missing infra static/cost scanners. fabric-os accepted the handoff, fixed template FIPS posture, updated DB PG16 default, made VPC subnet layout AZ-count-aware, documented deploy/vault/secrets rules, wired terraform static/cost checks into the CodeBuild runner, added a deploy identity guard that rejects account root before runner execution, encoded markets-staging pg_cron target as gtxmarkets with a module test, installed pinned tflint/trivy/Infracost binaries in the CodeBuild deploy buildspec, added --include-infracost-secret with a gtcx/* Secrets Manager boundary, and recorded a live custody probe at audit/evidence/deploy-custody-live-probe-latest.json. Remaining work: provision gtcx-deploy or retire it in favor of env-scoped CodeBuild roles, provision gtcx-production-deploy-executor through the approved production plan, materialize A3 production secrets through the approved path, and materialize gtcx/<env>/infracost-api-key in AWS Secrets Manager."
     }
   ],
   "crossRepoRefs": [
@@ -598,12 +598,26 @@
   "_generated": {
     "by": "product-compile.mjs",
     "protocol": "P57-product-delivery-compile",
-    "at": "2026-06-27T12:40:49.620Z"
+    "at": "2026-07-05T01:50:48.607Z"
   },
-  "active": "P22-FAB-002",
+  "active": {
+    "storyId": "P22-FAB-002",
+    "title": "Own markets-os deployment infrastructure residual gates",
+    "status": "in_progress",
+    "owner": "fabric-os",
+    "priority": "P1",
+    "tier": "in_progress"
+  },
   "execution": {
     "backlogClear": false,
-    "active": "P22-FAB-002",
+    "active": {
+      "storyId": "P22-FAB-002",
+      "title": "Own markets-os deployment infrastructure residual gates",
+      "status": "in_progress",
+      "owner": "fabric-os",
+      "priority": "P1",
+      "tier": "in_progress"
+    },
     "openCount": 2,
     "totalCount": 31,
     "doneCount": 29,

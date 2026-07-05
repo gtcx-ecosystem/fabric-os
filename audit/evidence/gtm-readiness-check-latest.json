@@ -1,0 +1,39 @@
+{
+  "schema": "gtcx://canon-os/gtm-readiness-witness/v1",
+  "repo": "fabric-os",
+  "generatedAt": "2026-07-03T03:59:23.824Z",
+  "profile": "platform",
+  "dimensions": [
+    {
+      "id": "pillars11pr",
+      "score": 100,
+      "pass": true
+    },
+    {
+      "id": "roadmapHierarchy",
+      "score": 100,
+      "pass": true
+    },
+    {
+      "id": "forensicSpecs",
+      "score": 100,
+      "pass": true
+    },
+    {
+      "id": "readinessStatus",
+      "score": 100,
+      "pass": true
+    },
+    {
+      "id": "backlogPopulation",
+      "score": 100,
+      "pass": true
+    },
+    {
+      "id": "reportsAvailable",
+      "score": 0,
+      "pass": false
+    }
+  ],
+  "pass": false
+}

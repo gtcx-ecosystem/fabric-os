@@ -2,7 +2,7 @@
   "schema": "gtcx://audit/documentation-audit/v1",
   "repo": "fabric-os",
   "repoKind": "infra",
-  "date": "2026-07-01",
+  "date": "2026-07-03",
   "auditType": "documentation-pillar",
   "ok": true,
   "composite100": 100,
@@ -10,14 +10,14 @@
     "compliance": {
       "score100": 100,
       "openP1": 0,
-      "source": "fleet-seal100"
+      "source": "documentation-pack"
     },
     "technicalExcellence": {
       "score100": 100,
       "score100Raw": 100,
       "packTe100": 100,
       "capped": false,
-      "source": "fleet-seal100"
+      "source": "pack+forensic-links"
     },
     "craft": {
       "score100": 100,
@@ -28,7 +28,7 @@
         "interchangeable": false,
         "aiSlop": false
       },
-      "source": "fleet-seal100"
+      "source": "forensic-doc-standard"
     },
     "worldClass": {
       "score100": 100,
@@ -37,7 +37,7 @@
       "gap100": 0,
       "gapLabel": "frontier",
       "references": ["Stripe docs", "Kubernetes docs", "gtcx-docs hub"],
-      "source": "fleet-seal100"
+      "source": "documentation-quality-vs-global-bar"
     }
   },
   "forensic": {
@@ -52,7 +52,7 @@
     "signals": {
       "competingRoots": [],
       "docsHub": "docs",
-      "markdownFileCount": 383,
+      "markdownFileCount": 464,
       "brokenLinks": 0,
       "scaffoldFileCount": 0,
       "aiSlopFileCount": 0
@@ -62,6 +62,5 @@
     "score100": 100,
     "openP1": 0,
     "violations": []
-  },
-  "fleetSeal100": true
+  }
 }

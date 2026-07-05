@@ -1,0 +1,71 @@
+{
+  "schema": "gtcx://canon-os/gtm-progress-report/v1",
+  "repo": "fabric-os",
+  "generatedAt": "2026-07-03T03:59:23.823Z",
+  "activeMilestone": {
+    "id": "FOAP-M1-OPERATIONAL",
+    "title": "Fleet ops assurance operational",
+    "shippableOutcome": "All ops functions have owner-routed PRD, harness, and fleet witness; assurance parallel to engineering",
+    "targetDate": "2026-06-24",
+    "programmeId": "PROG-FLEET-OPS-ASSURANCE",
+    "prdRefs": ["pm/spec/fleet-ops-assurance-program.json"],
+    "headStoryId": "FOAP-007",
+    "clearanceRegister": "../bridge-os/pm/spec/internal-secops-complianceops-clearance.json",
+    "postLaunchExternalSoR": "operations/coordination/post-launch-external-gates.json",
+    "acceptanceChecks": [
+      {
+        "id": "fleet-ops-assurance",
+        "label": "Master fleet ops assurance harness",
+        "witness": "audit/evidence/fleet-ops-assurance-check-latest.json",
+        "actual": "PASS"
+      },
+      {
+        "id": "ops-lanes-100",
+        "label": "Bridge ops-lanes-100 rollup",
+        "witness": "../bridge-os/pm/ci/ops-lanes-100/rollup-latest.json",
+        "actual": "PASS"
+      },
+      {
+        "id": "central-assurance",
+        "label": "Central assurance programme",
+        "witness": "audit/evidence/central-assurance-program-latest.json",
+        "actual": "PASS"
+      },
+      {
+        "id": "legal-friction",
+        "label": "Legal friction register depth",
+        "witness": "audit/evidence/legal-friction-check-latest.json",
+        "actual": "PASS"
+      }
+    ],
+    "headAdvancedAt": "2026-06-17T09:39:41.207Z",
+    "previousHeadStoryId": "SECAS-S4-04"
+  },
+  "gtmGoals": [
+    {
+      "id": "GTM1",
+      "title": "Integrator deploy substrate pilots",
+      "outcome": "GR-T2 pilots promote infrastructure with SecOps clearance evidence",
+      "measure": "Demo walkthrough + supply-chain gates PASS",
+      "motion": "Integrator pilot",
+      "tier": "GR-T2-partial"
+    }
+  ],
+  "roadmap": {
+    "initiatives": 8,
+    "features": 10,
+    "stories": 29,
+    "tasks": 0,
+    "uatLinked": 3
+  },
+  "backlog": {
+    "totalItems": 29,
+    "gtmTaggedPct": 100,
+    "estimatedPct": 100,
+    "ownerAssignedPct": 100
+  },
+  "readinessSummary": {
+    "status": "pass",
+    "score100": 100
+  }
+}

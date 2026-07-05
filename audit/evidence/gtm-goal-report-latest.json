@@ -1,0 +1,97 @@
+{
+  "schema": "gtcx://canon-os/gtm-goal-report/v1",
+  "repo": "fabric-os",
+  "generatedAt": "2026-07-03T03:59:23.824Z",
+  "mission": "Sovereign deploy substrate — EKS/staging, SecOps, fleet health, observability",
+  "vision": {
+    "statement": "Sovereign deploy substrate — EKS/staging, SECAS, fleet health, observability",
+    "horizon": "2026-2028"
+  },
+  "northStarMetric": {
+    "name": "SECAS-S4-02 supply-chain gates PASS",
+    "target": "Witness: audit/evidence/secas-supply-chain-check-latest.json",
+    "witness": "audit/evidence/secas-supply-chain-check-latest.json"
+  },
+  "gtmGoals": [
+    {
+      "id": "GTM1",
+      "title": "Integrator deploy substrate pilots",
+      "outcome": "GR-T2 pilots promote infrastructure with SecOps clearance evidence",
+      "measure": "Demo walkthrough + supply-chain gates PASS",
+      "motion": "Integrator pilot",
+      "tier": "GR-T2-partial"
+    }
+  ],
+  "productGoals": [
+    {
+      "id": "PG1",
+      "title": "Fleet security clearance",
+      "outcome": "SecOps and ComplianceOps can promote fleet infrastructure with clear evidence and no hidden gating ambiguity",
+      "measure": "SecOps internal Class R sealed and ComplianceOps fleet harness PASS",
+      "witness": "audit/evidence/fleet-secops-complianceops-clearance-2026-06-15.json"
+    },
+    {
+      "id": "PG2",
+      "title": "Supply-chain trust",
+      "outcome": "Supply-chain gates remain provably green across the fleet deploy substrate",
+      "measure": "SECAS-S4-02 supply-chain gates PASS",
+      "witness": "audit/evidence/secas-supply-chain-check-latest.json"
+    },
+    {
+      "id": "PG3",
+      "title": "Operational deploy choreography",
+      "outcome": "Fleet integrators can rely on one coherent deploy and observability substrate for staged promotion",
+      "measure": "Demo walkthrough evidence and fleet health witnesses remain current",
+      "witness": "audit/evidence/demo-readiness-{repo}.json"
+    },
+    {
+      "id": "PG4",
+      "title": "Fleet ops assurance operational",
+      "outcome": "Security, compliance, legal, and all ops lanes run from centralized programme with parallel assurance — product repos never blocked by vendor calendar",
+      "measure": "fleet-ops-assurance:check PASS + bridge ops-lanes-100 17/17",
+      "witness": "audit/evidence/fleet-ops-assurance-check-latest.json"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "FOAP-M1-OPERATIONAL",
+      "title": "Fleet ops assurance operational",
+      "shippableOutcome": "All ops functions have owner-routed PRD, harness, and fleet witness; assurance parallel to engineering",
+      "targetDate": "2026-06-24",
+      "programmeId": "PROG-FLEET-OPS-ASSURANCE",
+      "prdRefs": ["pm/spec/fleet-ops-assurance-program.json"],
+      "headStoryId": "FOAP-007",
+      "clearanceRegister": "../bridge-os/pm/spec/internal-secops-complianceops-clearance.json",
+      "postLaunchExternalSoR": "operations/coordination/post-launch-external-gates.json",
+      "acceptanceChecks": [
+        {
+          "id": "fleet-ops-assurance",
+          "label": "Master fleet ops assurance harness",
+          "witness": "audit/evidence/fleet-ops-assurance-check-latest.json",
+          "actual": "PASS"
+        },
+        {
+          "id": "ops-lanes-100",
+          "label": "Bridge ops-lanes-100 rollup",
+          "witness": "../bridge-os/pm/ci/ops-lanes-100/rollup-latest.json",
+          "actual": "PASS"
+        },
+        {
+          "id": "central-assurance",
+          "label": "Central assurance programme",
+          "witness": "audit/evidence/central-assurance-program-latest.json",
+          "actual": "PASS"
+        },
+        {
+          "id": "legal-friction",
+          "label": "Legal friction register depth",
+          "witness": "audit/evidence/legal-friction-check-latest.json",
+          "actual": "PASS"
+        }
+      ],
+      "headAdvancedAt": "2026-06-17T09:39:41.207Z",
+      "previousHeadStoryId": "SECAS-S4-04"
+    }
+  ],
+  "orphanWorkCount": 34
+}

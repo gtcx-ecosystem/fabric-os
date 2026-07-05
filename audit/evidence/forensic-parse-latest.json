@@ -1,7 +1,7 @@
 {
   "schema": "gtcx://baseline-os/forensic-parse-artifact/v1",
   "programId": "FORENSIC-PARSE-001",
-  "parsedAt": "2026-07-02T07:26:26.532Z",
+  "parsedAt": "2026-07-05T01:42:52.918Z",
   "repo": "fabric-os",
   "corpus": {
     "docs": {
@@ -14,6 +14,7 @@
         "docs/architecture/FOLDER-SPEC.md",
         "docs/architecture/README.md",
         "docs/architecture/decisions/ADR-001-fabric-os-architecture-baseline.md",
+        "docs/architecture/decisions/ADR-002-data-platform-postgres-pgvector-timeseries.md",
         "docs/architecture/decisions/FOLDER-SPEC.md",
         "docs/architecture/decisions/README.md",
         "docs/architecture/diagrams/FOLDER-SPEC.md",
@@ -85,8 +86,7 @@
         "docs/business/research/FOLDER-SPEC.md",
         "docs/business/research/README.md",
         "docs/business/research/capital-markets-playbook.md",
-        "docs/business/research/ecosystem-overview.md",
-        "docs/business/research/funding-analysis.md"
+        "docs/business/research/ecosystem-overview.md"
       ],
       "initiativeIds": [
         "INIT-DOCS-FOUNDATION-IA-V1",
@@ -166,32 +166,31 @@
         "INIT-GTCX-INFRA-SECAS",
         "INIT-GTCX-INFRA-DAAS",
         "INIT-FABRIC-OPS-PRD-ROUTING",
+        "INIT-GTCX-AI-AGENTIC-OPS",
         "INIT-FABRIC-RELEASE-TO-REVENUE",
         "INIT-FLEET-OPS-ASSURANCE-PROGRAM",
         "INIT-OPS-LANES-OPERATIONALIZE",
         "INIT-ECOSYSTEM-LEGAL-PROGRAM",
         "XR-FLEET-MATURITY-LANES-001-",
         "BL-SOC2",
-        "XR-BRIDGE-SECOPS-WC-001",
-        "INIT-EXEC-GAP",
-        "DOC-LINK"
+        "INIT-EXEC-GAP"
       ]
     },
     "sessions": {
-      "ledgerCount": 51,
-      "transcriptPath": "/Users/amanianai/.cursor/projects/Users-amanianai-Sites-gtcx-ecosystem-compliance-os/agent-transcripts/3238ecb0-388a-4913-b3b9-45b36257fd87/3238ecb0-388a-4913-b3b9-45b36257fd87.jsonl",
-      "transcriptLines": 525,
-      "userQueryCount": 10
+      "ledgerCount": 60,
+      "transcriptPath": "/Users/amanianai/.cursor/projects/Users-amanianai-Sites-gtcx-ecosystem-baseline-os/agent-transcripts/6c5b6a66-864d-435a-abdb-221443f9ba46/6c5b6a66-864d-435a-abdb-221443f9ba46.jsonl",
+      "transcriptLines": 1,
+      "userQueryCount": 0
     }
   },
   "layerBindings": {
     "persona": {
       "primary": "platform-architect",
-      "confidence": 0.7641509433962264,
+      "confidence": 0.7916666666666667,
       "candidates": [
         {
           "personaId": "platform-architect",
-          "weight": 28
+          "weight": 35
         },
         {
           "personaId": "platform-engineer",
@@ -205,6 +204,7 @@
         "['documentation']",
         "['docs', 'ia', 'p48']",
         "['documentation', 'architecture']",
+        "['documentation', 'architecture', 'data-platform']",
         "['documentation', 'architecture/decisions']",
         "['documentation', 'architecture/diagrams']",
         "['documentation', 'architecture/integration']",
@@ -218,6 +218,7 @@
         "['aaas', 'audit', 'honesty-gate', 'assurance']",
         "['documentation', 'business']",
         "['documentation', 'business/case-studies']",
+        "[release-management, golden-v1, communications]",
         "['documentation', 'business/customers']",
         "['business']",
         "['documentation', 'business/domain']",
@@ -229,6 +230,7 @@
         "['documentation', 'business/partnerships']",
         "['documentation', 'business/research']",
         "['documentation', 'business/sales']",
+        "[release-management, golden-v1, sales]",
         "['documentation', 'business/strategy']",
         "['strategy', 'protocol', 'coo', 'documentation']",
         "['overview', 'documentation']",
@@ -238,10 +240,7 @@
         "['external', 'blog', 'distribution']",
         "[['blog', 'launch', 'audit-signer', 'distribution']]",
         "['documentation', 'gitbook/docs-site']",
-        "['external', 'docs-site', 'distribution']",
-        "[['docs-site', 'architecture']]",
-        "[['docs-site', 'audit-signer', 'reference']]",
-        "[['docs-site', 'compliance-db', 'terraform', 'reference']]"
+        "['external', 'docs-site', 'distribution']"
       ],
       "confidence": 0.75
     },
@@ -263,6 +262,8 @@
         "operations:check",
         "agent:sync",
         "install",
+        "deployment:ops:contract:check",
+        "deployment:surface-sync:check",
         "vault",
         "cost-stats",
         "agent:vault:verify",
@@ -273,6 +274,8 @@
         "session",
         "canon:synthesize",
         "add",
+        "check:defenses",
+        "rules",
         "docs:operations:check",
         "agent:communication:check",
         "session:render-sample",
@@ -280,7 +283,8 @@
         "agent:work-selection:check",
         "ops:check",
         "fabric:assurance:run:write",
-        "deployment:ops:contract:check",
+        "ai:profiles:check",
+        "ai:profiles:check:write",
         "CEILING-PREP-PASS",
         "fabric:lanes:check",
         "daas:cards:check",
@@ -301,44 +305,12 @@
         "dslc:contract:check",
         "ship:contract:check",
         "qasc:test",
-        "dslc:test",
-        "ship:test",
-        "aaas:contract:check",
-        "griot:prod:verify:write",
-        "ci:npm-token:readiness",
-        "package-registry:continuity:check"
+        "dslc:test"
       ],
-      "commands": [
-        "baseline start",
-        "baseline session:",
-        "Baseline session",
-        "pnpm canon:synthesize",
-        "pnpm agent:bootstrap:check",
-        "pnpm docs:ia:check",
-        "pnpm validate:agent",
-        "pnpm check:workspace-root-cleanliness:strict",
-        "pnpm ops:check",
-        "pnpm agent:next-work",
-        "pnpm web:dev",
-        "pnpm --filter",
-        "pnpm --dir",
-        "baseline start:",
-        "pnpm agile:check",
-        "pnpm operations:check",
-        "pnpm qasc:",
-        "pnpm persona:read-witness",
-        "pnpm gtm:readiness:check",
-        "pnpm compliance:deploy:witness",
-        "pnpm pilot:ship-ready:witness",
-        "pnpm docs:tree:check",
-        "pnpm docs:check-links",
-        "pnpm docs:feature-spec:check",
-        "pnpm docs:foundation:check",
-        "pnpm canon:synthesize:check"
-      ]
+      "commands": []
     },
     "studio": {
-      "deliverables": ["folder-spec", "docs-integrity-pack", "relocation-report", "folder-spec"],
+      "deliverables": ["folder-spec", "docs-integrity-pack", "relocation-report"],
       "provenanceRequired": true
     },
     "skills": ["doc-standard", "docs-machine-readable", "repo-hygiene", "compliance-audit"],
@@ -346,7 +318,6 @@
       "BL-001",
       "BL-002",
       "BL-SOC2",
-      "DOC-LINK",
       "DOC-PROMOTION-M4",
       "ECO-OS-SHIP-001",
       "INIT-AGENT-TOOL-SCOUT",
@@ -364,6 +335,7 @@
       "INIT-FIVE-PILLAR-FLEET-100",
       "INIT-FLEET-OPS-ASSURANCE-PROGRAM",
       "INIT-GLOBAL-SOUTH-GTM",
+      "INIT-GTCX-AI-AGENTIC-OPS",
       "INIT-GTCX-EXECUTION-ENGINE",
       "INIT-GTCX-INFRA-DAAS",
       "INIT-GTCX-INFRA-SECAS",
@@ -403,7 +375,6 @@
       "XR-BRIDGE-FRESH-AUDIT-001",
       "XR-BRIDGE-LANES-REGISTRY-001",
       "XR-BRIDGE-LANES-REGISTRY-SYNC",
-      "XR-BRIDGE-SECOPS-WC-001",
       "XR-BRIDGE-TOOL-SCOUT-001",
       "XR-EO-003",
       "XR-FABRIC",
@@ -455,14 +426,6 @@
       "text": "Active initiative reference: BL-SOC2",
       "source": "docs+sessions",
       "refs": ["BL-SOC2"],
-      "confidence": 0.85
-    },
-    {
-      "id": "initiative:DOC-LINK",
-      "kind": "initiative",
-      "text": "Active initiative reference: DOC-LINK",
-      "source": "docs+sessions",
-      "refs": ["DOC-LINK"],
       "confidence": 0.85
     },
     {
@@ -554,12 +517,20 @@
       "confidence": 0.85
     },
     {
+      "id": "initiative:INIT-FABRIC-LANE-DEPLOY-MATRIX",
+      "kind": "initiative",
+      "text": "Active initiative reference: INIT-FABRIC-LANE-DEPLOY-MATRIX",
+      "source": "docs+sessions",
+      "refs": ["INIT-FABRIC-LANE-DEPLOY-MATRIX"],
+      "confidence": 0.85
+    },
+    {
       "id": "persona:platform-architect",
       "kind": "persona",
       "text": "Dominant persona signal: platform-architect",
       "source": "sessions+transcript",
       "refs": ["platform-architect"],
-      "confidence": 0.7641509433962264
+      "confidence": 0.7916666666666667
     },
     {
       "id": "lang:docs:foundation:check",
@@ -640,46 +611,6 @@
       "source": "docs",
       "refs": ["ai:cost:manifest:write"],
       "confidence": 0.7
-    },
-    {
-      "id": "query:f0ae30ef",
-      "kind": "operator-intent",
-      "text": "QASC 100/100 Remediation Plan — compliance-os\n\nImplement the plan as specified, it is attached for your reference. Do NOT edit the plan file itself.\n\nTo-do's from the plan have already been created. Do not create them again. Mark them as in",
-      "source": "transcript",
-      "refs": [],
-      "confidence": 0.65
-    },
-    {
-      "id": "query:46a566b7",
-      "kind": "operator-intent",
-      "text": "approved",
-      "source": "transcript",
-      "refs": [],
-      "confidence": 0.65
-    },
-    {
-      "id": "query:46a566b7",
-      "kind": "operator-intent",
-      "text": "approved",
-      "source": "transcript",
-      "refs": [],
-      "confidence": 0.65
-    },
-    {
-      "id": "query:b158f775",
-      "kind": "operator-intent",
-      "text": "execute",
-      "source": "transcript",
-      "refs": [],
-      "confidence": 0.65
-    },
-    {
-      "id": "query:4eb60472",
-      "kind": "operator-intent",
-      "text": "For this repo only: Complete the QASC Protocol Audit",
-      "source": "transcript",
-      "refs": [],
-      "confidence": 0.65
     }
   ],
   "witnessPath": "audit/evidence/forensic-parse-latest.json"

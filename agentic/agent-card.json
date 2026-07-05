@@ -1,0 +1,99 @@
+{
+  "$schema": "gtcx://bridge-os/schemas/agent-card/v1",
+  "agentId": "agent://fabric-os/platform-engineer",
+  "ownerRepo": "fabric-os",
+  "persona": "platform-engineer",
+  "frame": "development",
+  "displayName": "Fabric OS — Ops & Assurance Control Plane",
+  "description": "Repo-local capability card for DevOps, InfraOps, SecOps, AaaS orchestration, deploy choreography, and fleet assurance execution.",
+  "capabilities": [
+    "service-fabric-execution",
+    "aaas-orchestration",
+    "assurance-cockpit",
+    "deploy-choreography",
+    "fabric-ops-policy",
+    "trust-attestation-runners",
+    "staging-provisioning"
+  ],
+  "tools": [
+    {
+      "name": "pnpm agent:start",
+      "provider": "fabric-os",
+      "authorityClass": "R",
+      "sideEffects": ["filesystem-read"],
+      "evidencePath": ".baseline/session",
+      "failureModes": ["baseline unavailable"]
+    },
+    {
+      "name": "pnpm fabric:operations:check",
+      "provider": "fabric-os",
+      "authorityClass": "R",
+      "sideEffects": ["filesystem-read"],
+      "evidencePath": "audit/evidence",
+      "failureModes": ["ops contract drift"]
+    },
+    {
+      "name": "pnpm aaas:audit",
+      "provider": "fabric-os",
+      "authorityClass": "R",
+      "sideEffects": ["filesystem-read", "filesystem-write"],
+      "evidencePath": "audit/evidence",
+      "failureModes": ["aaas contract failure"]
+    },
+    {
+      "name": "pnpm trust:attest:xr401:write",
+      "provider": "fabric-os",
+      "authorityClass": "A",
+      "sideEffects": ["filesystem-write", "vault-read", "external-action"],
+      "evidencePath": "audit/evidence",
+      "failureModes": ["preceremony incomplete", "vault denied"]
+    }
+  ],
+  "authorityClasses": ["R", "A", "S"],
+  "memoryScopes": ["session", "long-term", "shared"],
+  "sideEffects": [
+    "filesystem-read",
+    "filesystem-write",
+    "repo-write",
+    "git-write",
+    "vault-read",
+    "external-action",
+    "human-notification"
+  ],
+  "evidenceOutputs": [
+    {
+      "kind": "witness-json",
+      "path": "audit/evidence/*-latest.json",
+      "required": true
+    },
+    {
+      "kind": "command-output",
+      "path": "machine/ci/*-latest.json",
+      "required": false
+    }
+  ],
+  "humanEscalation": {
+    "policy": "human-on-the-loop",
+    "approvalClasses": ["A", "S"],
+    "runbook": "../agile-os/docs/operations/runbooks/human-gate-navigation.md",
+    "owner": "fabric-os"
+  },
+  "failureModes": [
+    {
+      "id": "FABRIC-OPS-BLOCK",
+      "description": "Fabric ops or assurance gate fails during verification.",
+      "response": "fail-closed",
+      "authorityClass": "R"
+    },
+    {
+      "id": "FABRIC-PROD-DEPLOY",
+      "description": "Production deploy or secret mutation requires operator custody.",
+      "response": "escalate",
+      "authorityClass": "A"
+    }
+  ],
+  "extensions": {
+    "hubAgentCard": "machine/spec/hub-agent-card.json",
+    "opsPolicy": "machine/spec/fabric-ops-policy-contract.json"
+  }
+}

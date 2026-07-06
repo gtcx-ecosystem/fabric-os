@@ -2,7 +2,7 @@
   "schema": "gtcx://fabric-os/secas-supply-chain-check/v2",
   "storyId": "SECAS-S4-02",
   "frictionId": "SEC-SUPPLY-01",
-  "checkedAt": "2026-06-25T00:48:37.603Z",
+  "checkedAt": "2026-07-06T01:11:23.597Z",
   "owner": "fabric-os",
   "policy": {
     "json": "machine/spec/supply-chain-cve-policy.json",
@@ -27,6 +27,8 @@
       "ci": {
         "ok": true,
         "files": [
+          "aaas-cadence.yml",
+          "aaas-loop.yml",
           "build-push-anomaly-detector.yml",
           "build-push-ecr.yml",
           "chaos-test.yml",
@@ -44,12 +46,12 @@
           "eval-pipeline.yml",
           "hygiene.yml",
           "injection-suite-weekly.yml",
+          "markets-os-staging-chain-verify.yml",
           "secret-scan.yml",
           "security-evidence.yml",
           "slsa-provenance.yml"
         ],
         "matched": [
-          "build-push-ecr.yml:trivy",
           "ci.yml:pnpm audit",
           "ci.yml:trivy",
           "ci.yml:audit-with-acceptance",
@@ -80,7 +82,7 @@
     },
     "repoRollup": {
       "ok": false,
-      "passCount": 2,
+      "passCount": 1,
       "totalCount": 4,
       "repos": [
         {
@@ -91,6 +93,8 @@
           "ci": {
             "ok": true,
             "files": [
+              "aaas-cadence.yml",
+              "aaas-loop.yml",
               "build-push-anomaly-detector.yml",
               "build-push-ecr.yml",
               "chaos-test.yml",
@@ -108,12 +112,12 @@
               "eval-pipeline.yml",
               "hygiene.yml",
               "injection-suite-weekly.yml",
+              "markets-os-staging-chain-verify.yml",
               "secret-scan.yml",
               "security-evidence.yml",
               "slsa-provenance.yml"
             ],
             "matched": [
-              "build-push-ecr.yml:trivy",
               "ci.yml:pnpm audit",
               "ci.yml:trivy",
               "ci.yml:audit-with-acceptance",
@@ -145,111 +149,46 @@
         },
         {
           "repo": "markets-os",
-          "present": true,
-          "packageJson": true,
-          "lockfile": true,
+          "present": false,
+          "packageJson": false,
+          "lockfile": false,
           "ci": {
-            "ok": true,
-            "files": [
-              "ai-codeowner-review.yml",
-              "ci.yml",
-              "deploy.yml",
-              "hygiene.yml",
-              "weekly-staging-dry-run.yml"
-            ],
-            "matched": ["ci.yml:pnpm audit", "ci.yml:trivy", "ci.yml:dependency audit"],
-            "validateAll": false
+            "ok": false,
+            "matched": []
           },
           "audit": {
             "ok": false,
-            "verdict": "fail",
-            "exitCode": 1,
-            "timedOut": false,
-            "registryReachable": true,
-            "vulnerabilities": {
-              "info": 0,
-              "low": 1,
-              "moderate": 8,
-              "high": 3,
-              "critical": 1
-            }
+            "skipped": true
           },
           "ok": false
         },
         {
           "repo": "compliance-os",
-          "present": true,
-          "packageJson": true,
-          "lockfile": true,
+          "present": false,
+          "packageJson": false,
+          "lockfile": false,
           "ci": {
-            "ok": true,
-            "files": [
-              "a11y-axe.yml",
-              "ai-codeowner-review.yml",
-              "cd-production.yml",
-              "cd-staging.yml",
-              "ci.yml",
-              "codeql.yml",
-              "desktop-build.yml",
-              "execution-evidence.yml",
-              "hygiene.yml",
-              "lighthouse-ci.yml",
-              "load-baseline.yml",
-              "secret-scan.yml",
-              "validate-data-source.yml"
-            ],
-            "matched": ["ci.yml:pnpm audit", "ci.yml:trivy", "ci.yml:dependency audit"],
-            "validateAll": false
-          },
-          "audit": {
-            "ok": true,
-            "verdict": "partial",
-            "exitCode": null,
-            "timedOut": false,
-            "registryReachable": false,
-            "vulnerabilities": null
-          },
-          "ok": true
-        },
-        {
-          "repo": "terminal-os",
-          "present": true,
-          "packageJson": true,
-          "lockfile": true,
-          "ci": {
-            "ok": true,
-            "files": [
-              "backup-audit.yml",
-              "ci.yml",
-              "desktop-build.yml",
-              "docker-build.yml",
-              "docs-standard.yml",
-              "e2e.yml",
-              "hygiene.yml",
-              "lighthouse-ci.yml",
-              "load-test.yml",
-              "preview.yml",
-              "rag-config.yml",
-              "ux-audit.yml",
-              "ux-measurement.yml",
-              "vrt.yml"
-            ],
-            "matched": ["ci.yml:pnpm audit", "ci.yml:dependency-audit", "ci.yml:dependency audit"],
-            "validateAll": false
+            "ok": false,
+            "matched": []
           },
           "audit": {
             "ok": false,
-            "verdict": "fail",
-            "exitCode": 1,
-            "timedOut": false,
-            "registryReachable": true,
-            "vulnerabilities": {
-              "info": 0,
-              "low": 3,
-              "moderate": 15,
-              "high": 7,
-              "critical": 0
-            }
+            "skipped": true
+          },
+          "ok": false
+        },
+        {
+          "repo": "terminal-os",
+          "present": false,
+          "packageJson": false,
+          "lockfile": false,
+          "ci": {
+            "ok": false,
+            "matched": []
+          },
+          "audit": {
+            "ok": false,
+            "skipped": true
           },
           "ok": false
         }
@@ -258,6 +197,8 @@
     "fabricCi": {
       "ok": true,
       "files": [
+        "aaas-cadence.yml",
+        "aaas-loop.yml",
         "build-push-anomaly-detector.yml",
         "build-push-ecr.yml",
         "chaos-test.yml",
@@ -275,12 +216,12 @@
         "eval-pipeline.yml",
         "hygiene.yml",
         "injection-suite-weekly.yml",
+        "markets-os-staging-chain-verify.yml",
         "secret-scan.yml",
         "security-evidence.yml",
         "slsa-provenance.yml"
       ],
       "matched": [
-        "build-push-ecr.yml:trivy",
         "ci.yml:pnpm audit",
         "ci.yml:trivy",
         "ci.yml:audit-with-acceptance",

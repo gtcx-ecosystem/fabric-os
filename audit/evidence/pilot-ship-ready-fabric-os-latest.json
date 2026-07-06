@@ -1,0 +1,74 @@
+{
+  "schema": "gtcx://fabric-os/pilot-ship-ready-witness/v1",
+  "repo": "fabric-os",
+  "milestoneId": "Pilot ship ready (legal + security + deploy + GTM trace)",
+  "storyId": "P22-FAB-002",
+  "evaluatedAt": "2026-07-06T01:20:00.520Z",
+  "status": "security-deploy-lane-partial",
+  "acceptanceChecks": [
+    {
+      "id": "legalops",
+      "pass": true,
+      "witness": "audit/evidence/legalops-check-latest.json",
+      "owner": "fabric-os"
+    },
+    {
+      "id": "secas-parallel-lane",
+      "pass": true,
+      "witness": "audit/evidence/secas-parallel-lane-check-latest.json"
+    },
+    {
+      "id": "secas-supply-chain-owner",
+      "pass": true,
+      "witness": "audit/evidence/secas-supply-chain-check-latest.json",
+      "note": "owner gates PASS; fleet rollup observation 1/4 (markets-os, terminal-os audit debt)"
+    },
+    {
+      "id": "maturity-lane",
+      "pass": true,
+      "witness": "audit/evidence/maturity-lane-check-latest.json"
+    },
+    {
+      "id": "terraform-module-tests",
+      "pass": true,
+      "detail": "vpc 6/6 + database 9/9 terraform test pass (P22-FAB-002 subnet/pg_cron guards)"
+    },
+    {
+      "id": "terraform-lane",
+      "pass": true,
+      "witness": "audit/evidence/terraform-static-cost-check-latest.json",
+      "note": "fmt/validate pass; trivy/infracost optional skip on dev host"
+    },
+    {
+      "id": "deployment-ops",
+      "pass": true,
+      "detail": "pnpm deployment:ops:test — 25/25"
+    },
+    {
+      "id": "markets-ingress-decision",
+      "pass": true,
+      "witness": "docs/operations/coordination/inbound/from-markets-os-deploy-infra-ownership-ack-2026-07-03.md",
+      "decision": "internal deployed service; evidence-only public URL until Class A DNS cutover"
+    },
+    {
+      "id": "markets-staging-chain",
+      "pass": false,
+      "witness": "platform/scripts/staging/verify-markets-os-staging-chain.mjs",
+      "blocker": "AWS SM + EKS kubectl unreachable from agent host (TLS handshake timeout / SM access)"
+    },
+    {
+      "id": "fleet-observability",
+      "pass": false,
+      "witness": "audit/evidence/fleet-observability-latest.json",
+      "blocker": "EKS API unreachable from agent host"
+    }
+  ],
+  "deferredClassA": [
+    "gtcx-production-deploy-executor provisioning",
+    "A3 production secrets materialization",
+    "gtcx/<env>/infracost-api-key in AWS SM",
+    "Cloudflare DNS cutover for markets-staging.gtcx.markets"
+  ],
+  "generatedBy": "fabric-os P22-FAB-002 execution session",
+  "gitHead": "f5583aa2ce3eec08ce44d33dc7b5f0c9215f8105"
+}

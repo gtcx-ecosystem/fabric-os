@@ -2,17 +2,20 @@
   "schema": "gtcx://fabric-os/maturity-lane-check/v1",
   "storyId": "MATURITY-LANE-FAB-001",
   "policy": "GS-MATURITY-LANE-001",
-  "checkedAt": "2026-06-24T15:16:25.836Z",
+  "checkedAt": "2026-07-06T01:19:47.546Z",
   "ok": true,
   "structural": {
     "policyPin": {
-      "ok": true
+      "ok": true,
+      "detail": "/Users/amanianai/Sites/gtcx-ecosystem/gtcx.infrastructure/fabric-os/machine/spec/maturity-lane-separation.json"
     },
     "baselineSor": {
-      "ok": true
+      "ok": true,
+      "detail": "/Users/amanianai/Sites/gtcx-ecosystem/gtcx.cloud/baseline-os/machine/spec/maturity-lane-separation.json"
     },
     "witnessContract": {
-      "ok": true
+      "ok": true,
+      "detail": "/Users/amanianai/Sites/gtcx-ecosystem/gtcx.infrastructure/fabric-os/machine/spec/assurance-lane-witness-fields.json"
     },
     "parallelLaneCheck": {
       "ok": true,

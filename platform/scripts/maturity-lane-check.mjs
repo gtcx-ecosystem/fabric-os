@@ -27,6 +27,8 @@ const CONTRACT = firstExisting(
   join(ROOT, 'pm/spec/assurance-lane-witness-fields.json'),
 );
 const BASELINE_SOR = firstExisting(
+  join(ROOT, '../../gtcx.cloud/baseline-os/machine/spec/maturity-lane-separation.json'),
+  join(ROOT, '../../gtcx.cloud/baseline-os/operations/pm/spec/maturity-lane-separation.json'),
   join(ROOT, '../baseline-os/machine/spec/maturity-lane-separation.json'),
   join(ROOT, '../baseline-os/pm/spec/maturity-lane-separation.json'),
 );

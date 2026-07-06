@@ -83,6 +83,22 @@ fabric-os accepts the markets-os deployment infrastructure handoff.
   existing CodeBuild `--include-infracost-secret` path can run Infracost instead
   of recording an explicit credential skip.
 
+## markets-os ingress posture (2026-07-06)
+
+**Decision:** `markets-os` remains an **internal deployed service** with
+**evidence-only** public URL status until an explicit DNS + ACM + ingress cutover
+(Class A). Do not block pilot engineering on a public hostname.
+
+| Surface        | Posture                                                               |
+| -------------- | --------------------------------------------------------------------- |
+| K8s deployment | `gtcx-staging/markets-os` — deployed                                  |
+| Ingress host   | `markets-staging.gtcx.markets` — configured in cluster                |
+| Public URL     | **Not promoted** — DNS writes blocked (Cloudflare token 403 for zone) |
+| Pilot evidence | `pnpm markets:staging:verify:write` + deployment status report        |
+
+Near-term cutover domain: `gtcx.markets` (ACM issued). Brand `.africa` apex domains
+require separate DNS + ACM + app binding before promotion to current links.
+
 ## Definition of done
 
 - markets-os A3 production cut can run through fabric-os managed deploy identity.

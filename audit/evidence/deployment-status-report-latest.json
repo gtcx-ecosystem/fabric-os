@@ -1,18 +1,20 @@
 {
   "schema": "gtcx://fabric-os/deployment-status-report/v1",
-  "generatedAt": "2026-07-04T15:16:25.298Z",
+  "generatedAt": "2026-07-06T01:25:31.160Z",
   "repo": "fabric-os",
   "source": {
     "matrix": "machine/spec/deployment-fleet-matrix.json",
     "liveIngress": {
-      "ok": true,
-      "command": "skipped: --skip-live",
-      "hostCount": 12
+      "ok": false,
+      "command": "kubectl get ingress -A -o json",
+      "status": 1,
+      "stderr": "E0706 03:23:42.385138   61327 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nE0706 03:23:52.678894   61327 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nE0706 03:24:03.002424   61327 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nE0706 03:24:13.703530   61327 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nE0706 03:24:24.043006   61327 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nUnable to connect to the server: net/http: TLS handshake timeout"
     },
     "liveDeployments": {
-      "ok": true,
-      "command": "skipped: --skip-live",
-      "deploymentCount": 0
+      "ok": false,
+      "command": "kubectl get deploy -A -o json",
+      "status": 1,
+      "stderr": "E0706 03:24:49.364526   86933 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nE0706 03:25:00.094063   86933 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nE0706 03:25:10.473076   86933 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nE0706 03:25:20.773443   86933 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nE0706 03:25:31.068745   86933 memcache.go:265] \"Unhandled Error\" err=\"couldn't get current server API group list: Get \\\"https://E7AA87C9290FFFAE1B154462CE2F33E4.gr7.af-south-1.eks.amazonaws.com/api?timeout=32s\\\": net/http: TLS handshake timeout\"\nUnable to connect to the server: net/http: TLS handshake timeout"
     }
   },
   "summary": {
@@ -154,8 +156,7 @@
           "status": "health-probe",
           "url": "https://intelligence-staging.gtcx.trade/health",
           "host": "intelligence-staging.gtcx.trade",
-          "note": "Intelligence bridge runtime surface.",
-          "liveIngressPresent": true
+          "note": "Intelligence bridge runtime surface."
         }
       ]
     },
@@ -217,8 +218,7 @@
           "status": "live-ingress",
           "url": "https://sovereign-staging.gtcx.trade/api/health",
           "host": "sovereign-staging.gtcx.trade",
-          "note": "Sovereign staging API health surface.",
-          "liveIngressPresent": true
+          "note": "Sovereign staging API health surface."
         }
       ]
     },
@@ -232,8 +232,7 @@
           "status": "health-probe",
           "url": "https://api.staging.gtcx.trade/api/health",
           "host": "api.staging.gtcx.trade",
-          "note": "Markets AGX staging API public surface; shared ingress ownership follows pilot-staging-smoke.",
-          "liveIngressPresent": true
+          "note": "Markets AGX staging API public surface; shared ingress ownership follows pilot-staging-smoke."
         },
         {
           "environment": "staging",
@@ -242,8 +241,7 @@
           "host": "markets-staging.gtcx.markets",
           "namespace": "gtcx-staging",
           "workload": "markets-brokerage-protocol-trace",
-          "note": "Dedicated markets-os gtcx.markets ingress is DNS-only in Cloudflare and publicly returns the app health probe. /health/ready also returns 200 with a browser-like user-agent, but default curl receives an ALB 403.",
-          "liveIngressPresent": true
+          "note": "Dedicated markets-os gtcx.markets ingress is DNS-only in Cloudflare and publicly returns the app health probe. /health/ready also returns 200 with a browser-like user-agent, but default curl receives an ALB 403."
         }
       ]
     },
@@ -256,15 +254,13 @@
           "environment": "staging",
           "status": "live-ingress",
           "url": "https://terraos-staging.gtcx.trade",
-          "host": "terraos-staging.gtcx.trade",
-          "liveIngressPresent": true
+          "host": "terraos-staging.gtcx.trade"
         },
         {
           "environment": "staging",
           "status": "live-ingress",
           "url": "https://terraos.staging.gtcx.trade",
-          "host": "terraos.staging.gtcx.trade",
-          "liveIngressPresent": true
+          "host": "terraos.staging.gtcx.trade"
         }
       ]
     },
@@ -292,8 +288,7 @@
           "url": "https://griot-staging.gtcx.markets",
           "host": "griot-staging.gtcx.trade",
           "alternateHost": "griot-staging.gtcx.markets",
-          "note": "Ingress exists for gtcx.trade and gtcx.markets and DNS/TLS now reaches the ALB, but no griot-api Service/Endpoints are present in griot-ai-staging.",
-          "liveIngressPresent": true
+          "note": "Ingress exists for gtcx.trade and gtcx.markets and DNS/TLS now reaches the ALB, but no griot-api Service/Endpoints are present in griot-ai-staging."
         }
       ]
     },
@@ -331,8 +326,7 @@
           "environment": "staging",
           "status": "live-ingress",
           "url": "https://venture-staging.gtcx.trade",
-          "host": "venture-staging.gtcx.trade",
-          "liveIngressPresent": true
+          "host": "venture-staging.gtcx.trade"
         }
       ]
     },
@@ -381,16 +375,14 @@
           "environment": "staging",
           "status": "live-ingress",
           "url": "https://terminal-staging.gtcx.trade",
-          "host": "terminal-staging.gtcx.trade",
-          "liveIngressPresent": true
+          "host": "terminal-staging.gtcx.trade"
         },
         {
           "environment": "staging",
           "status": "health-probe",
           "url": "https://terminal-staging.gtcx.markets/api/health",
           "host": "terminal-staging.gtcx.markets",
-          "note": "Terminal gtcx.markets ingress is DNS-only in Cloudflare and publicly returns the app health probe.",
-          "liveIngressPresent": true
+          "note": "Terminal gtcx.markets ingress is DNS-only in Cloudflare and publicly returns the app health probe."
         }
       ]
     },
@@ -404,8 +396,7 @@
           "status": "health-probe",
           "url": "https://verify.explorationos.gtcx.trade/sir/",
           "host": "verify.explorationos.gtcx.trade",
-          "note": "Verifier surface is tracked by fleet health, not by the staging EKS ingress list.",
-          "liveIngressPresent": true
+          "note": "Verifier surface is tracked by fleet health, not by the staging EKS ingress list."
         }
       ]
     },
@@ -419,8 +410,7 @@
           "status": "health-probe",
           "url": "https://compliance-gateway-staging.gtcx.trade/health",
           "host": "compliance-gateway-staging.gtcx.trade",
-          "note": "Public compliance gateway. App-specific ComplianceOS services are deployed but do not currently expose a compliance-os-staging public hostname.",
-          "liveIngressPresent": true
+          "note": "Public compliance gateway. App-specific ComplianceOS services are deployed but do not currently expose a compliance-os-staging public hostname."
         }
       ]
     }

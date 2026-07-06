@@ -1,18 +1,18 @@
 {
   "$schema": "gtcx://fabric-os/deploy-identity-check/v1",
   "repo": "fabric-os",
-  "generatedAt": "2026-07-04T13:13:32.990Z",
-  "ok": true,
+  "generatedAt": "2026-07-06T01:25:35.977Z",
+  "ok": false,
   "expectedRolePattern": "^gtcx-(staging|production)-(deploy-executor|shared-deploy)$",
   "identity": {
-    "ok": true,
+    "ok": false,
     "account": "348389439381",
-    "arn": "arn:aws:sts::348389439381:assumed-role/gtcx-staging-deploy-executor/session",
-    "userId": "fixture",
-    "roleName": "gtcx-staging-deploy-executor",
-    "isRoot": false,
-    "roleAllowed": true,
-    "reason": "environment-scoped deploy role accepted"
+    "arn": "arn:aws:iam::348389439381:root",
+    "userId": "348389439381",
+    "roleName": null,
+    "isRoot": true,
+    "roleAllowed": false,
+    "reason": "account root is forbidden for deploy execution"
   },
   "sts": {
     "status": 0

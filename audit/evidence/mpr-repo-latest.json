@@ -3,9 +3,9 @@
   "scope": "repo",
   "id": "fabric-os",
   "repo": "fabric-os",
-  "evaluatedAt": "2026-07-02T14:57:44.124Z",
-  "gitHead": "72a664944206b8af86f5b70d9ff50cc175ca85ef",
-  "date": "2026-07-02",
+  "evaluatedAt": "2026-07-06T03:43:45.448Z",
+  "gitHead": "f6920ad6ea226c199f74d4c2628c0d38ac4eb230",
+  "date": "2026-07-06",
   "weights": {
     "compliance": 0,
     "technicalExcellence": 0.15,
@@ -20,23 +20,23 @@
   },
   "quadrants": {
     "compliance": {
-      "score100": 100,
-      "published": true,
-      "provisional": false,
-      "blockedBy": null,
+      "score100": 69,
+      "published": false,
+      "provisional": true,
+      "blockedBy": "below-threshold",
       "unlockThreshold100": 85,
       "categories": {
         "layout-p35": {
           "label": "Layout & workspace (P35 v5)",
           "weight": 8,
-          "score100": 100,
+          "score100": 45,
           "protocol": "P35",
           "items": [
             {
               "id": "p35-strict-pass",
               "label": "P35 layout strict GREEN",
-              "pass": true,
-              "score100": 100,
+              "pass": false,
+              "score100": 0,
               "weight": 35,
               "severity": "P1",
               "optional": false,
@@ -57,8 +57,8 @@
             {
               "id": "root-allowlist",
               "label": "Root allowlist / workspace root cleanliness",
-              "pass": true,
-              "score100": 100,
+              "pass": false,
+              "score100": 0,
               "weight": 20,
               "severity": "P2",
               "optional": false,
@@ -157,14 +157,14 @@
         "ops-domains-p29": {
           "label": "Operational domains (P29)",
           "weight": 6,
-          "score100": 100,
+          "score100": 50,
           "protocol": "P29",
           "items": [
             {
               "id": "ops-check-pass",
               "label": "pnpm ops:check exit 0",
-              "pass": true,
-              "score100": 100,
+              "pass": false,
+              "score100": 0,
               "weight": 50,
               "severity": "P1",
               "optional": false,
@@ -595,7 +595,7 @@
               "weight": 30,
               "severity": "P2",
               "optional": false,
-              "detail": "8 items"
+              "detail": "9 items"
             },
             {
               "id": "uat-scenarios",
@@ -821,21 +821,43 @@
           "itemCount": 2
         }
       },
-      "hygieneViolations": [],
+      "hygieneViolations": [
+        {
+          "id": "p35-strict-pass",
+          "categoryId": "layout-p35",
+          "label": "P35 layout strict GREEN",
+          "severity": "P1",
+          "detail": "p35Strict"
+        },
+        {
+          "id": "root-allowlist",
+          "categoryId": "layout-p35",
+          "label": "Root allowlist / workspace root cleanliness",
+          "severity": "P2",
+          "detail": "opsCheck"
+        },
+        {
+          "id": "ops-check-pass",
+          "categoryId": "ops-domains-p29",
+          "label": "pnpm ops:check exit 0",
+          "severity": "P1",
+          "detail": "opsCheck"
+        }
+      ],
       "itemTotal": 62,
       "rubricVersion": "1.0.0",
       "openP0": 0,
-      "openP1": 0
+      "openP1": 2
     },
     "technicalExcellence": {
-      "score100": 100,
-      "published": true,
-      "provisional": false,
-      "blockedBy": null,
+      "score100": 93,
+      "published": false,
+      "provisional": true,
+      "blockedBy": "compliance",
       "unlockThreshold100": 85,
       "metrics": {
         "engineering-production": {
-          "score100": 100,
+          "score100": 60,
           "weight": 18,
           "sourceIds": ["production-readiness"],
           "confidence": "A",
@@ -892,7 +914,7 @@
       "capReason": null
     },
     "craft": {
-      "score100": 100,
+      "score100": 97,
       "published": false,
       "provisional": true,
       "blockedBy": "esl:ESL-2",
@@ -906,7 +928,7 @@
           "source": "audit-output"
         },
         "process-composition": {
-          "score100": 100,
+          "score100": 87,
           "weight": 22,
           "sourceIds": ["production-readiness", "ecosystem-integration", "ai-maturity"],
           "confidence": "A",
@@ -947,7 +969,7 @@
       "eslActive": "ESL-1"
     },
     "worldClass": {
-      "score100": 100,
+      "score100": 94,
       "published": false,
       "provisional": true,
       "blockedBy": "esl:ESL-3",
@@ -970,11 +992,11 @@
           "sourceIds": ["security"]
         },
         "devops-observability": {
-          "score100": 100,
+          "score100": 63,
           "weight": 12,
-          "qualityAvg100": 100,
+          "qualityAvg100": 60,
           "worldClassBar100": 95,
-          "gap100": 0,
+          "gap100": 35,
           "sourceIds": ["production-readiness"]
         },
         "agentic-trust": {
@@ -1018,11 +1040,11 @@
           "sourceIds": ["spec-drift"]
         },
         "global-south-resilience": {
-          "score100": 100,
+          "score100": 89,
           "weight": 8,
-          "qualityAvg100": 100,
+          "qualityAvg100": 80,
           "worldClassBar100": 90,
-          "gap100": 0,
+          "gap100": 10,
           "sourceIds": ["production-readiness", "ux-product-design"]
         }
       },
@@ -1033,7 +1055,7 @@
       "eslActive": "ESL-1"
     },
     "trustAndSafety": {
-      "score100": 100,
+      "score100": 92,
       "published": true,
       "metrics": {
         "evidence-coverage": {
@@ -1064,9 +1086,9 @@
           "versionBloatHits": 0
         },
         "independent-replay": {
-          "score100": 100,
+          "score100": 45,
           "weight": 15,
-          "opsCheck": true
+          "opsCheck": false
         }
       },
       "mode": "envelope-cap",
@@ -1079,11 +1101,11 @@
       }
     }
   },
-  "foundationComposite100": 100,
-  "fullComposite100": 100,
-  "trustCap100": 100,
-  "composite100": 100,
-  "composite100Raw": 100,
+  "foundationComposite100": 92,
+  "fullComposite100": 92,
+  "trustCap100": 92,
+  "composite100": 59,
+  "composite100Raw": 69,
   "compositeMode": "partial-unlock",
   "fullCompositeEligible": false,
   "unlockThreshold100": 85,
@@ -1091,9 +1113,9 @@
   "openP1": 0,
   "multiPillar": {
     "schema": "gtcx://baseline-os/multi-pillar-repo-extension/v1",
-    "foundationComposite100": 100,
-    "fullComposite100": 100,
-    "trustCap100": 100,
+    "foundationComposite100": 92,
+    "fullComposite100": 92,
+    "trustCap100": 92,
     "weights": {
       "compliance": 0,
       "technicalExcellence": 0.15,
@@ -1108,23 +1130,23 @@
     },
     "quadrants": {
       "compliance": {
-        "score100": 100,
-        "published": true,
-        "provisional": false,
+        "score100": 69,
+        "published": false,
+        "provisional": true,
         "blockedBy": [],
         "confidence": "B",
         "checks": []
       },
       "technicalExcellence": {
-        "score100": 100,
-        "published": true,
-        "provisional": false,
-        "blockedBy": [],
+        "score100": 93,
+        "published": false,
+        "provisional": true,
+        "blockedBy": ["compliance"],
         "confidence": "B",
         "checks": []
       },
       "craft": {
-        "score100": 100,
+        "score100": 97,
         "published": false,
         "provisional": true,
         "blockedBy": ["esl:ESL-2"],
@@ -1132,7 +1154,7 @@
         "checks": []
       },
       "worldClass": {
-        "score100": 100,
+        "score100": 94,
         "published": false,
         "provisional": true,
         "blockedBy": ["esl:ESL-3"],
@@ -1140,7 +1162,7 @@
         "checks": []
       },
       "trustAndSafety": {
-        "score100": 100,
+        "score100": 92,
         "published": true,
         "provisional": false,
         "blockedBy": [],
@@ -1169,7 +1191,7 @@
         }
       },
       "commercialValue": {
-        "score100": 100,
+        "score100": 87,
         "published": true,
         "provisional": false,
         "blockedBy": [],
@@ -1194,8 +1216,8 @@
           {
             "id": "production-readiness",
             "label": "production-readiness",
-            "score100": 100,
-            "passed": true,
+            "score100": 60,
+            "passed": false,
             "threshold": "score100 >= 85",
             "source": "current-production-probes"
           }

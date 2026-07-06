@@ -1,3 +1,14 @@
+---
+title: 'Domain infra consumption — fabric patterns to domain maps'
+status: current
+date: 2026-07-06
+owner: fabric-os
+document_type: runbook
+tier: operating
+tags: ['operations', 'runbook', 'domain-infra', 'fabric']
+review_cycle: quarterly
+---
+
 # Domain infra consumption (fabric patterns → domain applied maps)
 
 **Audience:** domain leads (bridge-os for `gtcx.infrastructure`), member repo operators  

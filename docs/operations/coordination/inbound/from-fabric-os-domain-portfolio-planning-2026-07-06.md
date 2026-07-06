@@ -10,6 +10,8 @@ to: agile-os
 protocol: P24
 inReplyTo: agile-os/docs/operations/coordination/outbound/to-fabric-os-domain-portfolio-planning-2026-07-06.md
 initiative: INIT-DOMAIN-AGILE-PORTFOLIO
+tags: ['coordination', 'protocol-24', 'domain-agile-portfolio']
+review_cycle: on-change
 ---
 
 # From fabric-os — Domain portfolio planning ack

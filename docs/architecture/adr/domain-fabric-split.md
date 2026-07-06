@@ -7,6 +7,8 @@ document_type: adr
 tier: architecture
 initiative: INIT-DOMAIN-AGILE-PORTFOLIO
 relatedTicket: agile-os/docs/operations/coordination/outbound/to-fabric-os-domain-portfolio-planning-2026-07-06.md
+tags: ['architecture', 'adr', 'domain-fabric', 'protocol-24']
+review_cycle: quarterly
 ---
 
 # ADR — Domain fabric split

@@ -1,0 +1,38 @@
+{
+  "$schema": "gtcx://fabric-os/domain-ship-syndication-registry/v1",
+  "version": "1.0.0",
+  "updated": "2026-07-06",
+  "owner": "fabric-os",
+  "initiative": "INIT-DOMAIN-AGILE-PORTFOLIO",
+  "principle": "Ship releases declare domain scope and whether they regress the host repo fleet ledger.",
+  "releases": [
+    {
+      "releaseId": "REL-FABRIC-DSLC-001",
+      "domainScope": "gtcx.infrastructure",
+      "syndicationTier": "repo",
+      "hostRepo": "fabric-os",
+      "headRepo": "fabric-os",
+      "countsAgainstHostRepoShipState": true,
+      "note": "DSLC protocol v1 owner-ring closeout"
+    },
+    {
+      "releaseId": "REL-INFRA-SPINE-V1",
+      "domainScope": "gtcx.infrastructure",
+      "syndicationTier": "domain",
+      "hostRepo": "fabric-os",
+      "headRepo": "fabric-os",
+      "countsAgainstHostRepoShipState": true,
+      "note": "Infrastructure domain spine golden path — member repos only"
+    },
+    {
+      "releaseId": "REL-GOLDEN-V1",
+      "domainScope": "gtcx.markets",
+      "syndicationTier": "domain",
+      "hostRepo": "fabric-os",
+      "headRepo": "markets-os",
+      "countsAgainstHostRepoShipState": false,
+      "note": "Markets pilot proof pack — pattern hosted in fabric-os; must not block fleet sprint authority"
+    }
+  ],
+  "fleetAuditRule": "Exclude witnesses where countsAgainstHostRepoShipState is false when classifying host repo ship state."
+}

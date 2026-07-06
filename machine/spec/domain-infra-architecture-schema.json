@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gtcx://fabric-os/domain-infra-architecture/v1",
+  "title": "Domain applied infra architecture",
+  "type": "object",
+  "required": [
+    "schema",
+    "domain",
+    "updated",
+    "leadRepo",
+    "members",
+    "sharedResources",
+    "deployWaves"
+  ],
+  "properties": {
+    "schema": { "const": "gtcx://fabric-os/domain-infra-architecture/v1" },
+    "domain": { "type": "string", "pattern": "^gtcx\\.[a-z]+$" },
+    "updated": { "type": "string", "format": "date" },
+    "leadRepo": { "type": "string" },
+    "infraSlice": { "type": "string", "default": "fabric-os" },
+    "members": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "sharedResources": {
+      "type": "object",
+      "required": ["clusters", "stateLanes", "staging"],
+      "properties": {
+        "clusters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "provider", "region"],
+            "properties": {
+              "id": { "type": "string" },
+              "provider": { "type": "string" },
+              "region": { "type": "string" },
+              "namespaces": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "stateLanes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "backend", "workspace"],
+            "properties": {
+              "id": { "type": "string" },
+              "backend": { "type": "string" },
+              "workspace": { "type": "string" },
+              "ownerRepo": { "type": "string" }
+            }
+          }
+        },
+        "secrets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "path"],
+            "properties": {
+              "id": { "type": "string" },
+              "path": { "type": "string" },
+              "scope": { "enum": ["domain", "repo"] }
+            }
+          }
+        },
+        "staging": {
+          "type": "object",
+          "properties": {
+            "urls": { "type": "object", "additionalProperties": { "type": "string" } },
+            "tunnels": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "deployWaves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "targets"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "targets": { "type": "array", "items": { "type": "string" } },
+          "modulePins": { "type": "object", "additionalProperties": { "type": "string" } }
+        }
+      }
+    },
+    "consumption": {
+      "type": "object",
+      "properties": {
+        "patternRepo": { "const": "fabric-os" },
+        "manifestPath": { "type": "string" },
+        "sharedResourcesPath": { "type": "string" }
+      }
+    }
+  }
+}

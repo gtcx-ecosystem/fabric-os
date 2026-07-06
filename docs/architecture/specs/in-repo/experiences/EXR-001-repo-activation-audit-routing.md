@@ -1,3 +1,14 @@
+---
+title: 'EXR-001 — Repo activation and audit routing'
+status: current
+date: 2026-07-06
+owner: fabric-os
+document_type: experience-spec
+tier: architecture
+tags: ['architecture', 'experiences', 'audit-routing']
+review_cycle: quarterly
+---
+
 # EXR-001 — Repo activation and audit routing
 
 **Repo:** fabric-os  

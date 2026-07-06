@@ -7,14 +7,14 @@ document_type: policy
 tier: critical
 tags:
   [
-    fabric-os,
-    governance,
-    regulatory,
-    data-classification,
-    confidentiality,
-    sovereignty,
-    soc2,
-    iso27001,
+    'fabric-os',
+    'governance',
+    'regulatory',
+    'data-classification',
+    'confidentiality',
+    'sovereignty',
+    'soc2',
+    'iso27001',
   ]
 review_cycle: annual
 ---

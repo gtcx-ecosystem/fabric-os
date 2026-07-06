@@ -3,7 +3,7 @@
   "repo": "fabric-os",
   "milestoneId": "Pilot ship ready (legal + security + deploy + GTM trace)",
   "storyId": "P22-FAB-002",
-  "evaluatedAt": "2026-07-06T01:20:00.520Z",
+  "evaluatedAt": "2026-07-06T03:25:00.000Z",
   "status": "security-deploy-lane-partial",
   "acceptanceChecks": [
     {
@@ -70,5 +70,6 @@
     "Cloudflare DNS cutover for markets-staging.gtcx.markets"
   ],
   "generatedBy": "fabric-os P22-FAB-002 execution session",
-  "gitHead": "f5583aa2ce3eec08ce44d33dc7b5f0c9215f8105"
+  "gitHead": "a2d19b6bb13069450fe68a46b367b18e639c6b70",
+  "classRWitness": "docs/operations/coordination/inbound/from-fabric-os-p22-fab-002-class-r-witness-2026-07-06.md"
 }

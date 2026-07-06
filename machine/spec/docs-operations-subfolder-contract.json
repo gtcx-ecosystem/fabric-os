@@ -124,7 +124,14 @@
       "filePatternRegex": "^[a-z0-9-]+\\.md$",
       "filePatternHuman": "{slug}.md",
       "forbidLooseMdAtRoot": false,
-      "allowedChildFolders": ["inbound", "outbound", "registers", "witnesses", "archive"]
+      "allowedChildFolders": [
+        "inbound",
+        "outbound",
+        "handoffs",
+        "registers",
+        "witnesses",
+        "archive"
+      ]
     },
     "repo": {
       "purpose": "Repo ops — onboarding, repo-level operating procedures.",

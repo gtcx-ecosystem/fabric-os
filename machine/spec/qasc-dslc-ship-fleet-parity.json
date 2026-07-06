@@ -23,6 +23,10 @@
     "exempt": "Repo is explicitly exempt by this versioned Fabric contract with reason, owner, review date, and impact.",
     "gap": "Repo has no valid local, delegated, provider, or exempt status."
   },
+  "domainScopedAudit": {
+    "command": "node platform/scripts/qasc-dslc-ship-fleet-parity.mjs --domain gtcx.infrastructure",
+    "note": "Use --domain for spine-only parity; default activeRepos remains fleet advisory."
+  },
   "activeRepos": [
     "agile-os",
     "baseline-os",

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -117,6 +118,25 @@ function validProtocolWitness(repoRoot, rel, protocol) {
 }
 
 function selectedRepos(spec) {
+  const domainArg = arg('--domain');
+  if (domainArg) {
+    const filterScript = join(ROOT, 'platform/scripts/domain-membership-filter.mjs');
+    if (existsSync(filterScript)) {
+      const r = spawnSync(process.execPath, [filterScript, '--domain', domainArg, '--json'], {
+        encoding: 'utf8',
+      });
+      if (r.status === 0) {
+        try {
+          const payload = JSON.parse(r.stdout);
+          if (Array.isArray(payload.members) && payload.members.length) {
+            return payload.members;
+          }
+        } catch {
+          /* fall through */
+        }
+      }
+    }
+  }
   const selected = arg('--repos');
   if (!selected) return spec.activeRepos;
   const repos = selected

@@ -1,0 +1,23 @@
+{
+  "schema": "gtcx://fabric-os/domain-infra-health/v1",
+  "generatedAt": "2026-07-06T00:30:00.000Z",
+  "domain": "gtcx.infrastructure",
+  "leadRepo": "bridge-os",
+  "infraSlice": "fabric-os",
+  "ok": true,
+  "membersChecked": [
+    "agile-os",
+    "bridge-os",
+    "canon-os",
+    "fabric-os",
+    "venture-os",
+    "nyota-ai",
+    "solar-ai"
+  ],
+  "excludedFromScope": ["document-os", "markets-os", "gtcx-os", "ledger-os"],
+  "sharedResourcesSoR": "../../domain/machine/spec/shared-resources.json",
+  "appliedArchitectureSoR": "../../domain/machine/spec/infra-architecture.json",
+  "deployWaves": ["WAVE-INFRA-SPINE-01", "WAVE-INFRA-CONTROL-02"],
+  "goldenPathRelease": "REL-INFRA-SPINE-V1",
+  "note": "Infrastructure domain infra health only — not a fleet-wide repo enumeration audit."
+}

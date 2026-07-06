@@ -36,6 +36,22 @@
       "type": "string",
       "minLength": 1
     },
+    "domainScope": {
+      "type": "string",
+      "description": "Vertical domain that owns release outcome (e.g. gtcx.markets)"
+    },
+    "syndicationTier": {
+      "type": "string",
+      "enum": ["fleet", "domain", "repo"]
+    },
+    "hostRepo": {
+      "type": "string",
+      "description": "Repo storing manifest/witness (may differ from head repo for pattern hosting)"
+    },
+    "countsAgainstHostRepoShipState": {
+      "type": "boolean",
+      "description": "When false, fleet ship-readiness audits ignore this witness for host repo regression"
+    },
     "dslc": {
       "type": "object",
       "required": ["releaseId", "decision", "score100", "evidence"],

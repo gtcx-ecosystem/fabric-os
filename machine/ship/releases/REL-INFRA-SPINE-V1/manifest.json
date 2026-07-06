@@ -1,0 +1,114 @@
+{
+  "schema": "gtcx://fabric-os/ship-release-manifest/v1",
+  "releaseId": "REL-INFRA-SPINE-V1",
+  "repo": "fabric-os",
+  "domainScope": "gtcx.infrastructure",
+  "syndicationTier": "domain",
+  "hostRepo": "fabric-os",
+  "countsAgainstHostRepoShipState": true,
+  "releaseClass": "internal",
+  "title": "Infrastructure domain spine golden path",
+  "owner": "gtcx.infrastructure/domain",
+  "dslc": {
+    "releaseId": "REL-FABRIC-DSLC-001",
+    "decision": "ready",
+    "score100": 100,
+    "evidence": "audit/evidence/dslc-release-REL-FABRIC-DSLC-001-latest.json"
+  },
+  "pillars": {
+    "sealed": {
+      "owner": "release-management",
+      "controls": [
+        {
+          "id": "protocol-proof-pack",
+          "status": "satisfied",
+          "evidence": [
+            "audit/evidence/ship-release-REL-FABRIC-DSLC-001-latest.json",
+            "audit/evidence/domain-infra-health-latest.json",
+            "../../domain/machine/spec/infra-architecture.json"
+          ],
+          "rationale": "Infrastructure domain golden path binds fabric protocol closeout and domain applied map."
+        },
+        {
+          "id": "dslc-decision-ready",
+          "status": "satisfied",
+          "evidence": ["audit/evidence/dslc-release-REL-FABRIC-DSLC-001-latest.json"]
+        },
+        {
+          "id": "evidence-chain-current",
+          "status": "satisfied",
+          "evidence": [
+            "machine/ship/releases/REL-INFRA-SPINE-V1/manifest.json",
+            "machine/spec/domain-ship-syndication-registry.json"
+          ]
+        },
+        {
+          "id": "release-manager-attestation",
+          "status": "satisfied",
+          "evidence": ["docs/architecture/adr/domain-fabric-split.md"],
+          "approver": "platform-architect"
+        }
+      ]
+    },
+    "hardened": {
+      "owner": "security-legal-ops",
+      "controls": [
+        {
+          "id": "security-critical-controls",
+          "status": "satisfied",
+          "evidence": ["audit/evidence/qasc-repo-latest.json"]
+        },
+        {
+          "id": "legal-ops-critical-controls",
+          "status": "not-applicable",
+          "evidence": ["docs/architecture/adr/domain-fabric-split.md"],
+          "rationale": "Internal domain spine release — no external issuance.",
+          "approver": "platform-architect"
+        },
+        {
+          "id": "ops-critical-controls",
+          "status": "satisfied",
+          "evidence": ["audit/evidence/domain-infra-health-latest.json"]
+        },
+        {
+          "id": "exceptions-risk-acceptance-register",
+          "status": "not-applicable",
+          "evidence": ["machine/spec/domain-ship-syndication-registry.json"],
+          "rationale": "No open exceptions for domain spine wave.",
+          "approver": "platform-architect"
+        }
+      ]
+    },
+    "institutionalized": {
+      "owner": "release-management",
+      "controls": [
+        {
+          "id": "billing-payment-revops-standard",
+          "status": "not-applicable",
+          "evidence": ["docs/architecture/adr/domain-fabric-split.md"],
+          "rationale": "Internal infrastructure domain release.",
+          "approver": "platform-architect"
+        }
+      ]
+    },
+    "provisioned": {
+      "owner": "release-management",
+      "controls": [
+        {
+          "id": "gitbook-public-docs-issued",
+          "status": "not-applicable",
+          "evidence": ["docs/architecture/adr/domain-fabric-split.md"],
+          "rationale": "Not a public issuance release.",
+          "approver": "platform-architect"
+        },
+        {
+          "id": "public-changelog-release-notes-issued",
+          "status": "not-applicable",
+          "evidence": ["docs/architecture/adr/domain-fabric-split.md"],
+          "rationale": "Not a public issuance release.",
+          "approver": "platform-architect"
+        }
+      ]
+    }
+  }
+}
